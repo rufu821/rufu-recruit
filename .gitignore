@@ -1,0 +1,12 @@
+node_modules/
+dist/
+content/.history/
+playwright-report/
+test-results/
+generated_images/
+scratch/
+shared/
+library-files/
+rufu-studio.zip
+
+rufu-studio-v2.zip
