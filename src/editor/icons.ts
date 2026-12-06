@@ -1,0 +1,3 @@
+import {Box,Type,AlignLeft,Image,MousePointer2,ChartNoAxesColumn,Play,Images,UserRound,Milestone,PanelsTopLeft,ClipboardList,MessageCircleQuestion,Link2,MoveVertical,Minus} from 'lucide-react'
+export const icons={heading:Type,text:AlignLeft,image:Image,button:MousePointer2,stats:ChartNoAxesColumn,youtube:Play,gallery:Images,profile:UserRound,timeline:Milestone,projects:PanelsTopLeft,recruit:ClipboardList,faq:MessageCircleQuestion,social:Link2,space:MoveVertical,divider:Minus,video:Play,tape:Type,badge:Box,countdown:Milestone,form:ClipboardList}
+export const sectionNames:Record<string,string>={top:'ヒーロー',profile:'プロフィール',records:'実績',videos:'動画',projects:'作ったもの',direction:'グループの方向性',recruit:'募集要項',faq:'よくある質問',apply:'応募方法',social:'SNSリンク'}
