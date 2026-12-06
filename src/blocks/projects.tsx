@@ -1,0 +1,2 @@
+import {define,field,list,Picture} from './shared'
+export default define({label:'作ったものカード',defaults:{items:[{title:'作品名を記入',src:'',description:'',href:''}]},fields:[list('作品',[field('src','画像','asset'),field('title','タイトル'),field('description','説明','textarea'),field('href','リンク','link')])],render:(p,c)=><div className="r-projects">{(p.items||[]).map((v:any,i:number)=><article key={i}>{v.src&&<Picture path={v.src} alt="" c={c} cover/>}<h3>{c.link(v.href)?<a href={c.link(v.href)}>{v.title}</a>:v.title}</h3><p>{v.description}</p></article>)}</div>})

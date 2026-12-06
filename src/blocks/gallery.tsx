@@ -1,0 +1,3 @@
+import type {CSSProperties} from 'react'
+import {define,field,list,Picture,photoData} from './shared'
+export default define({label:'ギャラリー',defaults:{items:[],pc:3,tablet:2,sp:1},fields:[list('画像',[field('src','画像','asset'),field('alt','代替テキスト')]),field('pc','PC列数','number'),field('tablet','タブレット列数','number'),field('sp','スマホ列数','number'),field('sequence','ページ内の画像を続けて見る','boolean')],empty:p=>!p.items?.some((v:any)=>v.src),render:(p,c)=><div className="r-gallery media-grid" style={{'--pc':p.pc,'--tablet':p.tablet,'--sp':p.sp} as CSSProperties}>{(p.items||[]).filter((v:any)=>v.src).map((v:any,i:number)=><a key={i} href={c.asset(v.src)} {...photoData(v.src,c,p.sequence)} aria-label={v.alt||'画像を拡大'}><Picture path={v.src} alt={v.alt} c={c} cover/></a>)}</div>})

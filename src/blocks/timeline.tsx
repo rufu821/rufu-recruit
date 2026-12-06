@@ -1,0 +1,2 @@
+import {define,field,list} from './shared'
+export default define({label:'活動歴',defaults:{items:[{time:'時期を記入',title:'活動名を記入',description:''}]},fields:[list('活動',[field('time','時期'),field('title','タイトル'),field('description','説明','textarea')])],render:p=><ol className="r-timeline">{(p.items||[]).map((v:any,i:number)=><li key={i}><small>{v.time}</small><strong>{v.title}</strong>{v.description&&<p>{v.description}</p>}</li>)}</ol>})

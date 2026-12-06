@@ -1,0 +1,2 @@
+import {define,field,list} from './shared'
+export default define({label:'数字カード',defaults:{items:[{number:'',unit:'',label:'項目を記入'}]},fields:[list('数字', [field('number','数字'),field('unit','単位'),field('label','ラベル')])],render:p=><div className="r-stats">{(p.items||[]).map((v:any,i:number)=><div key={i}><div className="stat-value"><span data-count={/^\d+$/.test(v.number)?v.number:undefined}>{v.number||'—'}</span><small>{v.unit}</small></div><span>{v.label}</span></div>)}</div>})

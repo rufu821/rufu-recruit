@@ -1,0 +1,2 @@
+import {define,field,list,SocialIcon,safeLink} from './shared'
+export default define({label:'SNSリンク',defaults:{items:[{name:'YouTube',href:''}]},fields:[list('SNS',[field('name','サービス','select',['YouTube','X','TikTok','Discord','Twitch','その他']),field('href','リンク','link')])],empty:p=>!p.items?.some((v:any)=>safeLink(v.href)),render:(p,c)=><div className="r-social">{(p.items||[]).filter((v:any)=>c.link(v.href)||c.editing).map((v:any,i:number)=><a key={i} href={c.link(v.href)||undefined}><SocialIcon name={v.name}/>{v.name}{!v.href&&'（URLを記入）'}</a>)}</div>})
