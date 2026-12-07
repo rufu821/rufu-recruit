@@ -61,7 +61,7 @@
               "id": "b_top_1",
               "type": "heading",
               "props": {
-                "text": "るふ",
+                "text": "ああああああ",
                 "level": "h1",
                 "size": "特大",
                 "align": "左",
@@ -128,6 +128,52 @@
               "style": {
                 "align": "left"
               }
+            },
+            {
+              "id": "b_ed0615c6-833",
+              "type": "image",
+              "props": {
+                "src": "assets/okumono-haikei3_c8890f1eaa22.webp",
+                "alt": "",
+                "fit": "cover",
+                "radius": 0,
+                "href": ""
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "b_6f55987b-29d",
+              "type": "youtube",
+              "props": {
+                "items": [
+                  {
+                    "url": "https://youtube.com/shorts/bzShSTbFPq0?si=8lquMA5UkFCdCO6e",
+                    "title": "【ドッキリ】だるまさんがころんだで、振り返るたびに増えてみたｗ #マイクラ  #まいくら #ドッキリ",
+                    "thumbnail": "https://i.ytimg.com/vi/bzShSTbFPq0/hqdefault.jpg",
+                    "blocked": false,
+                    "status": 200
+                  }
+                ],
+                "mode": "カードのグリッド",
+                "pc": 3,
+                "tablet": 2,
+                "sp": 1
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
             }
           ],
           "layouts": {
@@ -137,28 +183,42 @@
                 "x": 0,
                 "y": 0,
                 "w": 12,
-                "h": 3
+                "h": 8
               },
               {
                 "i": "b_top_2",
                 "x": 0,
-                "y": 3,
+                "y": 16,
                 "w": 12,
-                "h": 2
+                "h": 4
+              },
+              {
+                "i": "b_ed0615c6-833",
+                "x": 0,
+                "y": 20,
+                "w": 5,
+                "h": 28
               },
               {
                 "i": "b_top_3",
                 "x": 0,
-                "y": 5,
+                "y": 63,
                 "w": 3,
-                "h": 3
+                "h": 4
               },
               {
                 "i": "b_top_4",
                 "x": 3,
-                "y": 5,
+                "y": 63,
                 "w": 3,
-                "h": 3
+                "h": 4
+              },
+              {
+                "i": "b_6f55987b-29d",
+                "x": 0,
+                "y": 67,
+                "w": 8,
+                "h": 37
               }
             ],
             "tablet": [],
