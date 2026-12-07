@@ -30,9 +30,18 @@ export function FontPicker({value,change,site}:{value?:string;change:(value?:str
   {custom.map(f=><button key={f.name} onClick={()=>{change(f.name);setOpen(false)}}><small>{f.name}</small><span style={{fontFamily:fontFamily(f.name)}}>メンバー募集中</span></button>)}
  </div>}</div>
 }
+const typePresets:Record<string,Partial<Typography>>={
+ 'すっきり':{font:'Noto Sans JP',weight:500,spacing:.3,lineHeight:1.65,stroke:undefined,shadow:undefined},
+ '太い見出し':{font:'Dela Gothic One',weight:400,spacing:.5,lineHeight:1.2,stroke:undefined,shadow:undefined},
+ '丸ゴシック':{font:'M PLUS Rounded 1c',weight:800,spacing:.2,lineHeight:1.35,stroke:undefined,shadow:undefined},
+ '和風・明朝':{font:'Kaisei Decol',weight:700,spacing:1,lineHeight:1.45,stroke:undefined,shadow:undefined},
+ 'レトロドット':{font:'DotGothic16',weight:400,spacing:1,lineHeight:1.25,stroke:undefined,shadow:undefined},
+ 'サムネ風':{font:'Dela Gothic One',weight:400,spacing:1,lineHeight:1.3,color:'#ffffff',stroke:3,strokeColor:'#171519',shadow:'hard',shadowColor:'#171519',offset:5,blur:0}
+}
 export function TextControls({value={},change,site,phraseDefault=false}:{value?:Typography;change:(value:Typography)=>void;site:Site;phraseDefault?:boolean}){
  const set=<K extends keyof Typography>(key:K,data:Typography[K])=>change({...value,[key]:data})
  return <>
+  <div className="type-presets" aria-label="文字スタイルのプリセット">{Object.entries(typePresets).map(([label,preset])=><button key={label} className="sub-button" onClick={()=>change({...value,...preset})}>{label}</button>)}</div>
   <FontPicker value={value.font} change={v=>set('font',v)} site={site}/>
   <Num label="太さ" value={value.weight} min={100} max={900} step={100} change={v=>set('weight',v)}/>
   {devices.map((d,i)=><Num key={d} label={['PC','タブレット','スマホ'][i]+'の文字サイズ（px）'} min={8} max={240} value={value.size?.[d]} change={v=>set('size',{...value.size,[d]:v})}/>)}
@@ -44,22 +53,31 @@ export function TextControls({value={},change,site,phraseDefault=false}:{value?:
   <Color label="影の色" value={value.shadowColor} change={v=>set('shadowColor',v)}/>
   <Num label="影のずらし量（px）" min={0} max={32} value={value.offset} change={v=>set('offset',v)}/>
   <Num label="影のぼかし（px）" min={0} max={40} value={value.blur} change={v=>set('blur',v)}/>
-  <button className="sub-button" onClick={()=>change({...value,weight:900,color:'#ffffff',stroke:4,strokeColor:'#161616',shadow:'hard',shadowColor:'#161616',offset:6,blur:0})}>サムネ風の文字</button>
   <Toggle label="文節で改行" value={value.phrase??phraseDefault} change={v=>set('phrase',v)}/>
  </>
 }
-export function MotionControls({block,change}:{block:Block;change:(effect:Block['effect'])=>void}){
+export function MotionControls({block,change,beforePreview}:{block:Block;change:(effect:Block['effect'])=>void;beforePreview?:()=>void}){
  const value=block.effect||{}
  const set=<K extends keyof NonNullable<Block['effect']>>(key:K,data:NonNullable<Block['effect']>[K])=>change({...value,[key]:data})
- return <><Choice label="表示アニメーション" value={value.kind||'none'} items={{none:'なし',fade:'フェード',up:'下から',down:'上から',left:'左から',right:'右から',scale:'拡大',pop:'ポップ'}} change={v=>set('kind',v as typeof value.kind)}/>
- <Num label="長さ（秒）" value={value.duration??.45} min={.05} max={5} step={.05} change={v=>set('duration',v)}/>
+ return <><Choice label="表示アニメーション" value={value.kind||'none'} items={{none:'なし',fade:'フェード',up:'下から',down:'上から',left:'左から',right:'右から',scale:'拡大',pop:'ポップ',focus:'ぼかしから鮮明に',drift:'ふわっと浮かぶ'}} change={v=>set('kind',v as typeof value.kind)}/>
+ <Num label="長さ（秒）" value={value.duration??.55} min={.05} max={5} step={.05} change={v=>set('duration',v)}/>
  <Num label="遅れ（秒）" value={value.delay??0} min={0} max={5} step={.05} change={v=>set('delay',v)}/>
  <Num label="子要素の間隔（秒）" value={value.stagger??0} min={0} max={2} step={.05} change={v=>set('stagger',v)}/>
  <Choice label="ホバー・タップ" value={value.hover||'none'} items={{none:'なし',lift:'少し浮く',press:'押し込む',tilt:'少し傾く'}} change={v=>set('hover',v as typeof value.hover)}/>
- <button className="sub-button" onClick={()=>{
-  if(!value.kind||value.kind==='none')return
+ <button className="sub-button" disabled={!value.kind||value.kind==='none'} onClick={()=>{
   const node=document.querySelector(`.canvas-site [data-block-id="${block.id}"]`)
-  node?.classList.remove('effect-run');requestAnimationFrame(()=>requestAnimationFrame(()=>node?.classList.add('effect-run')))
+  if(!node)return
+  beforePreview?.()
+  node.scrollIntoView({block:'nearest',inline:'nearest'})
+  const group=node.querySelector(':is(.media-grid,.video-strip,.r-stats,.r-projects,.r-timeline,.r-recruit,.r-faq)')
+  const cards=group&&group.children.length>1&&value.stagger?Array.from(group.children):[]
+  node.classList.remove('effect-run','effect-staggered')
+  group?.querySelectorAll('.effect-child').forEach(el=>el.classList.remove('effect-child'))
+  requestAnimationFrame(()=>requestAnimationFrame(()=>{
+   node.classList.add('effect-run')
+   if(cards.length)node.classList.add('effect-staggered')
+   cards.forEach((card,index)=>{(card as HTMLElement).style.setProperty('--fx-index',String(index));card.classList.add('effect-child')})
+  }))
  }}>この場で再生してみる</button></>
 }
 export function DecorationControls({section,device,media,update}:{section:Section;device:Device;media:Media;update:(fn:(s:Section)=>void)=>void}){

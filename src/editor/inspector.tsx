@@ -1,17 +1,18 @@
-import {useEffect,useState,type ReactNode} from 'react'
+import {useEffect,useRef,useState,type ReactNode} from 'react'
 import {ChevronDown,Layers,Monitor,Plus,Settings2,Smartphone,Tablet,Trash2,X} from 'lucide-react'
 import {OgMaker} from './og-maker'
 import {DecorationControls,MotionControls,SiteControls,TextControls} from './extensions'
 import {blocks} from '../blocks'
 import type {Field} from '../blocks/shared'
-import {devices,type Block,type Device,type Page,type Section,type Site} from '../schema'
+import {compactSection,devices,type Block,type Device,type Page,type Section,type Site} from '../schema'
+import {parseYouTube} from '../schema/youtube'
 import {fonts,presets,tokens} from '../theme'
 import {AssetField,OgCrop,type Media} from './assets'
 import {icons,sectionNames} from './icons'
 import {Rich} from './inline'
 import {api,editBlock,editPage,editSection,useStudio} from './store'
 
-const optionLabels:Record<string,string>={left:'左',center:'中央',right:'右',cover:'全面に切り抜く',contain:'全体を収める'}
+const optionLabels:Record<string,string>={left:'左',center:'中央',right:'右',cover:'全面に切り抜く',contain:'全体を収める',auto:'画像に合わせる',wide:'横長でコンパクト',original:'縦長のまま'}
 const labels={pc:'PC',tablet:'タブレット',sp:'スマホ'}
 const deviceIcons={pc:Monitor,tablet:Tablet,sp:Smartphone}
 export const deviceName=(d:Device)=>labels[d]
@@ -29,17 +30,23 @@ function Color({value,onChange}:{value:string;onChange:(v:string)=>void}){
 function YouTubeFields({value,onChange}:{value:any[];onChange:(v:any[])=>void}){
  const [urls,setUrls]=useState(value.map(v=>v.url).join('\n'))
  const [status,setStatus]=useState('')
+ const revision=useRef(0)
  async function update(){
   const inputs=[...new Set(urls.split(/\r?\n/).map(v=>v.trim()).filter(Boolean))]
+  const valid=inputs.map(parseYouTube).filter(video=>video!==null)
+  if(inputs.length!==valid.length){setStatus('YouTubeの動画URLを1行に1つ入力してください。');return}
+  const request=++revision.current
+  const cards=valid.map(({url})=>value.find(item=>item.url===url)??{url})
+  onChange(cards)
   setStatus('動画情報を取得中…')
-  const next=await Promise.all(inputs.map(url=>api('youtube',{url}).then(value=>({value})).catch(error=>({error:error.message}))))
-  const valid=next.flatMap(v=>'value' in v?[v.value]:[])
-  onChange(valid)
-  setStatus(next.flatMap(v=>'error' in v?[v.error]:v.value.blocked?['埋め込み不可：リンクカードで表示します']:!v.value.title?['一部のタイトルを取得できませんでした']:[]).join('／')||'動画情報を更新しました')
+  const next=await Promise.all(cards.map(card=>api('youtube',{url:card.url}).catch(()=>card)))
+  if(request!==revision.current)return
+  onChange(next)
+  setStatus(next.some(item=>item.blocked)?'埋め込みできない動画はYouTubeへのリンクで表示します。':next.some(item=>!item.title)?'URLを反映しました。一部のタイトルは取得できませんでした。':'動画情報を更新しました')
  }
- return <div className="youtube-fields"><textarea aria-label="YouTube URL" placeholder="1行に1つのURL" rows={4} value={urls} onChange={e=>setUrls(e.target.value)}/><button className="sub-button" onClick={()=>void update()}>動画情報を取得</button>{status&&<p role="status">{status}</p>}{value.map((v,i)=><div key={i}>{v.title||v.url}{v.blocked&&'（埋め込み不可）'}</div>)}</div>
+ return <div className="youtube-fields"><textarea aria-label="YouTube URL" placeholder="https://youtu.be/…（1行に1つ）" rows={3} value={urls} onChange={e=>{revision.current++;setUrls(e.target.value);setStatus('')}} onKeyDown={e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();void update()}}}/><button className="sub-button" onClick={()=>void update()}>URLを反映</button>{status&&<p role="status">{status}</p>}{value.map((v,i)=><div key={i}>{v.title||v.url}{v.blocked&&'（埋め込み不可）'}</div>)}</div>
 }
-function FieldInput({def,value,onChange,media}:{def:Field;value:any;onChange:(v:any)=>void;media:Media}){
+export function FieldInput({def,value,onChange,media}:{def:Field;value:any;onChange:(v:any)=>void;media:Media}){
  if(def.type==='list'){
   const items:any[]=Array.isArray(value)?value:[]
   return <div className="property-list">{items.map((item,i)=><div key={i} className="property-list-item"><div><b>{def.label} {i+1}</b><button aria-label="項目を削除" onClick={()=>onChange(items.filter((_,n)=>n!==i))}><X size={13}/></button></div>{def.fields?.map(f=><FieldInput key={f.key} def={f} value={item[f.key]} media={media} onChange={v=>onChange(items.map((old,n)=>n===i?{...old,[f.key]:v}:old))}/>)}</div>)}<button className="sub-button" onClick={()=>onChange([...items,Object.fromEntries((def.fields||[]).map(f=>[f.key,f.options?.[0]??'']))])}><Plus size={13}/>{def.label}を追加</button></div>
@@ -51,6 +58,12 @@ function FieldInput({def,value,onChange,media}:{def:Field;value:any;onChange:(v:
  if(def.type==='asset')return <Input label={def.label}><AssetField value={value||''} change={onChange} media={media}/></Input>
  return <Input label={def.label}>{def.type==='select'?<select value={value??''} onChange={e=>onChange(e.target.value)}>{def.options?.map(v=><option key={v} value={v}>{optionLabels[v]||v}</option>)}</select>:def.type==='textarea'?<textarea rows={3} value={value??''} onChange={e=>onChange(e.target.value)}/>:def.type==='color'?<Color value={value??''} onChange={onChange}/>:<input type={def.type==='number'?'number':'text'} min={def.type==='number'?0:undefined} max={def.type==='number'?10000:undefined} value={value??''} placeholder={def.type==='link'?'https:// または #アンカー':undefined} onChange={e=>onChange(def.type==='number'?Math.max(0,Number(e.target.value)):e.target.value)}/>}</Input>
 }
+export function BlockFields({section,block,media}:{section:string;block:Block;media:Media}){
+ const edit=(fn:(value:Block)=>void)=>editBlock(section,block.id,fn)
+ return blocks[block.type].fields.map(def=>def.type==='movie'
+  ?<AssetField key={def.key} kind="video" movie value={block.props.mp4} media={media} change={value=>{if(!value)edit(b=>{b.props.mp4='';b.props.webm=''})}} onVideo={asset=>{if(asset.video)edit(b=>Object.assign(b.props,asset.video))}}/>
+  :<FieldInput key={def.key} def={def} value={block.props[def.key]} onChange={value=>edit(b=>{b.props[def.key]=value})} media={media}/>)
+}
 function SectionProperties({section,device,media}:{section:Section;device:Device;media:Media}){
  const edit=(fn:(s:Section)=>void)=>editSection(section.id,fn)
  const bg=section.background
@@ -61,6 +74,7 @@ function SectionProperties({section,device,media}:{section:Section;device:Device
    <Input label="コンテンツ幅"><select value={section.width} onChange={e=>edit(s=>{s.width=e.target.value as Section['width']})}><option value="contained">標準</option><option value="wide">ワイド</option><option value="full">全幅</option></select></Input>
    <div className="switch-row">画面いっぱいに表示<button className={`toggle ${section.fullHeight?'on':''}`} role="switch" aria-label="画面いっぱいに表示" aria-checked={section.fullHeight} onClick={()=>edit(s=>{s.fullHeight=!s.fullHeight})}/></div>
    <div className="split-fields"><Input label="上下の余白"><div className="suffix-field"><input type="number" min={0} value={section.padding[device]} onChange={e=>edit(s=>{s.padding[device]=Math.max(0,Number(e.target.value))})}/><span>px</span></div></Input><Input label="ブロック間隔"><div className="suffix-field"><input type="number" min={0} value={section.gap[device]} onChange={e=>edit(s=>{s.gap[device]=Math.max(0,Number(e.target.value))})}/><span>px</span></div></Input></div>
+   <label className="switch-row">ブロック間の空白を詰める<input type="checkbox" checked={compactSection(section)} onChange={e=>edit(s=>{s.compact=e.target.checked})}/></label>
   </Group>
   <Group name="背景">
    <Input label="背景の種類"><select value={bg.type} onChange={e=>edit(s=>{s.background.type=e.target.value as Section['background']['type']})}>{Object.entries(types).map(([value,label])=><option key={value} value={value}>{label}</option>)}</select></Input>
@@ -81,7 +95,7 @@ function BlockProperties({block,section,media,site}:{block:Block;section:Section
  const edit=(fn:(b:Block)=>void)=>editBlock(section.id,block.id,fn)
  const common:Field[]=[{key:'align',label:'揃え',type:'select',options:['left','center','right']},{key:'bg',label:'背景色',type:'color'},{key:'radius',label:'角丸',type:'number'},{key:'padding',label:'内側余白',type:'number'},{key:'shadow',label:'影',type:'select',options:['なし','弱','強']},{key:'border',label:'枠線の色',type:'color'}]
  return <><div className="inspector-tabs"><button className={tab==='content'?'active':''} onClick={()=>setTab('content')}>内容</button><button className={tab==='style'?'active':''} onClick={()=>setTab('style')}>スタイル</button></div>
-  {tab==='content'?<Group name="ブロック設定">{blocks[block.type].fields.map(def=>def.type==='movie'?<AssetField key={def.key} kind="video" movie value={block.props.mp4} media={media} change={v=>{if(!v)edit(b=>{b.props.mp4='';b.props.webm=''})}} onVideo={a=>{if(a.video)edit(b=>Object.assign(b.props,a.video))}}/>:<FieldInput key={def.key} def={def} value={block.props[def.key]} onChange={v=>edit(b=>{b.props[def.key]=v})} media={media}/>)}</Group>:<Group name="共通スタイル">{common.map(def=><FieldInput key={def.key} def={def} value={block.style[def.key as keyof Block['style']]} onChange={v=>edit(b=>Object.assign(b.style,{[def.key]:v}))} media={media}/>)}</Group>}
+  {tab==='content'?<Group name="ブロック設定"><BlockFields block={block} section={section.id} media={media}/></Group>:<Group name="共通スタイル">{common.map(def=><FieldInput key={def.key} def={def} value={block.style[def.key as keyof Block['style']]} onChange={v=>edit(b=>Object.assign(b.style,{[def.key]:v}))} media={media}/>)}</Group>}
   <Group name="文字" initial={false}><TextControls value={block.typography} site={site} phraseDefault={['heading','button'].includes(block.type)} change={v=>edit(b=>{b.typography=v})}/></Group>
   <Group name="動き" initial={false}><MotionControls block={block} change={v=>edit(b=>{b.effect=v})}/></Group>
   <Group name="端末ごとの表示"><DeviceFlags value={block.visible} change={(d,v)=>edit(b=>{b.visible[d]=v})}/></Group></>

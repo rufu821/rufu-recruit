@@ -1,6 +1,6 @@
 import {create} from 'zustand'
 import {blocks} from '../blocks'
-import {columns,getLayout,uid,visible,type Block,type Device,type Layout,type Page,type Section,type Site} from '../schema'
+import {columns,getLayout,initialBlockSize,mediaBlock,overlapsColumns,uid,visible,type Block,type Device,type Layout,type Page,type Section,type Site} from '../schema'
 export type Selection={kind:'block';section:string;block:string}|{kind:'section';section:string}|{kind:'page'|'theme'}
 type State={site:Site|null;past:Site[];future:Site[];saved:string;pageId:string;device:Device;selection:Selection|null;change:(edit:(draft:Site)=>void)=>void;undo:()=>void;redo:()=>void;load:(site:Site,saved?:Site)=>void}
 export const useStudio=create<State>((set,get)=>({
@@ -28,6 +28,16 @@ export function editSection(id:string,fn:(s:Section)=>void){
 export function editBlock(section:string,id:string,fn:(b:Block)=>void){
  editSection(section,s=>{const b=s.blocks.find(b=>b.id===id);if(b)fn(b)})
 }
+export function saveLayout(section:string,device:Device,layout:Layout[]){
+ editSection(section,s=>{
+  const ids=new Set(s.blocks.map(b=>b.id))
+  const updated=layout.filter(item=>ids.has(item.i))
+  const known=new Set(updated.map(item=>item.i))
+  const previous=device==='pc'||s.layoutCustomized[device]?s.layouts[device]:getLayout({...s,blocks:s.blocks.map(b=>({...b,visible:{...b.visible,[device]:true}}))},device)
+  s.layouts[device]=[...updated,...previous.filter(item=>!known.has(item.i))]
+  if(device!=='pc')s.layoutCustomized[device]=true
+ })
+}
 function append(s:Section,b:Block,device:Device,position?:Pick<Layout,'x'|'y'>,origin?:Layout){
  const activeLayout=getLayout(s,device)
  if(position&&device!=='pc'&&!s.layoutCustomized[device]){
@@ -38,13 +48,23 @@ function append(s:Section,b:Block,device:Device,position?:Pick<Layout,'x'|'y'>,o
  for(const d of ['pc','tablet','sp'] as const){
   if(d!=='pc'&&!s.layoutCustomized[d])continue
   const list=s.layouts[d],cols=columns[d]
-  const w=Math.min(cols,origin?.w??(b.type==='button'?Math.ceil(cols/3):cols))
-  const h=origin?.h??(b.type==='image'||b.type==='youtube'?10:b.type==='heading'?4:3)
+  const defaults=initialBlockSize(b.type,d)
+  const w=Math.min(cols,origin?.w??defaults.w)
+  const h=origin?.h??defaults.h
   const end=Math.max(0,...list.map(l=>l.y+l.h))
-  let x=d===device&&position?Math.min(cols-w,position.x):0
-  let y=d===device&&position?position.y:end
-  if(list.some(l=>x<l.x+l.w&&x+w>l.x&&y<l.y+l.h&&y+h>l.y)){x=0;y=end}
-  list.push({i:b.id,x,y,w,h})
+  const candidate:Layout={i:b.id,x:0,y:end,w,h,fixedHeight:origin?.fixedHeight}
+  const free=(x:number,y:number)=>list.every(l=>!overlapsColumns({...candidate,x},l)||y>=l.y+l.h||y+h<=l.y)
+  if(d===device&&position){
+   const x=Math.max(0,Math.min(cols-w,position.x))
+   const y=position.y
+   if(free(x,y))Object.assign(candidate,{x,y})
+  }else if(mediaBlock(b.type)&&list.length){
+   const mediaIds=new Set(s.blocks.filter(block=>mediaBlock(block.type)).map(block=>block.id))
+   const last=[...list].sort((a,b)=>b.y-a.y||b.x-a.x).find(l=>mediaIds.has(l.i))
+   if(last&&last.y===Math.max(...list.map(l=>l.y)))
+    for(let x=0;x<=cols-w;x++)if(free(x,last.y)){Object.assign(candidate,{x,y:last.y});break}
+  }
+  list.push(candidate)
  }
 }
 export function addBlock(section:string,type:Block['type'],position?:Pick<Layout,'x'|'y'>){
@@ -52,6 +72,7 @@ export function addBlock(section:string,type:Block['type'],position?:Pick<Layout
  const b:Block={id:uid('b'),type,props:structuredClone(blocks[type].defaults),visible:{...visible},style:{align:'left'}}
  editSection(section,s=>append(s,b,device,position))
  useStudio.setState({selection:{kind:'block',section,block:b.id}})
+ return b.id
 }
 export function pasteBlock(section:string,source:Block){
  const {device}=useStudio.getState()
