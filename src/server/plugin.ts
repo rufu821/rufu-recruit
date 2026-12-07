@@ -2,8 +2,6 @@ import type {IncomingMessage,ServerResponse} from 'node:http'
 import {createReadStream} from 'node:fs'
 import {mkdir,readFile,readdir,rename,rm,stat,writeFile} from 'node:fs/promises'
 import {createHash,randomUUID} from 'node:crypto'
-import {execFile} from 'node:child_process'
-import {promisify} from 'node:util'
 import {basename,extname} from 'node:path'
 import type {Plugin} from 'vite'
 import multer from 'multer'
@@ -16,8 +14,8 @@ import {sanitize} from './sanitize'
 import {runtimeFile} from '../runtime/chunks'
 import {serveVideo} from './range'
 import {fontSample,convertFont} from '../theme/fonts'
+import {publishError,publishToGitHub} from './publish'
 
-const exec=promisify(execFile)
 const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:120*1024*1024,files:1,fields:12}}).single('file')
 const siteFile='content/site.json'
 const history='content/.history'
@@ -68,22 +66,14 @@ async function publish(){
  if(publishing)throw Error('公開処理を実行中です')
  publishing=true
  try{
-  await saving
-  const git=(...args:string[])=>exec('git',args,{timeout:120000,env:{...process.env,GIT_TERMINAL_PROMPT:'0'}})
-  const branch=(await git('branch','--show-current')).stdout.trim()
-  if(branch!=='main')throw Error('main ブランチで公開してください')
-  await git('remote','get-url','origin')
-  const value=await readSite()
-  await Promise.all(value.pages.map(p=>renderPage(value,p)))
-  await git('add','--','content/')
-  const changed=(await git('status','--porcelain','--','content/')).stdout.trim()
-  if(changed){
-   const date=new Intl.DateTimeFormat('sv-SE',{dateStyle:'short',timeStyle:'short'}).format(new Date())
-   await git('commit','--only','-m','サイト更新 '+date,'--','content/')
-  }
-  await git('push','-u','origin','main')
-  return {message:'GitHubに送信しました。Pagesの公開状況はActionsで確認できます。'}
- }catch(error){throw Error('公開できませんでした。README の Git・GitHub 設定を確認してください。\n'+(error as Error).message)}
+  const task=saving.then(async()=>{
+   const value=await readSite()
+   await Promise.all(value.pages.map(p=>renderPage(value,p)))
+   return publishToGitHub()
+  })
+  saving=task.then(()=>{},()=>{})
+  return await task
+ }catch(error){throw Error('公開できませんでした。\n'+publishError(error))}
  finally{publishing=false}
 }
 export function editorApi():Plugin{
