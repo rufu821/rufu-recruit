@@ -19,14 +19,33 @@ export function Rich({value,onChange,inline=false}:{value:string;onChange:(v:str
   <EditorContent editor={editor}/>
  </div>
 }
-export function Inline({value,change,rich=false,active,activate,phrase=false}:{value:string;change:(v:string)=>void;rich?:boolean;phrase?:boolean;active:boolean;activate:()=>void}){
+export function Inline({value,change,rich=false,active,activate,finish,phrase=false}:{value:string;change:(v:string)=>void;rich?:boolean;phrase?:boolean;active:boolean;activate:()=>void;finish:()=>void}){
  const editable=useRef<HTMLSpanElement>(null)
- useLayoutEffect(()=>{if(active&&!rich)editable.current?.focus()},[active,rich])
+ const cancelled=useRef(false)
+ useLayoutEffect(()=>{
+  const element=editable.current
+  if(!active||rich||!element)return
+  cancelled.current=false
+  element.focus({preventScroll:true})
+  const range=document.createRange()
+  range.selectNodeContents(element)
+  range.collapse(false)
+  const selection=window.getSelection()
+  selection?.removeAllRanges()
+  selection?.addRange(range)
+ },[active,rich])
  if(rich){
   if(active)return <Rich value={value} onChange={change} inline/>
-  return <div className="inline-display" onClick={activate} dangerouslySetInnerHTML={{__html:(phrase?phraseHtml:(s:string)=>s)(DOMPurify.sanitize(value,{ALLOWED_TAGS:['p','br','strong','em','b','i','span','a'],ALLOWED_ATTR:['href','style']}))}}/>
+  return <div className="inline-display" tabIndex={0} onClick={e=>{e.stopPropagation();activate()}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();activate()}}} dangerouslySetInnerHTML={{__html:(phrase?phraseHtml:(s:string)=>s)(DOMPurify.sanitize(value||'文字を入力',{ALLOWED_TAGS:['p','br','strong','em','b','i','span','a'],ALLOWED_ATTR:['href','style']}))}}/>
  }
- return <span ref={editable} key={active?'editing':'reading'} suppressContentEditableWarning contentEditable={active?'plaintext-only':false} data-inline={active?'':undefined} className="inline-display" onClick={e=>{
-  if(!active)activate()
- }} onBlur={e=>{if(active)change(e.currentTarget.innerText)}} onKeyDown={e=>{if(e.key==='Enter'){e.preventDefault();e.currentTarget.blur()}}}>{!active&&phrase?<Phrase text={value}/>:value}</span>
+ const display=value||(active?'':'文字を入力')
+ return <span ref={editable} key={active?'editing':'reading'} suppressContentEditableWarning contentEditable={active?'plaintext-only':false} tabIndex={0} data-inline={active?'':undefined} className="inline-display" onClick={e=>{e.stopPropagation();if(!active)activate()}} onBlur={e=>{
+  if(!active)return
+  if(!cancelled.current)change(e.currentTarget.innerText)
+  finish()
+ }} onKeyDown={e=>{
+  if(e.nativeEvent.isComposing)return
+  if(e.key==='Escape'&&active){e.stopPropagation();cancelled.current=true;e.currentTarget.blur()}
+  if(e.key==='Enter'){e.preventDefault();if(active)e.currentTarget.blur();else activate()}
+ }}>{!active&&phrase?<Phrase text={display}/>:display}</span>
 }

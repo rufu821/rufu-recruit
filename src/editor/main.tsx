@@ -4,7 +4,7 @@ import {Box,Check,ChevronDown,Copy,Eye,EyeOff,FileText,FolderOpen,Layers,Monitor
 import {blocks} from '../blocks'
 import {schema,uid,type Block,type Device,type Page,type Site} from '../schema'
 import {fontVariant} from '../theme/catalog'
-import {fonts,tokens} from '../theme'
+import {fonts,heroFont,tokens} from '../theme'
 import {AssetLibrary,MediaDialog,useAssets,type Asset,type Media} from './assets'
 import {Canvas,insertSection} from './canvas'
 import {icons,sectionNames} from './icons'
@@ -67,6 +67,8 @@ function App(){
  const {site,pageId,device,selection,saved,past,future,undo,redo}=useStudio()
  const [message,setMessage]=useState('')
  const [busy,setBusy]=useState(false)
+ const [publishing,setPublishing]=useState(false)
+ const [publishResult,setPublishResult]=useState<{url:string;actions:string}|null>(null)
  const [menu,setMenu]=useState(false)
  const [mobilePanel,setMobilePanel]=useState<'left'|'right'|null>(null)
  const [draft,setDraft]=useState<Draft|null>(null)
@@ -96,7 +98,7 @@ function App(){
  useEffect(()=>{
   if(!site)return
   const t=tokens(site.theme)
-  const selected=new Set([t.heading,t.body,...site.pages.flatMap(p=>p.sections.flatMap(s=>s.blocks.map(b=>b.typography?.font||'')))])
+  const selected=new Set([t.heading,t.body,heroFont(site.theme),...site.pages.flatMap(p=>p.sections.flatMap(s=>s.blocks.map(b=>b.typography?.font||'')))])
   const style=document.createElement('style')
   const weights=site.pages.flatMap(p=>p.sections.flatMap(s=>s.blocks.map(b=>b.typography?.weight||400)))
   const bundled=[...selected].filter(f=>fonts.includes(f)).flatMap(f=>[...new Set([400,700,...weights].map(w=>fontVariant(f,w).weight))].map(w=>`@font-face{font-family:"${f}";font-weight:${w};font-display:swap;src:url("/editor-font?name=${encodeURIComponent(f)}&weight=${w}")}`))
@@ -126,10 +128,16 @@ function App(){
   try{const result=await api<{url:string}>('preview',{value:site,page:page.id});tab.location.href=result.url}catch(e){tab.close();setMessage((e as Error).message)}
  }
  async function publish(){
-  if(!window.confirm('保存して、GitHub の main ブランチに送信しますか？'))return
-  if(!await save())return
-  setBusy(true)
-  try{setMessage((await api('publish',{})).message)}catch(e){setMessage((e as Error).message)}finally{setBusy(false)}
+  if(!window.confirm('現在の内容を保存してGitHub Pagesに公開しますか？'))return
+  setPublishResult(null)
+  setPublishing(true)
+  try{
+   if(!await save())return
+   setMessage('公開準備中です。GitHubのログイン画面が開いたら、認証を完了してください。')
+   const result=await api<{message:string;url:string;actions:string}>('publish',{})
+   setPublishResult(result)
+   setMessage(result.message)
+  }catch(e){setMessage((e as Error).message)}finally{setPublishing(false)}
  }
  useEffect(()=>{
   const onKey=(e:KeyboardEvent)=>{
@@ -185,11 +193,11 @@ function App(){
    </div>
    <div className="header-tools"><button className="icon-button" title="元に戻す (Ctrl+Z)" aria-label="元に戻す" disabled={!past.length} onClick={undo}><Undo2 size={17}/></button><button className="icon-button" title="やり直す (Ctrl+Shift+Z)" aria-label="やり直す" disabled={!future.length} onClick={redo}><Redo2 size={17}/></button></div>
    <div className="device-switch" aria-label="編集する端末">{modes.map(([id,label,Icon])=><button key={id} aria-label={label} aria-pressed={device===id} className={device===id?'active':''} onClick={()=>useStudio.setState({device:id})}><Icon size={16}/><span>{label}</span></button>)}</div>
-   <div className="header-actions"><button className="icon-button mobile-open" aria-label="パーツを開く" onClick={()=>setMobilePanel(v=>v==='left'?null:'left')}><PanelLeft size={17}/></button><button className="icon-button mobile-open" aria-label="設定を開く" onClick={()=>setMobilePanel(v=>v==='right'?null:'right')}><PanelRight size={17}/></button><button className="secondary-button" onClick={()=>void preview()}><Eye size={16}/><span>プレビュー</span></button><button className="secondary-button save-button" disabled={busy} onClick={()=>void save()}><Save size={15}/><span>保存</span></button><button className="primary-button" disabled={busy} onClick={()=>void publish()}><Upload size={15}/><span>公開</span></button></div>
+   <div className="header-actions"><button className="icon-button mobile-open" aria-label="パーツを開く" onClick={()=>setMobilePanel(v=>v==='left'?null:'left')}><PanelLeft size={17}/></button><button className="icon-button mobile-open" aria-label="設定を開く" onClick={()=>setMobilePanel(v=>v==='right'?null:'right')}><PanelRight size={17}/></button><button className="secondary-button" onClick={()=>void preview()}><Eye size={16}/><span>プレビュー</span></button><button className="secondary-button save-button" disabled={busy||publishing} onClick={()=>void save()}><Save size={15}/><span>保存</span></button><button className="primary-button" disabled={busy||publishing} onClick={()=>void publish()}><Upload size={15}/><span>{publishing?'公開中…':'公開'}</span></button></div>
   </header>
-  <div className="studio-body"><Sidebar page={page} device={device} media={media}/><Canvas key={page.id} site={site} page={page} device={device}/><Inspector site={site} page={page} device={device} media={media}/></div>
+  <div className="studio-body"><Sidebar page={page} device={device} media={media}/><Canvas key={page.id} site={site} page={page} device={device} media={media}/><Inspector site={site} page={page} device={device} media={media}/></div>
   <footer className="studio-status"><span className={dirty?'status-dot dirty':'status-dot'}/><strong>{dirty?'未保存の変更あり':'保存済み'}</strong><span className="status-divider"/><span>{page.sections.length} セクション</span><span>{page.sections.reduce((n,s)=>n+s.blocks.length,0)} ブロック</span><span className="status-spacer"/><span><Command size={13}/> Ctrl+S で保存</span><a href="/README.md" target="_blank" rel="noreferrer">使い方 <ArrowUpRight size={12}/></a></footer>
-  {(message||media.error)&&<div className="toast" role="status"><Check size={16}/><div>{message||media.error}</div>{message&&<button aria-label="通知を閉じる" onClick={()=>setMessage('')}>×</button>}</div>}
+  {(message||media.error)&&<div className="toast" role="status"><Check size={16}/><div>{message||media.error}{publishResult&&<div className="publish-links"><a href={publishResult.actions} target="_blank" rel="noreferrer">公開状況</a><a href={publishResult.url} target="_blank" rel="noreferrer">公開サイト</a></div>}</div>{message&&<button aria-label="通知を閉じる" onClick={()=>{setMessage('');setPublishResult(null)}}>×</button>}</div>}
   <MediaDialog media={media}/>
   {draft&&<div className="dialog-backdrop"><div className="dialog-card" role="dialog" aria-label="下書きの復元"><h2>下書きを復元しますか？</h2><p>保存ファイルより新しい下書きが見つかりました。</p><div className="dialog-actions"><button className="secondary-button" onClick={()=>{localStorage.removeItem(draftKey);setDraft(null);setDraftReady(true)}}>ファイルを開く</button><button className="primary-button" onClick={()=>{useStudio.getState().load(draft.value,original||draft.value);setDraft(null);setDraftReady(true)}}>下書きを復元</button></div></div></div>}
  </div>

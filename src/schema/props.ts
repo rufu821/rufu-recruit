@@ -8,10 +8,10 @@ const cols=z.number().int().min(1).max(12)
 export const propsSchemas={
  heading:z.object({text,level:z.enum(['h1','h2','h3','h4']),size:text,align:text,decoration:text}).partial(),
  text:z.object({html:text}).partial(),
- image:z.object({src:asset,alt:text,zoom:z.boolean(),sequence:z.boolean(),alternate:asset,fit:z.enum(['cover','contain']),radius:count,href:text}).partial(),
+ image:z.object({src:asset,alt:text,zoom:z.boolean(),sequence:z.boolean(),alternate:asset,fit:z.enum(['cover','contain']),ratio:z.enum(['auto','16:9','4:3','1:1','9:16']),radius:count,href:text}).partial(),
  button:z.object({apply:z.boolean(),label:text,href:text,variant:text,size:text,icon:text}).partial(),
  stats:z.object({items:entries({number:text,unit:text,label:text})}).partial(),
- youtube:z.object({items:entries({url:text,title:text,thumbnail:text,blocked:z.boolean(),status:count}),mode:text,pc:cols,tablet:cols,sp:cols}).partial(),
+ youtube:z.object({items:entries({url:text,title:text,thumbnail:text,blocked:z.boolean(),status:count}),mode:text,shape:z.enum(['wide','original']),pc:cols,tablet:cols,sp:cols}).partial(),
  gallery:z.object({sequence:z.boolean(),items:entries({src:asset,alt:text}),pc:cols,tablet:cols,sp:cols}).partial(),
  profile:z.object({src:asset,name:text,role:text,bio:text,items:z.array(social)}).partial(),
  timeline:z.object({items:entries({time:text,title:text,description:text})}).partial(),

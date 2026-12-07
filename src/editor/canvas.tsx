@@ -1,16 +1,19 @@
 import {useEffect,useLayoutEffect,useMemo,useRef,useState,type CSSProperties,type PointerEvent,type ReactNode} from 'react'
 import GridLayout,{noCompactor,type Layout as GridItems} from 'react-grid-layout'
 import {createScaledStrategy} from 'react-grid-layout/core'
-import {ArrowDown,ArrowUp,Copy,GripVertical,Layers,Plus,SlidersHorizontal,Trash2} from 'lucide-react'
+import {ArrowDown,ArrowUp,Copy,GripVertical,Layers,Pencil,Plus,Sparkles,Trash2,Type,X} from 'lucide-react'
 import {DecorationLayer} from '../blocks/decorations'
 import {createTemplate,templates,TemplateThumbnail} from './templates'
 import {Background,BlockContent,blocks} from '../blocks'
 import {imagePath,safeLink} from '../blocks/shared'
-import {columns,getLayout,newSection,uid,visible,widths,type Block,type Device,type Layout,type Page,type Section,type Site} from '../schema'
+import {columns,compactSection,fitLayout,getLayout,heightRows,initialBlockSize,mediaBlock,sectionPadding,sectionWidth,uid,widths,type Block,type Device,type Page,type Section,type Site} from '../schema'
 import {themeStyle} from '../theme'
 import {Inline} from './inline'
 import {sectionNames} from './icons'
-import {addBlock,editBlock,editPage,editSection,pasteBlock,removeBlock,reorderBlock,useStudio} from './store'
+import {addBlock,editBlock,editPage,editSection,pasteBlock,removeBlock,reorderBlock,saveLayout,useStudio} from './store'
+import {BlockFields} from './inspector'
+import {MotionControls,TextControls} from './extensions'
+import type {Media} from './assets'
 import 'react-grid-layout/css/styles.css'
 import 'react-resizable/css/styles.css'
 
@@ -48,17 +51,7 @@ function NaturalSize({id,onSize,children}:{id:string;onSize:(id:string,height:nu
  },[id,onSize])
  return <div ref={node} className="natural-size">{children}</div>
 }
-function expands(input:Layout[],heights:Record<string,number>,gap:number){
- const next:Layout[]=[]
- for(const l of [...input].sort((a,b)=>a.y-b.y||a.x-b.x)){
-  let y=l.y
-  const h=Math.max(l.h,Math.ceil(((heights[l.i]||0)+gap)/(8+gap)))
-  for(const prev of [...next].sort((a,b)=>a.y-b.y))if(l.x<prev.x+prev.w&&l.x+l.w>prev.x&&y<prev.y+prev.h&&y+h>prev.y)y=prev.y+prev.h
-  next.push({...l,y,h})
- }
- return next
-}
-function SectionCanvas({section,device,scale,index}:{section:Section;device:Device;scale:number;index:number}){
+function SectionCanvas({section,device,scale,index,editContent}:{section:Section;device:Device;scale:number;index:number;editContent:()=>void}){
  const selection=useStudio(s=>s.selection)
  const [heights,setHeights]=useState<Record<string,number>>({})
  const [inline,setInline]=useState('')
@@ -73,19 +66,27 @@ function SectionCanvas({section,device,scale,index}:{section:Section;device:Devi
   observer.observe(grid.current)
   return ()=>observer.disconnect()
  },[])
- useEffect(()=>{setInline('')},[selection])
  const gap=section.gap[device]
- const items=useMemo(()=>expands(getLayout(section,device),heights,gap),[section,device,heights,gap])
+ const compact=compactSection(section)
+ const sourceItems=useMemo(()=>getLayout(section,device),[section,device])
+ const items=useMemo(()=>fitLayout(sourceItems,item=>{
+  const block=section.blocks.find(b=>b.id===item.i)
+  const measured=heights[item.i]===undefined?undefined:heightRows(heights[item.i],gap)
+  const auto=block&&mediaBlock(block.type)||compact
+  return Math.max(auto&&!item.fixedHeight?1:item.h,measured??(auto?Math.min(3,item.h):item.h))
+ },compact),[section,sourceItems,heights,gap,compact])
  const title=sectionNames[section.anchor]||section.anchor||'セクション'
- const saveGrid=(layout:GridItems)=>{
-  editSection(section.id,s=>{
-   const updated=layout.filter(l=>s.blocks.some(b=>b.id===l.i)).map(({i,x,y,w,h})=>({i,x,y,w,h}))
-   const previous=device==='pc'||s.layoutCustomized[device]?s.layouts[device]:s.layouts.pc.map(l=>({...l,x:0,w:columns[device]}))
-   s.layouts[device]=[...updated,...previous.filter(l=>!updated.some(v=>v.i===l.i))]
-   if(device!=='pc')s.layoutCustomized[device]=true
+ const saveGrid=(layout:GridItems,resized?:string)=>{
+  const updated=layout.flatMap(({i,x,y,w,h})=>{
+   const source=sourceItems.find(item=>item.i===i)
+   const block=section.blocks.find(b=>b.id===i)
+   if(!source||!block)return []
+   const fixedHeight=resized===i&&!mediaBlock(block.type)&&h!==items.find(item=>item.i===i)?.h?true:source.fixedHeight
+   return [{...source,x,y,w,h:fixedHeight&&resized===i?h:source.h,fixedHeight}]
   })
+  saveLayout(section.id,device,updated)
  }
- const select=()=>useStudio.setState({selection:{kind:'section',section:section.id}})
+ const select=()=>{setInline('');useStudio.setState({selection:{kind:'section',section:section.id}})}
  const settings=useStudio(s=>s.site?.settings)
  function moveDecor(id:string,mode:'move'|'size'|'rotate',event:PointerEvent<HTMLElement>){
   event.preventDefault();event.stopPropagation()
@@ -127,31 +128,35 @@ function SectionCanvas({section,device,scale,index}:{section:Section;device:Devi
   window.addEventListener('pointercancel',finish)
  }
  const mediaContext={editing:true,device,settings,asset:(p:string)=>imagePath(p)?'/'+p:'',link:safeLink}
- const pad=Math.round(Math.max(18,Math.min(widths[device]*.05,74)))
- const inlineWidth=section.width==='contained'?1056:section.width==='wide'?1280:2000
+ const pad=sectionPadding(device)
+ const inlineWidth=sectionWidth(section)
  return <div className={`canvas-section-wrap ${selected?'section-selected':''}`}>
   <div className="canvas-section-toolbar" onClick={select}><span><Layers size={13}/>{title}</span><span className="section-code">セクション {String(index+1).padStart(2,'0')}</span></div>
   <section className={`site-section canvas-section ${section.fullHeight?'full-height':''} ${section.anchor==='top'||section.fullHeight&&section.background.type==='video'?'hero-section':''}`} style={{paddingInline:pad,paddingBlock:section.padding[device],minHeight:section.fullHeight?(device==='sp'?580:525):undefined}} onClick={e=>{if(e.target===e.currentTarget)select()}}>
    <Background section={section} context={mediaContext}/><DecorationLayer items={section.decorations} context={mediaContext} device={device} edit={selection?.kind==='section'&&selected?moveDecor:undefined}/>
-   <div className="section-inner" ref={grid} style={{maxWidth:inlineWidth}}>
+   <div className="section-inner" ref={grid} style={{maxWidth:Number.isFinite(inlineWidth)?inlineWidth:'none'}}>
     {section.anchor==='top'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
     {!section.visible[device]?<button className="hidden-section" onClick={()=>editSection(section.id,s=>{s.visible[device]=true})}>この端末で非表示 · 表示する</button>:
-    innerWidth>0&&<GridLayout width={innerWidth} layout={items} gridConfig={{cols:columns[device],rowHeight:8,margin:[gap,gap],containerPadding:[0,0]}} compactor={noCompactor} dragConfig={{handle:'.block-grip',cancel:'[data-inline],input,textarea,a,.rich-toolbar'}} resizeConfig={{handles:['se']}} positionStrategy={createScaledStrategy(scale)} dropConfig={{enabled:true,defaultItem:{w:Math.min(columns[device],3),h:3}}} onDrop={(layout,item,event)=>{
+    innerWidth>0&&<GridLayout width={innerWidth} layout={items} gridConfig={{cols:columns[device],rowHeight:8,margin:[gap,gap],containerPadding:[0,0]}} compactor={noCompactor} dragConfig={{handle:'.block-grip',cancel:'[data-inline],input,textarea,a,.rich-toolbar'}} resizeConfig={{handles:['se']}} positionStrategy={createScaledStrategy(scale)} dropConfig={{enabled:true,defaultItem:{w:Math.min(columns[device],3),h:3}}} onDropDragOver={event=>{
+     const type=event.dataTransfer?.getData('application/rufu-block') as Block['type']
+     return blocks[type]?initialBlockSize(type,device):undefined
+    }} onDrop={(layout,item,event)=>{
      const type=(event as DragEvent).dataTransfer?.getData('application/rufu-block') as Block['type']
      if(type&&blocks[type]){if(item){saveGrid(layout);addBlock(section.id,type,item)}else addBlock(section.id,type)}
-    }} onDragStop={saveGrid} onResizeStop={saveGrid} style={{minHeight:items.length?undefined:64}}>
+    }} onDragStop={layout=>saveGrid(layout)} onResizeStop={(layout,_previous,current)=>saveGrid(layout,current?.i)} style={{minHeight:items.length?undefined:64}}>
      {items.map(l=>{
       const b=section.blocks.find(b=>b.id===l.i)!
       const active=selection?.kind==='block'&&selection.block===b.id
-      const choose=()=>{if(!active)useStudio.setState({selection:{kind:'block',section:section.id,block:b.id}})}
-      const useInline=(key:string,value:string,rich?:boolean)=><Inline value={value} rich={rich} phrase={b.typography?.phrase??(b.type==='heading'||b.type==='button')} active={inline===b.id+key} activate={()=>{choose();requestAnimationFrame(()=>setInline(b.id+key))}} change={text=>editBlock(section.id,b.id,draft=>{draft.props[key]=text})}/>
+      const choose=()=>{if(!active){setInline('');useStudio.setState({selection:{kind:'block',section:section.id,block:b.id}})}}
+      const openContent=()=>{choose();editContent()}
+      const useInline=(key:string,value:string,rich?:boolean)=><Inline value={value} rich={rich} phrase={b.typography?.phrase??(b.type==='heading'||b.type==='button')} active={active&&inline===b.id+key} activate={()=>{choose();setInline(b.id+key)}} finish={()=>setInline('')} change={text=>editBlock(section.id,b.id,draft=>{draft.props[key]=text})}/>
       const move=(distance:number)=>{
        const i=section.blocks.findIndex(v=>v.id===b.id)
        const target=section.blocks[i+distance]
        if(target)reorderBlock(section.id,b.id,target.id)
       }
-      return <div key={b.id} className={`canvas-grid-item ${active?'grid-item-selected':''}`} onClick={e=>{e.stopPropagation();choose()}}>
-       <div className="item-tools"><button className="block-grip" aria-label="ドラッグして移動" onPointerDown={choose}><GripVertical size={15}/></button>{active&&<><span>{blocks[b.type].label}</span><button title="複製" onClick={()=>pasteBlock(section.id,b)}><Copy size={14}/></button><button title="上へ" onClick={()=>move(-1)}><ArrowUp size={14}/></button><button title="下へ" onClick={()=>move(1)}><ArrowDown size={14}/></button><button title="スタイル" onClick={()=>{window.dispatchEvent(new CustomEvent('rufu-style'))}}><SlidersHorizontal size={14}/></button><button title="削除" onClick={()=>removeBlock(section.id,b.id)}><Trash2 size={14}/></button></>}</div>
+      return <div key={b.id} className={`canvas-grid-item ${active?'grid-item-selected':''}`} onClick={e=>{e.stopPropagation();if((e.target as HTMLElement).closest('.block-empty'))openContent();else choose()}} onDoubleClick={e=>{if(!(e.target as HTMLElement).closest('.inline-display,[data-inline],button'))openContent()}}>
+       <div className="item-tools"><button className="block-grip" aria-label="ドラッグして移動" onPointerDown={choose}><GripVertical size={15}/></button>{active&&<><span>{blocks[b.type].label}</span><button title="内容を編集" onClick={openContent}><Pencil size={14}/></button><button title="複製" onClick={()=>pasteBlock(section.id,b)}><Copy size={14}/></button><button title="上へ" onClick={()=>move(-1)}><ArrowUp size={14}/></button><button title="下へ" onClick={()=>move(1)}><ArrowDown size={14}/></button><button title="削除" onClick={()=>removeBlock(section.id,b.id)}><Trash2 size={14}/></button></>}</div>
        <NaturalSize id={b.id} onSize={onSize}><BlockContent block={b} context={{...mediaContext,inline:useInline}}/></NaturalSize>
       </div>
      })}
@@ -160,10 +165,27 @@ function SectionCanvas({section,device,scale,index}:{section:Section;device:Devi
   </section>
  </div>
 }
-export function Canvas({site,page,device}:{site:Site;page:Page;device:Device}){
+export function Canvas({site,page,device,media}:{site:Site;page:Page;device:Device;media:Media}){
  const frame=useRef<HTMLDivElement>(null),surface=useRef<HTMLDivElement>(null)
  const [available,setAvailable]=useState(760),[height,setHeight]=useState(800)
  const [zoom,setZoom]=useState<number|null>(null)
+ const [panel,setPanel]=useState<'content'|'type'|'motion'|null>(null)
+ const selection=useStudio(s=>s.selection)
+ const selectedSection=selection&&'section' in selection?page.sections.find(section=>section.id===selection.section):undefined
+ const selectedBlock=selection?.kind==='block'?selectedSection?.blocks.find(block=>block.id===selection.block):undefined
+ const dialog=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{if(panel&&selectedBlock&&!dialog.current?.open)dialog.current?.showModal()},[panel,selectedBlock?.id])
+ useEffect(()=>{if(media.trim&&dialog.current?.open)dialog.current.close()},[media.trim])
+ function setWidth(fraction:number,edge?:'left'|'right'){
+  if(!selectedSection||!selectedBlock)return
+  const cols=columns[device]
+  const layout=getLayout(selectedSection,device)
+  const current=layout.find(item=>item.i===selectedBlock.id)
+  if(!current)return
+  const w=fraction?Math.max(1,Math.round(cols*fraction)):Math.min(current.w,Math.ceil(cols/2))
+  const x=edge==='left'?0:edge==='right'?cols-w:Math.min(current.x,cols-w)
+  saveLayout(selectedSection.id,device,layout.map(item=>item===current?{...item,x,w}:item))
+ }
  const width=widths[device]
  const scale=zoom??Math.max(.1,Math.min(1,(available-48)/width))
  useLayoutEffect(()=>{
@@ -175,12 +197,24 @@ export function Canvas({site,page,device}:{site:Site;page:Page;device:Device}){
  },[])
  return <main className="studio-workspace">
   <div className="workspace-bar"><div className="breadcrumbs"><span>ページ</span><span>/</span><strong>{page.slug?' /'+page.slug:'トップページ'}</strong></div><div className="zoom-controls"><span>{width} px</span><select aria-label="ズーム" value={zoom??'auto'} onChange={e=>setZoom(e.target.value==='auto'?null:Number(e.target.value))}><option value="auto">{Math.floor(scale*100)}% · 自動</option><option value="0.5">50%</option><option value="0.75">75%</option><option value="1">100%</option></select></div></div>
+  {selectedSection&&<div className="canvas-quick" aria-label="キャンバス操作">
+   {selectedBlock&&<><strong>{blocks[selectedBlock.type].label}</strong><button onClick={()=>setPanel('content')}><Pencil size={14}/>内容を編集</button><button onClick={()=>setPanel('type')}><Type size={14}/>文字</button><button onClick={()=>setPanel('motion')}><Sparkles size={14}/>動き</button><div className="canvas-width-tools" aria-label="ブロックの幅"><button onClick={()=>setWidth(1/3)}>1/3幅</button><button onClick={()=>setWidth(1/2)}>半幅</button><button onClick={()=>setWidth(1)}>全幅</button><button onClick={()=>setWidth(0,'left')}>左寄せ</button><button onClick={()=>setWidth(0,'right')}>右寄せ</button></div></>}
+   <button aria-pressed={compactSection(selectedSection)} onClick={()=>editSection(selectedSection.id,section=>{section.compact=!compactSection(section)})}>空白を詰める</button>
+  </div>}
+  {panel&&selectedSection&&selectedBlock&&<dialog ref={dialog} className="canvas-edit-dialog" onClose={()=>setPanel(null)} aria-label={`${blocks[selectedBlock.type].label}を編集`}>
+   <header><h2>{blocks[selectedBlock.type].label}の{panel==='content'?'内容':panel==='type'?'文字スタイル':'エフェクト'}</h2><button aria-label="閉じる" onClick={()=>dialog.current?.close()}><X size={18}/></button></header>
+   <div className="canvas-edit-fields">
+    {panel==='content'&&<BlockFields key={selectedBlock.id} block={selectedBlock} section={selectedSection.id} media={media}/>}
+    {panel==='type'&&<TextControls value={selectedBlock.typography} site={site} phraseDefault={['heading','button'].includes(selectedBlock.type)} change={value=>editBlock(selectedSection.id,selectedBlock.id,block=>{block.typography=value})}/>}
+    {panel==='motion'&&<MotionControls block={selectedBlock} change={value=>editBlock(selectedSection.id,selectedBlock.id,block=>{block.effect=value})} beforePreview={()=>dialog.current?.close()}/>}
+   </div>
+  </dialog>}
   <div className="workspace-scroll" ref={frame}>
    <div className="canvas-frame" style={{width:width*scale,height:Math.ceil(height*scale)}}>
     <div className={`canvas-surface device-${device}`} ref={surface} style={{width,transform:`scale(${scale})`}}>
      <div className="canvas-window"><span/><span/><span/><div>{page.slug?'/'+page.slug+'/':'/'} — {page.title}</div></div>
      <div className="site-scope canvas-site" data-theme={site.theme.preset} style={themeStyle(site.theme) as CSSProperties}>
-      {page.sections.map((section,index)=><div key={section.id}><SectionCanvas section={section} device={device} scale={scale} index={index}/><AddSection index={index+1} small={index<page.sections.length-1}/></div>)}
+      {page.sections.map((section,index)=><div key={section.id}><SectionCanvas section={section} device={device} scale={scale} index={index} editContent={()=>setPanel('content')}/><AddSection index={index+1} small={index<page.sections.length-1}/></div>)}
       {!page.sections.length&&<AddSection index={0}/>}
      </div>
     </div>
