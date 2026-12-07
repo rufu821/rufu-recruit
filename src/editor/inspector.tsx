@@ -71,6 +71,7 @@ function SectionProperties({section,device,media}:{section:Section;device:Device
  return <>
   <Group name="基本設定">
    <Input label="アンカーID"><div className="prefix-field"><span>#</span><input value={section.anchor} onChange={e=>edit(s=>{s.anchor=e.target.value})}/></div></Input>
+   <Input label="折りたたみボタンのラベル"><input maxLength={80} value={section.disclosure??''} placeholder="制作物はこちら" onChange={e=>edit(s=>{s.disclosure=e.target.value||undefined})}/></Input>
    <Input label="コンテンツ幅"><select value={section.width} onChange={e=>edit(s=>{s.width=e.target.value as Section['width']})}><option value="contained">標準</option><option value="wide">ワイド</option><option value="full">全幅</option></select></Input>
    <div className="switch-row">画面いっぱいに表示<button className={`toggle ${section.fullHeight?'on':''}`} role="switch" aria-label="画面いっぱいに表示" aria-checked={section.fullHeight} onClick={()=>edit(s=>{s.fullHeight=!s.fullHeight})}/></div>
    <div className="split-fields"><Input label="上下の余白"><div className="suffix-field"><input type="number" min={0} value={section.padding[device]} onChange={e=>edit(s=>{s.padding[device]=Math.max(0,Number(e.target.value))})}/><span>px</span></div></Input><Input label="ブロック間隔"><div className="suffix-field"><input type="number" min={0} value={section.gap[device]} onChange={e=>edit(s=>{s.gap[device]=Math.max(0,Number(e.target.value))})}/><span>px</span></div></Input></div>

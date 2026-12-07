@@ -106,7 +106,14 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
    css.push(`@media ${media}{${lines.join('')}}`)
   }
   const style=Object.fromEntries(devices.flatMap(d=>[[`--gap-${d}`,s.gap[d]+'px'],[`--pad-${d}`,s.padding[d]+'px']])) as CSSProperties
-  return <section key={s.id} id={s.anchor||undefined} className={`site-section ${sid} width-${s.width} ${s.fullHeight?'full-height':''} ${s.anchor==='top'||s.fullHeight&&s.background.type==='video'?'hero-section':''}`} style={style}><Background section={s} context={context}/><DecorationLayer items={s.decorations} context={context}/><div className="section-inner">{s.anchor==='top'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}<div className={`public-grid${compact?' compact-grid':''}`}>{list.map((b,i)=><div key={b.id} className={`grid-block item-${i}`}><BlockContent block={b} context={context}/></div>)}</div></div></section>
+  const content=<div className={`public-grid${compact?' compact-grid':''}`}>{list.map((b,i)=><div key={b.id} className={`grid-block item-${i}`}><BlockContent block={b} context={context}/></div>)}</div>
+  return <section key={s.id} id={s.anchor||undefined} className={`site-section ${sid} width-${s.width} ${s.fullHeight?'full-height':''} ${s.anchor==='top'||s.fullHeight&&s.background.type==='video'?'hero-section':''}`} style={style}>
+   <Background section={s} context={context}/><DecorationLayer items={s.decorations} context={context}/>
+   <div className="section-inner">
+    {s.anchor==='top'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
+    {s.disclosure?<details className="section-disclosure"><summary><span>{s.disclosure}</span><span className="disclosure-arrow" aria-hidden="true">↓</span></summary><div className="disclosure-content">{content}</div></details>:content}
+   </div>
+  </section>
  })
  const home=site.pages.find(entry=>entry.slug==='')||site.pages[0]
  const uri=canonical(page.slug)

@@ -136,6 +136,7 @@ function SectionCanvas({section,device,scale,index,editContent}:{section:Section
    <Background section={section} context={mediaContext}/><DecorationLayer items={section.decorations} context={mediaContext} device={device} edit={selection?.kind==='section'&&selected?moveDecor:undefined}/>
    <div className="section-inner" ref={grid} style={{maxWidth:Number.isFinite(inlineWidth)?inlineWidth:'none'}}>
     {section.anchor==='top'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
+    {section.disclosure&&<button type="button" className="disclosure-editor-label" onClick={select}>{section.disclosure}<span aria-hidden="true">↓</span></button>}
     {!section.visible[device]?<button className="hidden-section" onClick={()=>editSection(section.id,s=>{s.visible[device]=true})}>この端末で非表示 · 表示する</button>:
     innerWidth>0&&<GridLayout width={innerWidth} layout={items} gridConfig={{cols:columns[device],rowHeight:8,margin:[gap,gap],containerPadding:[0,0]}} compactor={noCompactor} dragConfig={{handle:'.block-grip',cancel:'[data-inline],input,textarea,a,.rich-toolbar'}} resizeConfig={{handles:['se']}} positionStrategy={createScaledStrategy(scale)} dropConfig={{enabled:true,defaultItem:{w:Math.min(columns[device],3),h:3}}} onDropDragOver={event=>{
      const type=event.dataTransfer?.getData('application/rufu-block') as Block['type']
