@@ -4,7 +4,7 @@ import {createRequire} from 'node:module'
 import {join} from 'node:path'
 import type {Page,Site} from '../schema'
 import {catalog,fontVariant} from './catalog'
-import {tokens} from './index'
+import {heroFont,tokens} from './index'
 const subset=createRequire(import.meta.url)('subset-font') as (font:Buffer,letters:string,options:{targetFormat:string})=>Promise<Buffer>
 export const convertFont=(buffer:Buffer,letters:string)=>subset(buffer,letters,{targetFormat:'woff2'})
 const entry=(family:string)=>Object.hasOwn(catalog,family)?catalog[family as keyof typeof catalog]:undefined
@@ -20,10 +20,12 @@ export function fontRequests(site:Site,page:Page){
  const pairs=new Map<string,{family:string;weight:number}>()
  function add(family:string,weight:number){if(entry(family)||site.settings?.fonts?.some(f=>f.name===family))pairs.set(family+':'+weight,{family,weight})}
  add(theme.body,400)
+ add(theme.body,700)
  for(const section of page.sections)for(const block of section.blocks){
   const heading=['heading','stats'].includes(block.type)
   const override=block.typography?.font
-  const family=override==='heading'?theme.heading:override==='body'?theme.body:override||(heading?theme.heading:theme.body)
+  const fallback=block.type==='heading'&&block.props.size==='特大'?heroFont(site.theme):heading?theme.heading:theme.body
+  const family=override==='heading'?theme.heading:override==='body'?theme.body:override||fallback
   add(family,block.typography?.weight??(['heading','button','stats','profile','timeline','projects','recruit','faq','tape','badge','countdown'].includes(block.type)?700:400))
   if(block.type==='text'&&/<(?:strong|b)[ >]/.test(block.props.html||''))add(family,700)
  }
