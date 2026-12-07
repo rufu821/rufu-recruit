@@ -24,14 +24,14 @@ export function BlockContent({block,context}:{block:Block;context:Context}){
  const props=block.props
  if(def.empty?.(props)){
   if(!context.editing)return null
-  if(block.type!=='button')return <div className="block-empty">{block.type==='youtube'?'URLを貼ってください':block.type==='image'||block.type==='gallery'?'画像を設定してください':'内容を設定してください'}</div>
+  if(!['button','heading','text'].includes(block.type))return <div className="block-empty">{block.type==='youtube'?'URLを貼り付け':block.type==='image'||block.type==='gallery'?'画像を選択':'内容を編集'}</div>
  }
  const s=block.style
  const fx=block.effect
  const typography=textStyle(block.typography)
  const textFlags=Object.fromEntries(Object.entries(typography).filter(([,value])=>value!==undefined).map(([key])=>[key.replace('--','data-'),true]))
  const phrase=block.typography?.phrase??(block.type==='heading'||block.type==='button')
- return <div className={`block-content block-${block.type}${phrase?' phrase-text':''}`} {...textFlags} data-block-id={block.id} data-effect={fx?.kind} data-hover={fx?.hover} style={{...typography,...{'--fx-duration':(fx?.duration??.45)+'s','--fx-delay':(fx?.delay??0)+'s','--fx-stagger':(fx?.stagger??0)+'s'} as CSSProperties,textAlign:s.align as CSSProperties['textAlign'],backgroundColor:s.bg||undefined,borderRadius:s.radius??undefined,padding:s.padding??undefined,boxShadow:s.shadow==='強'?'0 8px 0 #0007':s.shadow==='弱'?'var(--shadow)':undefined,border:s.border?`1px solid ${s.border}`:undefined}}>{def.render(props,{...context,phrase})}</div>
+ return <div className={`block-content block-${block.type}${phrase?' phrase-text':''}`} {...textFlags} data-block-id={block.id} data-effect={fx?.kind} data-hover={fx?.hover} style={{...typography,...{'--fx-duration':(fx?.duration??.55)+'s','--fx-delay':(fx?.delay??0)+'s','--fx-stagger':(fx?.stagger??0)+'s'} as CSSProperties,textAlign:s.align as CSSProperties['textAlign'],backgroundColor:s.bg||undefined,borderRadius:s.radius??undefined,padding:s.padding??undefined,boxShadow:s.shadow==='強'?'0 8px 0 #0007':s.shadow==='弱'?'var(--shadow)':undefined,border:s.border?`1px solid ${s.border}`:undefined}}>{def.render(props,{...context,phrase})}</div>
 }
 export function Background({section,context}:{section:Section;context:Context}){
  const b=section.background
