@@ -1,5 +1,31 @@
 {
   "schemaVersion": 2,
+  "settings": {
+    "menu": {
+      "items": [
+        {
+          "label": "募集条件",
+          "href": "/#recruit"
+        },
+        {
+          "label": "制作物",
+          "href": "/#projects"
+        },
+        {
+          "label": "選考・応募",
+          "href": "/#apply"
+        }
+      ],
+      "action": {
+        "label": "応募フォーム",
+        "href": "https://docs.google.com/forms/d/e/1FAIpQLSeEgq_FgnhTnNj8QVx-PNUegwc1HQ8rBWg_GA0QLBKeUV4zPw/viewform?usp=header"
+      },
+      "badge": false
+    },
+    "recruitment": {
+      "status": "open"
+    }
+  },
   "site": {
     "name": "るふ",
     "baseUrl": "https://USERNAME.github.io/REPO",
@@ -9,15 +35,26 @@
   "theme": {
     "preset": "block",
     "mode": "dark",
-    "overrides": {}
+    "overrides": {
+      "bg": "#101813",
+      "surface": "#19231c",
+      "ink": "#f3f6ec",
+      "muted": "#c0cbbf",
+      "accent": "#c9ee98",
+      "accent2": "#273a26",
+      "border": "#37483a",
+      "radius": "10px",
+      "shadow": "0 6px 18px #08100966"
+    }
   },
   "pages": [
     {
       "id": "home",
       "slug": "",
-      "title": "るふ｜メンバー募集",
+      "title": "マイクラ実況グループ メンバー・スタッフ募集",
+      "appearance": "recruitment",
       "seo": {
-        "description": "るふのマイクラ実況・ドッキリ企画のメンバー募集。プロフィール、活動歴、募集要項を掲載。",
+        "description": "マイクラ実況グループのメンバー・スタッフ募集。活動未経験の方も応募できます。12月10日受付開始。募集条件、制作物、応募フォームをご案内します。",
         "ogImage": "assets/ogp-home.png",
         "noindex": false
       },
@@ -33,510 +70,130 @@
           "fullHeight": true,
           "width": "wide",
           "padding": {
-            "pc": 76,
-            "tablet": 60,
-            "sp": 28
+            "pc": 69,
+            "tablet": 54,
+            "sp": 36
           },
           "gap": {
-            "pc": 8,
-            "tablet": 10,
-            "sp": 10
+            "pc": 17,
+            "tablet": 14,
+            "sp": 11
           },
+          "compact": true,
           "background": {
-            "type": "video",
-            "color": "#242c1e",
-            "video": {
-              "mp4": "",
-              "webm": "",
-              "poster": ""
-            },
+            "type": "image",
+            "image": "assets/hero.webp",
             "overlay": {
-              "color": "#10150e",
-              "opacity": 0.38
-            },
-            "videoOnMobile": false
-          },
-          "blocks": [],
-          "layouts": {
-            "pc": [],
-            "tablet": [],
-            "sp": []
-          },
-          "layoutCustomized": {
-            "tablet": false,
-            "sp": false
-          }
-        },
-        {
-          "id": "sec_profile",
-          "anchor": "profile",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
-          },
-          "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
-          },
-          "background": {
-            "type": "none"
-          },
-          "blocks": [
-            {
-              "id": "b_profile_5",
-              "type": "heading",
-              "props": {
-                "text": "プロフィール",
-                "level": "h2",
-                "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_profile_6",
-              "type": "profile",
-              "props": {
-                "src": "",
-                "name": "るふ",
-                "role": "YouTube @rufudesu",
-                "bio": "ここに自己紹介を自分の言葉で書く。",
-                "items": [
-                  {
-                    "name": "YouTube",
-                    "href": "https://www.youtube.com/@rufudesu"
-                  }
-                ]
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
+              "color": "#0c120b",
+              "opacity": 0.68
             }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "b_profile_5",
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 2
-              },
-              {
-                "i": "b_profile_6",
-                "x": 0,
-                "y": 2,
-                "w": 12,
-                "h": 8
-              }
-            ],
-            "tablet": [],
-            "sp": []
-          },
-          "layoutCustomized": {
-            "tablet": false,
-            "sp": false
-          }
-        },
-        {
-          "id": "sec_records",
-          "anchor": "records",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
-          },
-          "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
-          },
-          "background": {
-            "type": "none"
           },
           "blocks": [
             {
-              "id": "b_records_7",
-              "type": "heading",
-              "props": {
-                "text": "実績",
-                "level": "h2",
-                "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_records_8",
-              "type": "stats",
-              "props": {
-                "items": [
-                  {
-                    "number": "",
-                    "unit": "",
-                    "label": "YouTube 登録者数"
-                  },
-                  {
-                    "number": "",
-                    "unit": "",
-                    "label": "YouTube 総再生数"
-                  },
-                  {
-                    "number": "1",
-                    "unit": "年",
-                    "label": "TikTok ライブ配信歴（約）"
-                  }
-                ]
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_records_9",
-              "type": "timeline",
-              "props": {
-                "items": [
-                  {
-                    "time": "時期を記入",
-                    "title": "YouTube活動",
-                    "description": "活動内容を記入"
-                  },
-                  {
-                    "time": "約1年",
-                    "title": "TikTokライブ配信",
-                    "description": ""
-                  },
-                  {
-                    "time": "時期を記入",
-                    "title": "マイクラ実況グループ",
-                    "description": "企画準備を担当（記入例）"
-                  }
-                ]
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "b_records_7",
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 2
-              },
-              {
-                "i": "b_records_8",
-                "x": 0,
-                "y": 2,
-                "w": 12,
-                "h": 5
-              },
-              {
-                "i": "b_records_9",
-                "x": 0,
-                "y": 7,
-                "w": 12,
-                "h": 6
-              }
-            ],
-            "tablet": [],
-            "sp": []
-          },
-          "layoutCustomized": {
-            "tablet": false,
-            "sp": false
-          }
-        },
-        {
-          "id": "sec_videos",
-          "anchor": "videos",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
-          },
-          "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
-          },
-          "background": {
-            "type": "none"
-          },
-          "blocks": [
-            {
-              "id": "b_videos_10",
-              "type": "heading",
-              "props": {
-                "text": "動画",
-                "level": "h2",
-                "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_videos_11",
-              "type": "youtube",
-              "props": {
-                "items": [],
-                "mode": "カードのグリッド",
-                "pc": 3,
-                "tablet": 2,
-                "sp": 1
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "b_videos_10",
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 2
-              },
-              {
-                "i": "b_videos_11",
-                "x": 0,
-                "y": 2,
-                "w": 12,
-                "h": 5
-              }
-            ],
-            "tablet": [],
-            "sp": []
-          },
-          "layoutCustomized": {
-            "tablet": false,
-            "sp": false
-          }
-        },
-        {
-          "id": "sec_projects",
-          "anchor": "projects",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
-          },
-          "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
-          },
-          "background": {
-            "type": "none"
-          },
-          "blocks": [
-            {
-              "id": "b_projects_12",
-              "type": "heading",
-              "props": {
-                "text": "作ったもの",
-                "level": "h2",
-                "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_projects_13",
-              "type": "projects",
-              "props": {
-                "items": [
-                  {
-                    "title": "自作データパック",
-                    "description": "紹介文を記入",
-                    "src": "",
-                    "href": ""
-                  },
-                  {
-                    "title": "自作データパック",
-                    "description": "紹介文を記入",
-                    "src": "",
-                    "href": ""
-                  },
-                  {
-                    "title": "自作データパック",
-                    "description": "紹介文を記入",
-                    "src": "",
-                    "href": ""
-                  }
-                ]
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "b_projects_12",
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 2
-              },
-              {
-                "i": "b_projects_13",
-                "x": 0,
-                "y": 2,
-                "w": 12,
-                "h": 5
-              }
-            ],
-            "tablet": [],
-            "sp": []
-          },
-          "layoutCustomized": {
-            "tablet": false,
-            "sp": false
-          }
-        },
-        {
-          "id": "sec_direction",
-          "anchor": "direction",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
-          },
-          "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
-          },
-          "background": {
-            "type": "none"
-          },
-          "blocks": [
-            {
-              "id": "b_direction_14",
-              "type": "heading",
-              "props": {
-                "text": "キャラクター × ドッキリ",
-                "level": "h2",
-                "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_direction_15",
+              "id": "draft_invitation",
               "type": "text",
               "props": {
-                "html": "<p>ここにグループで作りたい企画を書く。</p>"
+                "html": "<p><strong>12月10日（木）受付開始</strong></p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "typography": {
+                "size": {
+                  "pc": 15,
+                  "tablet": 14,
+                  "sp": 14
+                },
+                "lineHeight": 1.45
+              }
+            },
+            {
+              "id": "draft_title",
+              "type": "heading",
+              "props": {
+                "text": "マイクラ実況グループ\nメンバー・スタッフ募集",
+                "level": "h1",
+                "size": "大",
+                "align": "左",
+                "decoration": "なし"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "typography": {
+                "font": "Zen Kaku Gothic New",
+                "weight": 900,
+                "size": {
+                  "pc": 65,
+                  "tablet": 52,
+                  "sp": 30
+                },
+                "spacing": 0,
+                "lineHeight": 1.08
+              }
+            },
+            {
+              "id": "draft_intro",
+              "type": "text",
+              "props": {
+                "html": "<p>僕たちと、マイクラ実況で上を目指しませんか？ 企画を考え、マイクラの中で形にして、動画や配信で届ける仲間を募集します。</p><p><strong>動画投稿や配信が初めての方も応募できます。</strong></p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "typography": {
+                "size": {
+                  "pc": 18,
+                  "tablet": 17,
+                  "sp": 15
+                },
+                "lineHeight": 1.7
+              }
+            },
+            {
+              "id": "draft_cta_apply",
+              "type": "button",
+              "props": {
+                "label": "応募フォームへ",
+                "href": "https://docs.google.com/forms/d/e/1FAIpQLSeEgq_FgnhTnNj8QVx-PNUegwc1HQ8rBWg_GA0QLBKeUV4zPw/viewform?usp=header",
+                "variant": "塗り",
+                "size": "大",
+                "icon": "外部リンク",
+                "apply": true
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "draft_cta_conditions",
+              "type": "button",
+              "props": {
+                "label": "募集条件を見る",
+                "href": "#recruit",
+                "variant": "線",
+                "size": "大",
+                "icon": "下矢印"
               },
               "visible": {
                 "pc": true,
@@ -551,17 +208,38 @@
           "layouts": {
             "pc": [
               {
-                "i": "b_direction_14",
+                "i": "draft_invitation",
                 "x": 0,
                 "y": 0,
                 "w": 12,
                 "h": 2
               },
               {
-                "i": "b_direction_15",
+                "i": "draft_title",
                 "x": 0,
                 "y": 2,
                 "w": 12,
+                "h": 7
+              },
+              {
+                "i": "draft_intro",
+                "x": 0,
+                "y": 9,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "i": "draft_cta_apply",
+                "x": 0,
+                "y": 14,
+                "w": 3,
+                "h": 3
+              },
+              {
+                "i": "draft_cta_conditions",
+                "x": 3,
+                "y": 14,
+                "w": 3,
                 "h": 3
               }
             ],
@@ -585,23 +263,24 @@
           "width": "contained",
           "padding": {
             "pc": 56,
-            "tablet": 40,
-            "sp": 28
+            "tablet": 44,
+            "sp": 32
           },
           "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
+            "pc": 14,
+            "tablet": 12,
+            "sp": 10
           },
+          "compact": true,
           "background": {
             "type": "none"
           },
           "blocks": [
             {
-              "id": "b_recruit_16",
+              "id": "draft_recruit_heading",
               "type": "heading",
               "props": {
-                "text": "募集要項",
+                "text": "活動内容と募集条件",
                 "level": "h2",
                 "size": "大",
                 "align": "左",
@@ -617,25 +296,25 @@
               }
             },
             {
-              "id": "b_recruit_17",
+              "id": "draft_activity_conditions",
               "type": "recruit",
               "props": {
                 "items": [
                   {
-                    "label": "役割",
-                    "value": "内容を記入"
+                    "label": "メンバー・スタッフを募集",
+                    "value": "Minecraftを中心に、YouTubeで実況動画を作ったり、ライブ配信をしたりするグループです。動画投稿や配信が初めての方も応募できます。"
                   },
                   {
-                    "label": "人数",
-                    "value": "内容を記入"
+                    "label": "活動のペース",
+                    "value": "撮影や会議は20時頃を想定しています。曜日は予定を合わせて決めます。準備期間を設け、2027年春の活動開始を目指しています。"
                   },
                   {
-                    "label": "条件",
-                    "value": "内容を記入"
+                    "label": "応募できる方",
+                    "value": "高校生以上かつ15歳以上で、Minecraft Java版を遊べるPCをお持ちの方、または購入予定の方。オンラインで収録・配信でき、継続して活動できる方。"
                   },
                   {
-                    "label": "活動ペース",
-                    "value": "内容を記入"
+                    "label": "費用・所属について",
+                    "value": "立ち絵や編集ソフトなど、活動に必要な初期費用があります。芸能事務所・レーベル・ほかの実況グループとの掛け持ちはできません。詳細は応募フォームをご確認ください。"
                   }
                 ]
               },
@@ -652,18 +331,18 @@
           "layouts": {
             "pc": [
               {
-                "i": "b_recruit_16",
+                "i": "draft_recruit_heading",
                 "x": 0,
                 "y": 0,
                 "w": 12,
                 "h": 2
               },
               {
-                "i": "b_recruit_17",
+                "i": "draft_activity_conditions",
                 "x": 0,
                 "y": 2,
                 "w": 12,
-                "h": 8
+                "h": 6
               }
             ],
             "tablet": [],
@@ -675,8 +354,8 @@
           }
         },
         {
-          "id": "sec_faq",
-          "anchor": "faq",
+          "id": "sec_projects",
+          "anchor": "projects",
           "visible": {
             "pc": true,
             "tablet": true,
@@ -685,26 +364,28 @@
           "fullHeight": false,
           "width": "contained",
           "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
+            "pc": 22,
+            "tablet": 18,
+            "sp": 14
           },
           "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
+            "pc": 14,
+            "tablet": 12,
+            "sp": 10
           },
+          "compact": true,
+          "disclosure": "制作物はこちら",
           "background": {
             "type": "none"
           },
           "blocks": [
             {
-              "id": "b_faq_18",
+              "id": "draft_works_heading",
               "type": "heading",
               "props": {
-                "text": "よくある質問",
+                "text": "これまでの制作",
                 "level": "h2",
-                "size": "大",
+                "size": "標準",
                 "align": "左",
                 "decoration": "なし"
               },
@@ -718,17 +399,21 @@
               }
             },
             {
-              "id": "b_faq_19",
-              "type": "faq",
+              "id": "draft_portfolio",
+              "type": "projects",
               "props": {
                 "items": [
                   {
-                    "question": "質問を記入",
-                    "answer": "回答を記入"
+                    "title": "自作の対戦ミニゲーム",
+                    "description": "マイクラの中に横視点の対戦ゲームを制作。キャラクターごとの技、吹っ飛び、ステージまで実装しました。画像は実際のステージ素材です。",
+                    "src": "assets/work-side-arena.webp",
+                    "href": ""
                   },
                   {
-                    "question": "質問を記入",
-                    "answer": "回答を記入"
+                    "title": "城のマップと試練",
+                    "description": "城の建築とコマンドを組み合わせ、ステージと試練を制作しました。画像は実際のワールドから作った、城の俯瞰図です。",
+                    "src": "assets/work-castle-map.webp",
+                    "href": ""
                   }
                 ]
               },
@@ -745,18 +430,103 @@
           "layouts": {
             "pc": [
               {
-                "i": "b_faq_18",
+                "i": "draft_works_heading",
                 "x": 0,
                 "y": 0,
                 "w": 12,
                 "h": 2
               },
               {
-                "i": "b_faq_19",
+                "i": "draft_portfolio",
                 "x": 0,
                 "y": 2,
                 "w": 12,
-                "h": 5
+                "h": 9
+              }
+            ],
+            "tablet": [],
+            "sp": []
+          },
+          "layoutCustomized": {
+            "tablet": false,
+            "sp": false
+          }
+        },
+        {
+          "id": "sec_direction",
+          "anchor": "direction",
+          "visible": {
+            "pc": true,
+            "tablet": true,
+            "sp": true
+          },
+          "fullHeight": false,
+          "width": "contained",
+          "padding": {
+            "pc": 23,
+            "tablet": 20,
+            "sp": 18
+          },
+          "gap": {
+            "pc": 14,
+            "tablet": 12,
+            "sp": 10
+          },
+          "compact": true,
+          "background": {
+            "type": "none"
+          },
+          "blocks": [
+            {
+              "id": "draft_direction_heading",
+              "type": "heading",
+              "props": {
+                "text": "これから目指すこと",
+                "level": "h2",
+                "size": "標準",
+                "align": "左",
+                "decoration": "なし"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "draft_direction",
+              "type": "text",
+              "props": {
+                "html": "<p>メンバーのアイデアを持ち寄り、自分たちで企画を形にして動画にします。一人ひとりが得意を伸ばしながら、長く一緒に活動を続けられるグループを目指しています。</p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            }
+          ],
+          "layouts": {
+            "pc": [
+              {
+                "i": "draft_direction_heading",
+                "x": 0,
+                "y": 0,
+                "w": 12,
+                "h": 2
+              },
+              {
+                "i": "draft_direction",
+                "x": 0,
+                "y": 2,
+                "w": 12,
+                "h": 2
               }
             ],
             "tablet": [],
@@ -778,21 +548,22 @@
           "fullHeight": false,
           "width": "contained",
           "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
+            "pc": 45,
+            "tablet": 36,
+            "sp": 30
           },
           "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
+            "pc": 14,
+            "tablet": 12,
+            "sp": 10
           },
+          "compact": true,
           "background": {
             "type": "none"
           },
           "blocks": [
             {
-              "id": "b_apply_20",
+              "id": "draft_apply_heading",
               "type": "heading",
               "props": {
                 "text": "応募方法",
@@ -811,14 +582,10 @@
               }
             },
             {
-              "id": "b_apply_21",
-              "type": "button",
+              "id": "draft_apply_info",
+              "type": "text",
               "props": {
-                "label": "X の DM",
-                "href": "",
-                "variant": "塗り",
-                "size": "標準",
-                "icon": "なし"
+                "html": "<p>受付は<strong>12月10日（木）から</strong>です。募集要項を確認して、Googleフォームから応募してください。</p><p><strong>書類審査 → Discord面談 → 仮所属</strong>。一次選考を通過した方に、次の選考をご連絡します。</p>"
               },
               "visible": {
                 "pc": true,
@@ -830,148 +597,15 @@
               }
             },
             {
-              "id": "b_apply_22",
+              "id": "draft_submit_form",
               "type": "button",
               "props": {
-                "label": "Discord",
-                "href": "",
+                "label": "Googleフォームを開く",
+                "href": "https://docs.google.com/forms/d/e/1FAIpQLSeEgq_FgnhTnNj8QVx-PNUegwc1HQ8rBWg_GA0QLBKeUV4zPw/viewform?usp=header",
                 "variant": "塗り",
-                "size": "標準",
-                "icon": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_apply_23",
-              "type": "button",
-              "props": {
-                "label": "Googleフォーム",
-                "href": "",
-                "variant": "塗り",
-                "size": "標準",
-                "icon": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "b_apply_20",
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 2
-              },
-              {
-                "i": "b_apply_21",
-                "x": 0,
-                "y": 2,
-                "w": 4,
-                "h": 3
-              },
-              {
-                "i": "b_apply_22",
-                "x": 4,
-                "y": 2,
-                "w": 4,
-                "h": 3
-              },
-              {
-                "i": "b_apply_23",
-                "x": 8,
-                "y": 2,
-                "w": 4,
-                "h": 3
-              }
-            ],
-            "tablet": [],
-            "sp": []
-          },
-          "layoutCustomized": {
-            "tablet": false,
-            "sp": false
-          }
-        },
-        {
-          "id": "sec_social",
-          "anchor": "social",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 56,
-            "tablet": 40,
-            "sp": 28
-          },
-          "gap": {
-            "pc": 12,
-            "tablet": 10,
-            "sp": 8
-          },
-          "background": {
-            "type": "none"
-          },
-          "blocks": [
-            {
-              "id": "b_social_24",
-              "type": "heading",
-              "props": {
-                "text": "SNSリンク",
-                "level": "h2",
                 "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_social_25",
-              "type": "social",
-              "props": {
-                "items": [
-                  {
-                    "name": "YouTube",
-                    "href": "https://www.youtube.com/@rufudesu"
-                  },
-                  {
-                    "name": "X",
-                    "href": ""
-                  },
-                  {
-                    "name": "TikTok",
-                    "href": ""
-                  },
-                  {
-                    "name": "Discord",
-                    "href": ""
-                  }
-                ]
+                "icon": "外部リンク",
+                "apply": true
               },
               "visible": {
                 "pc": true,
@@ -986,18 +620,25 @@
           "layouts": {
             "pc": [
               {
-                "i": "b_social_24",
+                "i": "draft_apply_heading",
                 "x": 0,
                 "y": 0,
                 "w": 12,
                 "h": 2
               },
               {
-                "i": "b_social_25",
+                "i": "draft_apply_info",
                 "x": 0,
                 "y": 2,
                 "w": 12,
-                "h": 4
+                "h": 5
+              },
+              {
+                "i": "draft_submit_form",
+                "x": 0,
+                "y": 7,
+                "w": 5,
+                "h": 3
               }
             ],
             "tablet": [],
