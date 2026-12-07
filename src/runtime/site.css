@@ -164,3 +164,55 @@ html.modal-open{overflow:hidden;overscroll-behavior:none}
 .alternate-toggle{position:absolute;bottom:8px;right:8px;min-height:44px;padding:0 11px;border:1px solid var(--border);background:var(--surface);border-radius:var(--radius);font-size:.8rem}
 @media(hover:hover){.alternate-toggle:not(:focus-visible){clip-path:inset(50%)}}
 @media(prefers-reduced-motion:reduce){.alternate-toggle{display:none}}
+
+/* Recruitment landing page */
+[data-layout=recruitment]{--recruit-panel:#19221c;--recruit-edge:#36443a;--recruit-muted:#c0cbbf;--recruit-accent:#c9ee98}
+[data-layout=recruitment] .site-header{height:68px;padding-inline:max(5%,calc((100% - 1160px)/2));background:#111913;color:#f6f8ef;border-color:#a4c1962b}
+[data-layout=recruitment] .site-brand img{border-radius:7px}
+[data-layout=recruitment] :is(.site-nav,.mobile-menu) .nav-action[data-apply]{padding-inline:16px;border:1px solid #95b778;border-radius:7px;background:#243523;color:var(--recruit-accent);font-weight:700}
+[data-layout=recruitment] .site-nav a:hover{color:var(--recruit-accent)}
+[data-layout=recruitment] [data-section=top]{min-height:min(680px,calc(100svh - 68px));border-bottom:1px solid var(--recruit-edge);background:#111813}
+[data-layout=recruitment] [data-section=top] .section-inner{max-width:1120px}
+[data-layout=recruitment] [data-section=top] .section-poster{object-position:65% 48%}
+[data-layout=recruitment] [data-section=top] .section-overlay{background-image:linear-gradient(90deg,#0b120ded 3%,#0b120dc4 42%,#0b120d22 100%),linear-gradient(0deg,#111913 3%,transparent 58%)}
+[data-layout=recruitment] [data-section=top] .r-heading{margin-block:2px;color:#fcfff6;text-shadow:0 3px 33px #090f0b77;text-wrap:pretty}
+[data-layout=recruitment] [data-section=top] .r-text{max-width:40em;color:#edf3e8;text-wrap:pretty}
+[data-layout=recruitment] [data-section=top] .r-text p+p{margin-top:.48em}
+[data-layout=recruitment] [data-section=top] :is(.grid-block,.canvas-grid-item):first-child .r-text strong{display:inline-flex;align-items:center;min-height:30px;padding:3px 11px;border:1px solid #a8ca7877;border-radius:5px;background:#182719;color:var(--recruit-accent);font-size:.9em;letter-spacing:.06em}
+[data-layout=recruitment] :is([data-section=top],[data-section=apply]) .r-button{min-height:52px;border-radius:8px;padding-inline:clamp(15px,2vw,24px);box-shadow:0 4px 16px #050d0750;justify-content:space-between;gap:18px;font-weight:750;white-space:normal}
+[data-layout=recruitment] :is([data-section=top],[data-section=apply]) .r-button:not(.outline){background:#d1efaa;border-color:#d1efaa;color:#172315!important}
+[data-layout=recruitment] :is([data-section=top],[data-section=apply]) .r-button:not(.outline):hover{background:#e1f8c6;border-color:#e1f8c6}
+[data-layout=recruitment] :is(.r-button,.site-nav a):focus-visible{outline:2px solid var(--recruit-accent);outline-offset:4px}
+
+[data-layout=recruitment] [data-section=recruit] .r-recruit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:5px}
+[data-layout=recruitment] [data-section=recruit] .r-recruit>div{display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px;min-width:0;padding:clamp(16px,2.5vw,25px);border:1px solid var(--recruit-edge);border-radius:12px;background:var(--recruit-panel)}
+[data-layout=recruitment] [data-section=recruit] .r-recruit dt{color:var(--recruit-accent);font-size:1.05em}
+[data-layout=recruitment] [data-section=recruit] .r-recruit dd{color:#e3eadf}
+[data-layout=recruitment] [data-section=projects] :is(.section-disclosure,.disclosure-editor-label){border:1px solid #627655;border-radius:14px;background:linear-gradient(125deg,#212f22,#18241c)}
+[data-layout=recruitment] [data-section=projects] .section-disclosure>summary{min-height:72px;padding-inline:clamp(16px,3vw,27px);border:0;border-radius:13px;background:transparent;font-size:1.12em}
+[data-layout=recruitment] [data-section=projects] :is(.section-disclosure>summary,.disclosure-editor-label):hover{background:#94ba7319}
+[data-layout=recruitment] [data-section=projects] :is(.disclosure-arrow,.disclosure-editor-label span){display:grid;place-items:center;width:36px;height:36px;border:1px solid #8ba277;border-radius:50%;color:var(--recruit-accent);transition:transform .18s ease}
+[data-layout=recruitment] [data-section=projects] .disclosure-content{padding:14px clamp(14px,2.7vw,24px) clamp(14px,2.7vw,24px);border-top:1px solid var(--recruit-edge)}
+[data-layout=recruitment] [data-section=projects] .r-projects{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+[data-layout=recruitment] [data-section=projects] .r-projects>article{overflow:hidden;padding:0 0 18px;border-radius:11px;border-color:var(--recruit-edge);background:#131d17}
+[data-layout=recruitment] [data-section=projects] .r-projects img{aspect-ratio:16/9;object-fit:cover}
+[data-layout=recruitment] [data-section=projects] .r-projects :is(h3,p){margin-inline:17px}
+[data-layout=recruitment] [data-section=projects] .r-projects h3{margin-top:15px;margin-bottom:4px;font-size:1.13em;line-height:1.5}
+[data-layout=recruitment] [data-section=projects] .r-projects p{font-size:.93em;color:var(--recruit-muted)}
+[data-layout=recruitment] [data-section=direction] .section-inner{border-inline-start:3px solid #8bb373;padding-inline-start:clamp(15px,3vw,24px)}
+[data-layout=recruitment] [data-section=direction] .r-text{max-width:49em;color:var(--recruit-muted)}
+[data-layout=recruitment] [data-section=apply] .section-inner{padding:clamp(20px,4vw,42px);border:1px solid #709263;border-radius:16px;background:linear-gradient(122deg,#253925,#19261e);box-shadow:0 10px 32px #080f0a4d}
+[data-layout=recruitment] [data-section=apply] .r-text{max-width:49em;color:#e8efe3}
+[data-layout=recruitment] [data-section=apply] .r-text strong{color:var(--recruit-accent)}
+[data-layout=recruitment] .site-footer{padding-block:26px;border-top-color:var(--recruit-edge);font-size:.82em}
+
+@media(max-width:639px){
+ [data-layout=recruitment] .site-header{height:58px}
+ [data-layout=recruitment] [data-section=top]{min-height:min(640px,calc(100svh - 58px))}
+ [data-layout=recruitment] [data-section=top] .section-poster{object-position:62% 50%}
+ [data-layout=recruitment] [data-section=top] .section-overlay{background-image:linear-gradient(95deg,#0b120de8,#0b120d63),linear-gradient(0deg,#111913 3%,transparent 68%)}
+ [data-layout=recruitment] [data-section=top] .r-button{width:100%}
+ body[data-layout=recruitment] [data-section=recruit] .r-recruit,body[data-layout=recruitment] [data-section=projects] .r-projects{grid-template-columns:minmax(0,1fr)}
+}
+.device-sp [data-layout=recruitment] [data-section=recruit] .r-recruit,.device-sp [data-layout=recruitment] [data-section=projects] .r-projects{grid-template-columns:minmax(0,1fr)}
+@media(prefers-reduced-motion:reduce){[data-layout=recruitment] .disclosure-arrow{transition:none}}

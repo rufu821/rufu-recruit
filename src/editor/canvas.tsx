@@ -51,7 +51,7 @@ function NaturalSize({id,onSize,children}:{id:string;onSize:(id:string,height:nu
  },[id,onSize])
  return <div ref={node} className="natural-size">{children}</div>
 }
-function SectionCanvas({section,device,scale,index,editContent}:{section:Section;device:Device;scale:number;index:number;editContent:()=>void}){
+function SectionCanvas({section,device,scale,index,editContent,appearance}:{section:Section;device:Device;scale:number;index:number;editContent:()=>void;appearance?:Page['appearance']}){
  const selection=useStudio(s=>s.selection)
  const [heights,setHeights]=useState<Record<string,number>>({})
  const [inline,setInline]=useState('')
@@ -132,10 +132,10 @@ function SectionCanvas({section,device,scale,index,editContent}:{section:Section
  const inlineWidth=sectionWidth(section)
  return <div className={`canvas-section-wrap ${selected?'section-selected':''}`}>
   <div className="canvas-section-toolbar" onClick={select}><span><Layers size={13}/>{title}</span><span className="section-code">セクション {String(index+1).padStart(2,'0')}</span></div>
-  <section className={`site-section canvas-section ${section.fullHeight?'full-height':''} ${section.anchor==='top'||section.fullHeight&&section.background.type==='video'?'hero-section':''}`} style={{paddingInline:pad,paddingBlock:section.padding[device],minHeight:section.fullHeight?(device==='sp'?580:525):undefined}} onClick={e=>{if(e.target===e.currentTarget)select()}}>
+  <section data-section={section.anchor||undefined} className={`site-section canvas-section ${section.fullHeight?'full-height':''} ${section.anchor==='top'||section.fullHeight&&section.background.type==='video'?'hero-section':''}`} style={{paddingInline:pad,paddingBlock:section.padding[device],minHeight:section.fullHeight?(device==='sp'?580:525):undefined}} onClick={e=>{if(e.target===e.currentTarget)select()}}>
    <Background section={section} context={mediaContext}/><DecorationLayer items={section.decorations} context={mediaContext} device={device} edit={selection?.kind==='section'&&selected?moveDecor:undefined}/>
    <div className="section-inner" ref={grid} style={{maxWidth:Number.isFinite(inlineWidth)?inlineWidth:'none'}}>
-    {section.anchor==='top'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
+    {section.anchor==='top'&&appearance!=='recruitment'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
     {section.disclosure&&<button type="button" className="disclosure-editor-label" onClick={select}>{section.disclosure}<span aria-hidden="true">↓</span></button>}
     {!section.visible[device]?<button className="hidden-section" onClick={()=>editSection(section.id,s=>{s.visible[device]=true})}>この端末で非表示 · 表示する</button>:
     innerWidth>0&&<GridLayout width={innerWidth} layout={items} gridConfig={{cols:columns[device],rowHeight:8,margin:[gap,gap],containerPadding:[0,0]}} compactor={noCompactor} dragConfig={{handle:'.block-grip',cancel:'[data-inline],input,textarea,a,.rich-toolbar'}} resizeConfig={{handles:['se']}} positionStrategy={createScaledStrategy(scale)} dropConfig={{enabled:true,defaultItem:{w:Math.min(columns[device],3),h:3}}} onDropDragOver={event=>{
@@ -214,8 +214,8 @@ export function Canvas({site,page,device,media}:{site:Site;page:Page;device:Devi
    <div className="canvas-frame" style={{width:width*scale,height:Math.ceil(height*scale)}}>
     <div className={`canvas-surface device-${device}`} ref={surface} style={{width,transform:`scale(${scale})`}}>
      <div className="canvas-window"><span/><span/><span/><div>{page.slug?'/'+page.slug+'/':'/'} — {page.title}</div></div>
-     <div className="site-scope canvas-site" data-theme={site.theme.preset} style={themeStyle(site.theme) as CSSProperties}>
-      {page.sections.map((section,index)=><div key={section.id}><SectionCanvas section={section} device={device} scale={scale} index={index} editContent={()=>setPanel('content')}/><AddSection index={index+1} small={index<page.sections.length-1}/></div>)}
+     <div className="site-scope canvas-site" data-theme={site.theme.preset} data-layout={page.appearance} style={themeStyle(site.theme) as CSSProperties}>
+      {page.sections.map((section,index)=><div key={section.id}><SectionCanvas section={section} device={device} scale={scale} index={index} appearance={page.appearance} editContent={()=>setPanel('content')}/><AddSection index={index+1} small={index<page.sections.length-1}/></div>)}
       {!page.sections.length&&<AddSection index={0}/>}
      </div>
     </div>
