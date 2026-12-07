@@ -174,8 +174,11 @@ const entered=new IntersectionObserver(entries=>{
  for(const {target,isIntersecting} of entries)if(isIntersecting){
   if(!motion.matches){
    target.classList.add('effect-run')
-   const cards=target.firstElementChild?.children
-   if(cards?.length>1&&parseFloat(target.style.getPropertyValue('--fx-stagger')))Array.from(cards).forEach((card,i)=>{card.style.setProperty('--fx-index',i);card.classList.add('effect-child')})
+   const cards=target.querySelector(':is(.media-grid,.video-strip,.r-stats,.r-projects,.r-timeline,.r-recruit,.r-faq)')?.children
+   if(cards?.length>1&&parseFloat(target.style.getPropertyValue('--fx-stagger'))){
+    target.classList.add('effect-staggered')
+    Array.from(cards).forEach((card,i)=>{card.style.setProperty('--fx-index',i);card.classList.add('effect-child')})
+   }
   }
   entered.unobserve(target)
  }
