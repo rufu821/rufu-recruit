@@ -340,7 +340,7 @@
               "id": "b_eb14727c-e7f",
               "type": "text",
               "props": {
-                "html": "<p><strong>未経験から応募できます。</strong></p>"
+                "html": "<p><span style=\"color:rgb(115, 166, 43)\"><strong>未経験から応募できます。</strong></span></p>"
               },
               "visible": {
                 "pc": true,
@@ -351,7 +351,15 @@
                 "align": "left"
               },
               "typography": {
-                "color": "#41ff33"
+                "font": "Noto Sans JP",
+                "weight": 500,
+                "spacing": 0.3,
+                "lineHeight": 1.65,
+                "color": "#bebbbb",
+                "strokeColor": "#171519",
+                "shadowColor": "#171519",
+                "offset": 5,
+                "blur": 0
               }
             }
           ],
@@ -383,20 +391,21 @@
                 "i": "b_eb14727c-e7f",
                 "x": 0,
                 "y": 17,
-                "w": 3,
-                "h": 3
+                "w": 5,
+                "h": 3,
+                "fixedHeight": true
               },
               {
                 "i": "draft_cta_apply",
                 "x": 0,
-                "y": 20,
+                "y": 21,
                 "w": 3,
                 "h": 3
               },
               {
                 "i": "draft_cta_conditions",
                 "x": 3,
-                "y": 20,
+                "y": 21,
                 "w": 3,
                 "h": 3
               }
