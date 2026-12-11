@@ -30,18 +30,52 @@ document.querySelectorAll('img[data-fallback]').forEach(img=>{
  img.addEventListener('load',()=>{if(img.naturalWidth<=120)fallback()})
  if(img.complete&&img.naturalWidth<=120)fallback()
 })
+function createVideoFrame(link){
+ const frame=document.createElement('iframe')
+ frame.src=link.dataset.embed
+ frame.className='video-frame'+(link.classList.contains('short')?' short':'')
+ frame.title=link.getAttribute('aria-label')
+ frame.referrerPolicy='strict-origin-when-cross-origin'
+ frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
+ frame.allowFullscreen=true
+ return frame
+}
+function openVideoDialog(link){
+ const dialog=document.createElement('dialog')
+ dialog.className='youtube-dialog'+(link.classList.contains('short')?' youtube-dialog-short':'')
+ dialog.setAttribute('aria-label',link.getAttribute('aria-label'))
+ dialog.innerHTML='<div class="youtube-dialog-body"><div class="youtube-dialog-bar"><strong></strong><button type="button" aria-label="動画を閉じる">×</button></div><a target="_blank" rel="noopener noreferrer">YouTubeで開く ↗</a></div>'
+ const close=dialog.querySelector('button')
+ const source=dialog.querySelector('a')
+ dialog.querySelector('strong').textContent=link.getAttribute('aria-label')
+ source.href=link.href
+ source.before(createVideoFrame(link))
+ close.addEventListener('click',()=>dialog.close())
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close()})
+ dialog.addEventListener('close',()=>{
+  dialog.remove()
+  document.documentElement.classList.remove('youtube-dialog-open')
+  link.focus({preventScroll:true})
+ },{once:true})
+ document.body.append(dialog)
+ dialog.showModal()
+ document.documentElement.classList.add('youtube-dialog-open')
+ close.focus()
+}
 document.addEventListener('click',event=>{
  const embed=event.target.closest('[data-embed]')
  if(embed){
+  if(event.defaultPrevented||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return
+  const dialog=embed.hasAttribute('data-video-dialog')
+  if(dialog&&(location.protocol==='file:'||typeof window.HTMLDialogElement?.prototype.showModal!=='function'))return
   event.preventDefault()
-  const frame=document.createElement('iframe')
-  frame.src=embed.dataset.embed
-  frame.className='video-frame'+(embed.classList.contains('short')?' short':'')
-  frame.title=embed.getAttribute('aria-label')
-  frame.allow='autoplay; encrypted-media; picture-in-picture; fullscreen'
-  frame.allowFullscreen=true
-  embed.replaceWith(frame)
-  frame.focus()
+  if(dialog){
+   openVideoDialog(embed)
+  }else{
+   const frame=createVideoFrame(embed)
+   embed.replaceWith(frame)
+   frame.focus()
+  }
   return
  }
  const control=event.target.closest('[data-slide]')

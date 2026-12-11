@@ -61,11 +61,15 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
  const t=tokens(site.theme)
  const css:string[]=[]
  const activeTypes=new Set<string>(page.sections.flatMap(section=>section.blocks.filter(block=>!blocks[block.type].empty?.(block.props)).map(block=>block.type)))
- const baseCss=(await readFile('src/runtime/site.css','utf8')).split('\n').flatMap(line=>{
+ const styles=await readFile('src/runtime/site.css','utf8')
+ const recruitmentStyles=page.appearance==='recruitment'?await readFile('src/runtime/recruitment.css','utf8'):''
+ const baseCss=(styles+'\n'+recruitmentStyles).split('\n').flatMap(line=>{
   const marker=line.match(/^\/\* only:([a-z,]+) \*\//)
   return !marker?[line]:marker[1].split(',').some(type=>activeTypes.has(type))?[line.slice(marker[0].length)]:[]
  }).join('\n')
- const context={asset,link,settings:site.settings}
+ const pagePath=page.slug?'/'+page.slug+'/':'/'
+ const currentPageLink=(path:string)=>!notFound&&path?.startsWith(pagePath+'#')?link(path.slice(pagePath.length)):link(path)
+ const context={asset,link:currentPageLink,settings:site.settings}
  const description=page.seo.description
  const ogImage=page.seo.ogImage||'assets/ogp-home.png'
  await ogMetadata(ogImage)
@@ -76,7 +80,11 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
   return [path,size?.width&&size.height?size.width/size.height:0] as const
  })))
  const sections=page.sections.filter(s=>devices.some(d=>s.visible[d])).map((s,si)=>{
-  const list=s.blocks.filter(b=>!blocks[b.type].empty?.(b.props)&&devices.some(d=>b.visible[d]))
+  const stageAvatars=page.appearance==='recruitment'&&s.anchor==='top'
+   ? s.decorations?.filter(item=>item.kind==='image'&&item.id.startsWith('recruit-avatar-'))
+   : undefined
+  const hasStage=Boolean(stageAvatars?.length)
+  const list=s.blocks.filter(b=>(!hasStage||b.id!=='recruit_avatar_space')&&!blocks[b.type].empty?.(b.props)&&devices.some(d=>b.visible[d]))
   if(!list.length&&!s.decorations?.length)return null
   const sid='section-'+si
   const compact=compactSection(s)
@@ -108,11 +116,15 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
   const style=Object.fromEntries(devices.flatMap(d=>[[`--gap-${d}`,s.gap[d]+'px'],[`--pad-${d}`,s.padding[d]+'px']])) as CSSProperties
   const content=<div className={`public-grid${compact?' compact-grid':''}`}>{list.map((b,i)=><div key={b.id} className={`grid-block item-${i}`}><BlockContent block={b} context={context}/></div>)}</div>
   return <section key={s.id} id={s.anchor||undefined} data-section={s.anchor||undefined} className={`site-section ${sid} width-${s.width} ${s.fullHeight?'full-height':''} ${s.anchor==='top'||s.fullHeight&&s.background.type==='video'?'hero-section':''}`} style={style}>
-   <Background section={s} context={context}/><DecorationLayer items={s.decorations} context={context}/>
+   {!hasStage&&<Background section={s} context={context}/>}
+   <DecorationLayer items={hasStage?s.decorations?.filter(item=>!stageAvatars?.includes(item)):s.decorations} context={context}/>
    <div className="section-inner">
     {s.anchor==='top'&&page.appearance!=='recruitment'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
     {s.disclosure?<details className="section-disclosure"><summary><span>{s.disclosure}</span><span className="disclosure-arrow" aria-hidden="true">↓</span></summary><div className="disclosure-content">{content}</div></details>:content}
    </div>
+   {hasStage&&<div className="recruitment-stage" aria-hidden="true">
+    <Background section={s} context={context}/><DecorationLayer items={stageAvatars} context={context}/>
+   </div>}
   </section>
  })
  const home=site.pages.find(entry=>entry.slug==='')||site.pages[0]

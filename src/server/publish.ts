@@ -7,6 +7,7 @@ import config from '../../site.config.json' with {type:'json'}
 const exec=promisify(execFile)
 const git=(...args:string[])=>exec('git',args,{timeout:180_000,env:{...process.env,GIT_TERMINAL_PROMPT:'0'}})
 const remoteMain='refs/remotes/origin/main'
+const buildInputs=['src/','package.json','package-lock.json','site.config.json','.github/workflows/deploy.yml']
 
 function githubRepo(remote:string){
  const match=remote.trim().match(/^(?:https:\/\/github\.com\/|git@github\.com:|ssh:\/\/git@github\.com\/)([\w-]+)\/([\w.-]+?)(?:\.git)?\/?$/i)
@@ -58,6 +59,10 @@ export async function publishToGitHub(){
   await git('reset','--mixed',remoteMain)
  }else if(!await git('merge-base','--is-ancestor',remoteMain,'HEAD').catch(()=>null)){
   throw Error('GitHub側のmainが更新されています。先に変更を取り込んでから、もう一度公開してください。')
+ }
+ const buildChanges=await git('status','--porcelain','--untracked-files=all','--',...buildInputs)
+ if(buildChanges.stdout.trim()){
+  throw Error('プレビューに使われているデザインやビルド設定に未コミットの変更があります。Gitで保存してから公開すると、公開サイトにも同じ見た目が反映されます。')
  }
  const status=await git('status','--porcelain','--','content/')
  if(status.stdout.trim()){

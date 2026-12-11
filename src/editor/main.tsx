@@ -11,6 +11,7 @@ import {icons,sectionNames} from './icons'
 import {Inspector} from './inspector'
 import {addBlock,api,currentPage,editBlock,editPage,editSection,pasteBlock,removeBlock,reorderBlock,useStudio} from './store'
 import '../runtime/site.css'
+import '../runtime/recruitment.css'
 import './studio.css'
 const modes=[['pc','PC',Monitor],['tablet','タブレット',Tablet],['sp','スマホ',Smartphone]] as const
 const draftKey='rufu-studio-draft-v1'
