@@ -349,27 +349,28 @@
                 "i": "draft_title",
                 "x": 0,
                 "y": 2,
-                "w": 6,
-                "h": 9
+                "w": 8,
+                "h": 11,
+                "fixedHeight": true
               },
               {
                 "i": "draft_intro",
                 "x": 0,
-                "y": 11,
+                "y": 17,
                 "w": 5,
                 "h": 5
               },
               {
                 "i": "draft_cta_apply",
                 "x": 0,
-                "y": 16,
+                "y": 22,
                 "w": 3,
                 "h": 3
               },
               {
                 "i": "draft_cta_conditions",
                 "x": 3,
-                "y": 16,
+                "y": 22,
                 "w": 3,
                 "h": 3
               }
@@ -497,7 +498,7 @@
               "id": "watch_heading",
               "type": "heading",
               "props": {
-                "text": "動画で見る実況",
+                "text": "動画",
                 "level": "h2",
                 "size": "大",
                 "align": "左",
@@ -532,7 +533,7 @@
               "id": "watch_intro",
               "type": "text",
               "props": {
-                "html": "<p>気になる動画から、マイクラの企画や掛け合い、編集のテンポを見てみてください。</p>"
+                "html": "<p>気になる動画から、マイクラの企画や掛け合い、編集のテンポを参考に見てみてください。</p>"
               },
               "visible": {
                 "pc": true,
@@ -877,7 +878,7 @@
               "id": "works_intro_heading",
               "type": "heading",
               "props": {
-                "text": "マイクラでつくったもの",
+                "text": "マイクラでの制作物",
                 "level": "h2",
                 "size": "大",
                 "align": "左",
@@ -900,7 +901,7 @@
               "id": "works_intro_text",
               "type": "text",
               "props": {
-                "html": "<p>横視点の対戦ミニゲームと、試練を仕込んだ城。企画で使う遊びもマイクラの中でつくっています。</p>"
+                "html": "<p>説明</p>"
               },
               "visible": {
                 "pc": true,
@@ -941,15 +942,15 @@
               "props": {
                 "items": [
                   {
-                    "title": "自作の対戦ミニゲーム",
-                    "description": "技と吹っ飛びのある横視点バトル",
-                    "src": "assets/work-side-arena.webp",
+                    "title": "タイトル",
+                    "description": "説明",
+                    "src": "assets/favicon.png",
                     "href": ""
                   },
                   {
-                    "title": "城のマップと試練",
-                    "description": "建築とコマンドでつくった舞台",
-                    "src": "assets/work-castle-map.webp",
+                    "title": "タイトル",
+                    "description": "説明",
+                    "src": "assets/favicon.png",
                     "href": ""
                   }
                 ]
@@ -1084,16 +1085,16 @@
               "props": {
                 "items": [
                   {
-                    "title": "対戦ミニゲームの仕組み",
-                    "description": "横視点で遊べる対戦ゲームです。キャラクターごとに違う技や、攻撃を受けたときの吹っ飛び、対戦用のステージまで制作しました。",
+                    "title": "ミニゲーム",
                     "src": "",
-                    "href": ""
+                    "href": "",
+                    "description": ""
                   },
                   {
-                    "title": "城のマップと試練づくり",
-                    "description": "城の建築とコマンドを組み合わせ、探索する舞台と、中で挑む試練を制作しました。掲載画像は実際のワールドを上から見たものです。",
+                    "title": "試練",
                     "src": "",
-                    "href": ""
+                    "href": "",
+                    "description": ""
                   }
                 ]
               },
@@ -1198,7 +1199,7 @@
               "id": "draft_direction",
               "type": "text",
               "props": {
-                "html": "<p>みんなで企画を考え、遊んでいるときの会話やリアクションまで、動画で楽しんでもらえるチームを目指しています。</p>"
+                "html": "<p>みんなで企画を考え、遊んでいるときの会話やリアクションまで、動画で楽しんでもらえるグループを目指しています。</p>"
               },
               "visible": {
                 "pc": true,
@@ -1222,19 +1223,19 @@
                   {
                     "src": "assets/recruit-avatar-green.webp",
                     "title": "企画",
-                    "description": "仕掛けを組んだり、ステージを建てたり。思いついた遊びをマイクラの中で試します。",
+                    "description": "メンバーで企画会議を行い、オリジナル感のあふれる企画をマイクラに実装、撮影を行います。",
                     "href": ""
                   },
                   {
                     "src": "assets/recruit-avatar-yellow.webp",
                     "title": "実況",
-                    "description": "メンバーによって違う反応や、その場で生まれる掛け合いを楽しめる実況に。",
+                    "description": "個性あふれるメンバーによってそれぞれの反応や、その場で生まれる掛け合いを楽しめる実況に。",
                     "href": ""
                   },
                   {
                     "src": "assets/recruit-avatar-purple.webp",
                     "title": "編集",
-                    "description": "会話の間やリアクションが伝わるように、動画のテンポや見せ方まで考えます。",
+                    "description": "会話の間やリアクション、細かいところまで伝わるように、こだわりを持って制作を行います。",
                     "href": ""
                   }
                 ]
@@ -1257,7 +1258,7 @@
               "id": "direction_goal",
               "type": "text",
               "props": {
-                "html": "<p><strong>いつかリアルイベントで。</strong> 動画を見てくれるみなさんに、直接会える日を目指しています。</p>"
+                "html": "<p><strong>いつかリアルイベントで。</strong> <br>動画を見てくれるみなさんに、直接会える日を目指しています。</p>"
               },
               "visible": {
                 "pc": true,
