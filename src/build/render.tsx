@@ -62,7 +62,9 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
  const css:string[]=[]
  const activeTypes=new Set<string>(page.sections.flatMap(section=>section.blocks.filter(block=>!blocks[block.type].empty?.(block.props)).map(block=>block.type)))
  const styles=await readFile('src/runtime/site.css','utf8')
- const recruitmentStyles=page.appearance==='recruitment'?await readFile('src/runtime/recruitment.css','utf8'):''
+ const recruitmentStyles=page.appearance==='recruitment'
+  ?(await readFile('src/runtime/recruitment.css','utf8')).replaceAll('url("/assets/',`url("${basePath}/assets/`)
+  :''
  const baseCss=(styles+'\n'+recruitmentStyles).split('\n').flatMap(line=>{
   const marker=line.match(/^\/\* only:([a-z,]+) \*\//)
   return !marker?[line]:marker[1].split(',').some(type=>activeTypes.has(type))?[line.slice(marker[0].length)]:[]
