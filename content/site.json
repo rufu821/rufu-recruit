@@ -560,6 +560,10 @@
               },
               "style": {
                 "align": "left"
+              },
+              "effect": {
+                "kind": "up",
+                "duration": 0.4
               }
             },
             {
@@ -576,6 +580,11 @@
               },
               "style": {
                 "align": "left"
+              },
+              "effect": {
+                "kind": "pop",
+                "duration": 0.5,
+                "delay": 0.07
               }
             },
             {
@@ -618,6 +627,10 @@
               },
               "style": {
                 "align": "left"
+              },
+              "effect": {
+                "kind": "pop",
+                "duration": 0.55
               }
             },
             {
@@ -681,9 +694,9 @@
                 "align": "left"
               },
               "effect": {
-                "kind": "up",
-                "duration": 0.43,
-                "stagger": 0.1
+                "kind": "pop",
+                "duration": 0.48,
+                "stagger": 0.09
               }
             },
             {
@@ -950,7 +963,7 @@
               "id": "works_intro_text",
               "type": "text",
               "props": {
-                "html": "<p>説明</p>"
+                "html": "<p>横視点の対戦ミニゲームと、試練を仕込んだ城。企画で使う遊びもマイクラの中でつくっています。</p>"
               },
               "visible": {
                 "pc": true,
@@ -991,15 +1004,15 @@
               "props": {
                 "items": [
                   {
-                    "title": "タイトル",
-                    "description": "説明",
-                    "src": "assets/favicon.png",
+                    "title": "自作の対戦ミニゲーム",
+                    "description": "技と吹っ飛びのある横視点バトル",
+                    "src": "assets/work-side-arena.webp",
                     "href": ""
                   },
                   {
-                    "title": "タイトル",
-                    "description": "説明",
-                    "src": "assets/favicon.png",
+                    "title": "城のマップと試練",
+                    "description": "建築とコマンドでつくった舞台",
+                    "src": "assets/work-castle-map.webp",
                     "href": ""
                   }
                 ]
@@ -1013,9 +1026,9 @@
                 "align": "left"
               },
               "effect": {
-                "kind": "up",
-                "duration": 0.46,
-                "stagger": 0.1
+                "kind": "pop",
+                "duration": 0.5,
+                "stagger": 0.12
               }
             }
           ],
@@ -1134,16 +1147,16 @@
               "props": {
                 "items": [
                   {
-                    "title": "ミニゲーム",
+                    "title": "対戦ミニゲームの仕組み",
+                    "description": "横視点で遊べる対戦ゲームです。キャラクターごとに違う技や、攻撃を受けたときの吹っ飛び、対戦用のステージまで制作しました。",
                     "src": "",
-                    "href": "",
-                    "description": ""
+                    "href": ""
                   },
                   {
-                    "title": "試練",
+                    "title": "城のマップと試練づくり",
+                    "description": "城の建築とコマンドを組み合わせ、探索する舞台と、中で挑む試練を制作しました。掲載画像は実際のワールドを上から見たものです。",
                     "src": "",
-                    "href": "",
-                    "description": ""
+                    "href": ""
                   }
                 ]
               },
@@ -1298,9 +1311,9 @@
                 "align": "left"
               },
               "effect": {
-                "kind": "up",
-                "duration": 0.45,
-                "stagger": 0.1
+                "kind": "pop",
+                "duration": 0.43,
+                "stagger": 0.08
               }
             },
             {
@@ -1463,6 +1476,10 @@
               },
               "style": {
                 "align": "left"
+              },
+              "effect": {
+                "kind": "up",
+                "duration": 0.4
               }
             },
             {
@@ -1493,9 +1510,9 @@
                 "align": "left"
               },
               "effect": {
-                "kind": "up",
-                "duration": 0.45,
-                "stagger": 0.1
+                "kind": "pop",
+                "duration": 0.48,
+                "stagger": 0.12
               }
             },
             {
@@ -1745,6 +1762,10 @@
               },
               "style": {
                 "align": "left"
+              },
+              "effect": {
+                "kind": "up",
+                "duration": 0.4
               }
             },
             {
@@ -1818,8 +1839,9 @@
                 "align": "left"
               },
               "effect": {
-                "kind": "up",
-                "duration": 0.46
+                "kind": "pop",
+                "duration": 0.43,
+                "stagger": 0.09
               }
             },
             {
