@@ -340,7 +340,7 @@
               "id": "b_eb14727c-e7f",
               "type": "text",
               "props": {
-                "html": "<p><span style=\"color:rgb(115, 166, 43)\"><strong>未経験から応募できます。</strong></span></p>"
+                "html": "<p><span style=\"color:rgb(120, 162, 63)\"><strong>未経験から応募できます。</strong></span></p>"
               },
               "visible": {
                 "pc": true,
@@ -1248,7 +1248,7 @@
               "id": "draft_direction",
               "type": "text",
               "props": {
-                "html": "<p>みんなで企画を考え、遊んでいるときの会話やリアクションまで、動画で楽しんでもらえるグループを目指しています。</p>"
+                "html": "<p>みんなで企画を考え、<br>遊んでいるときの会話やリアクションまで、動画で楽しんでもらえるグループを目指しています。</p>"
               },
               "visible": {
                 "pc": true,
