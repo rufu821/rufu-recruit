@@ -242,7 +242,7 @@
               "id": "draft_intro",
               "type": "text",
               "props": {
-                "html": "<p><span>企画を考えて、マイクラで作る。</span><span>みんなで遊んで、動画にする。</span></p><p><strong>未経験から応募できます。</strong></p>"
+                "html": "<p>上を目指したい方、<br>経験や技術より熱量を持った方を待っています</p><p><strong>未経験から応募できます。</strong></p>"
               },
               "visible": {
                 "pc": true,
