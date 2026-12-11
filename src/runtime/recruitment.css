@@ -758,7 +758,7 @@
 }
 
 [data-layout=recruitment] [data-block-id=watch_feature] article>p::before {
-  content: "横動画";
+  content: "横動画" / "";
   display: table;
   margin: 0 0 12px;
   padding: 1px 7px;
@@ -772,6 +772,7 @@
   background: linear-gradient(143deg,#45315c,#25213a);
   outline-offset: -3px;
   isolation: isolate;
+  text-decoration: none;
 }
 
 [data-layout=recruitment] [data-section=watch] .video-thumb::after {
