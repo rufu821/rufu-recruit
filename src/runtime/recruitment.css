@@ -13,7 +13,7 @@
     drop-shadow(-2px 0 0 var(--sticker-edge))
     drop-shadow(0 2px 0 var(--sticker-edge))
     drop-shadow(0 -2px 0 var(--sticker-edge))
-    drop-shadow(2px 4px 0 #291d47a0);
+    drop-shadow(1px 3px 2px #291d4755);
   --tape-pink: url("/assets/masking-tape-pink.webp");
   --tape-mint: url("/assets/masking-tape-mint.webp");
   color: var(--ink-recruit);
@@ -103,23 +103,6 @@
 
 .recruitment-stage .section-overlay {
   background-image: linear-gradient(145deg,#12334c72,transparent 44%,#30442033);
-}
-
-.recruitment-stage .section-background::before {
-  content: "";
-  position: absolute;
-  inset: 8% 6% auto;
-  z-index: 2;
-  height: 55%;
-  background:
-    linear-gradient(#ecffb9,#ecffb9) 3% 18% / 5px 15px,
-    linear-gradient(#ecffb9,#ecffb9) calc(3% - 5px) calc(18% + 4px) / 15px 5px,
-    linear-gradient(#fff7d2,#fff7d2) 75% 26% / 6px 6px,
-    linear-gradient(#fff7d2,#fff7d2) 83% 12% / 4px 4px,
-    linear-gradient(#dab4ff,#dab4ff) 94% 50% / 8px 8px,
-    linear-gradient(#fff4bd,#fff4bd) 31% 38% / 4px 4px,
-    linear-gradient(#c2f2ff,#c2f2ff) 48% 12% / 7px 7px;
-  background-repeat: no-repeat;
 }
 
 .recruitment-stage .section-background::after {
@@ -607,64 +590,23 @@
     animation: recruit-stage-enter .58s ease-out both;
   }
 
-  .recruitment-stage .section-background::before {
-    animation: recruit-sky-spark 2.2s steps(3,end) .4s 2;
-  }
-
   .public [data-layout=recruitment] #top [data-decor="recruit-avatar-purple"] {
     --avatar-delay: .24s;
     --avatar-offset: -14px;
-    --avatar-spark: #ead0ff;
   }
 
   .public [data-layout=recruitment] #top [data-decor="recruit-avatar-yellow"] {
     --avatar-delay: .4s;
     --avatar-offset: 14px;
-    --avatar-spark: #fff2a6;
   }
 
   .public [data-layout=recruitment] #top [data-decor="recruit-avatar-green"] {
     --avatar-delay: .56s;
-    --avatar-spark: #dcffbd;
   }
 
   .public [data-layout=recruitment] #top [data-decor^="recruit-avatar-"] .decor-graphic {
-    position: relative;
     animation:
-      recruit-avatar-enter .66s cubic-bezier(.18,.76,.27,1) var(--avatar-delay,.24s) backwards,
-      recruit-avatar-hop .75s ease-in-out calc(1.18s + var(--avatar-delay,.24s));
-  }
-
-  .public [data-layout=recruitment] #top [data-decor^="recruit-avatar-"] .decor-graphic::after {
-    content: "";
-    position: absolute;
-    top: 13%;
-    right: 4%;
-    width: clamp(3px,.45vw,6px);
-    aspect-ratio: 1;
-    color: var(--avatar-spark,var(--gold));
-    background: currentColor;
-    box-shadow: 0 -.47em, 0 .47em, -.47em 0, .47em 0;
-    opacity: 0;
-    animation: recruit-avatar-spark .95s ease-out calc(.5s + var(--avatar-delay,.24s)) 2;
-  }
-
-  .public [data-layout=recruitment] #top .r-button {
-    position: relative;
-    overflow: clip;
-  }
-
-  .public [data-layout=recruitment] #top .r-button[data-apply]::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    background: linear-gradient(110deg, transparent 30%, #fff9 48%, transparent 66%);
-    transform: translateX(-100%);
-  }
-
-  .public [data-layout=recruitment] #top .r-button[data-apply]:is(:hover,:focus-visible)::after {
-    animation: recruit-button-sheen .48s ease-out;
+      recruit-avatar-enter .52s cubic-bezier(.18,.76,.27,1) var(--avatar-delay,.24s) backwards;
   }
 }
 
@@ -679,14 +621,9 @@
   to { opacity: 1; transform: none; }
 }
 
-@keyframes recruit-sky-spark {
-  0%, 100% { opacity: 1; }
-  48% { opacity: .3; }
-}
-
 @keyframes recruit-avatar-enter {
-  from { opacity: 0; transform: translate(var(--avatar-offset,0px),28px) scale(.78); }
-  68% { opacity: 1; transform: translateY(-9px) scale(1.035); }
+  from { opacity: 0; transform: translate(var(--avatar-offset,0px),16px) scale(.9); }
+  72% { opacity: 1; transform: translateY(-4px) scale(1.012); }
   to { opacity: 1; transform: none; }
 }
 
@@ -694,16 +631,6 @@
   0%, 100% { transform: none; }
   38% { transform: translateY(-11px); }
   76% { transform: translateY(1px) scaleY(.98); }
-}
-
-@keyframes recruit-avatar-spark {
-  0% { opacity: 0; transform: translateY(4px) scale(.55); }
-  45% { opacity: .9; }
-  100% { opacity: 0; transform: translateY(-10px) scale(1.18); }
-}
-
-@keyframes recruit-button-sheen {
-  to { transform: translateX(100%); }
 }
 
 [data-layout=recruitment] [data-section=watch] {
@@ -750,7 +677,7 @@
   background:
     repeating-linear-gradient(135deg,#e0c1ff14 0 2px,transparent 2px 11px) right bottom / 28% 36% no-repeat,
     linear-gradient(125deg,#231936,#472a62 88%);
-  box-shadow: 5px 6px 0 #8c61b1, 9px 10px 0 #2f234b;
+  box-shadow: 1px 4px 9px #30214245;
 }
 
 [data-layout=recruitment] [data-block-id=watch_feature] article>p {
@@ -799,11 +726,11 @@
 
 [data-layout=recruitment] [data-section=watch] .video-thumb span {
   width: 44px;
-  border: 2px solid #2b1c39;
-  border-radius: 5px;
-  background: var(--gold);
+  border: 1px solid #fff6da;
+  border-radius: 50%;
+  background: #fff8e9ed;
   color: #281a35;
-  box-shadow: 3px 4px 0 #241534ac;
+  box-shadow: 0 2px 5px #24153466;
   font-size: 1em;
 }
 
@@ -850,7 +777,6 @@
   text-wrap: pretty;
 }
 
-[data-layout=recruitment] [data-block-id=watch_shorts] .video-thumb span { background: var(--clip-accent); }
 [data-layout=recruitment] [data-block-id=watch_shorts] .video-thumb.short { max-width: none; }
 [data-layout=recruitment] [data-block-id=watch_to_recruit] .r-button {
   margin-top: 7px;
@@ -893,19 +819,18 @@
   }
 }
 
-/* Sticker cutouts, taped prints and handwritten-style marks. */
+/* Sticker cutouts and taped prints. */
 .recruitment-stage::after {
   content: "";
   position: absolute;
   z-index: 3;
-  top: 8%;
-  right: -4%;
-  width: clamp(28px,5vw,66px);
-  aspect-ratio: 1;
-  rotate: 14deg;
-  background: var(--gold);
-  clip-path: polygon(50% 0,63% 32%,92% 14%,78% 43%,100% 54%,70% 66%,85% 96%,57% 82%,43% 100%,34% 72%,4% 85%,21% 56%,0 38%,33% 36%);
-  box-shadow: inset 0 0 0 7px #ffd256;
+  top: -5px;
+  right: 12%;
+  width: clamp(62px,10vw,115px);
+  aspect-ratio: 631 / 135;
+  rotate: 8deg;
+  background: var(--tape-mint) center / contain no-repeat;
+  filter: drop-shadow(0 1px 1px #25332a29);
 }
 
 [data-layout=recruitment] .recruitment-stage .site-decoration img {
@@ -915,7 +840,7 @@
 
 .recruitment-stage [data-decor="recruit-avatar-purple"] {
   --sticker-edge: #ede2ff;
-  --sticker-tilt: -12deg;
+  --sticker-tilt: -8deg;
 }
 
 .recruitment-stage [data-decor="recruit-avatar-green"] {
@@ -926,7 +851,7 @@
 
 .recruitment-stage [data-decor="recruit-avatar-yellow"] {
   --sticker-edge: #fff4b4;
-  --sticker-tilt: 10deg;
+  --sticker-tilt: 7deg;
   bottom: calc(var(--stage-floor) + 2%);
 }
 
@@ -940,24 +865,18 @@
   position: relative;
   gap: clamp(12px,2.5vw,30px);
   padding: clamp(12px,2.3vw,26px);
-  border-radius: 10px 7px 18px 7px;
+  border-radius: 5px;
 }
 
 [data-layout=recruitment] [data-block-id=watch_feature] .video-thumb {
-  rotate: -2.25deg;
+  rotate: -1.3deg;
   border: clamp(4px,.7vw,8px) solid var(--sticker-edge);
-  border-radius: 6px;
-  box-shadow: 1px 5px 0 #1b142a;
+  border-radius: 3px;
+  box-shadow: 1px 2px 4px #160d2659;
 }
 
 [data-layout=recruitment] [data-block-id=watch_feature] article>p {
   padding-inline: clamp(4px,1vw,16px);
-}
-
-[data-layout=recruitment] [data-block-id=watch_feature] article>p::before {
-  rotate: -6deg;
-  border-radius: 3px;
-  box-shadow: 2px 3px 0 #0e091d;
 }
 
 [data-layout=recruitment] :is([data-block-id=watch_feature],[data-block-id=watch_shorts],[data-block-id=works_previews]) article::before {
@@ -982,21 +901,10 @@
   rotate: -10deg;
 }
 
-[data-layout=recruitment] [data-section=watch] .video-thumb span {
-  rotate: -8deg;
-  border: 3px solid var(--sticker-edge);
-  border-radius: 46% 48% 48% 38%;
-  box-shadow: 0 0 0 2px #302142,3px 5px 0 #241534ac;
-}
-
 [data-layout=recruitment] [data-block-id=watch_shorts_heading] .r-heading {
   display: table;
-  padding: 7px 13px;
-  rotate: -2deg;
-  background: #fff7e3;
-  border: 2px solid var(--stroke);
-  border-radius: 6px 12px 8px 8px;
-  box-shadow: 4px 4px 0 #bd83cc;
+  padding-block-end: 5px;
+  border-bottom: 2px solid #9279a4;
 }
 
 [data-layout=recruitment] [data-block-id=watch_shorts] .media-grid {
@@ -1007,15 +915,15 @@
 
 [data-layout=recruitment] [data-block-id=watch_shorts] article {
   position: relative;
-  rotate: var(--sticker-tilt,-3deg);
+  rotate: var(--sticker-tilt,-1.6deg);
   margin-top: var(--sticker-offset,10px);
-  border: 4px solid var(--sticker-edge);
-  border-radius: 8px 10px 12px 8px;
+  border: 3px solid var(--sticker-edge);
+  border-radius: 3px;
   box-shadow: 0 0 0 1px #59465e38, 2px 4px 7px #4c324e32;
 }
 
 [data-layout=recruitment] [data-block-id=watch_shorts] article:nth-child(2) {
-  --sticker-tilt: 2deg;
+  --sticker-tilt: 1.5deg;
   --sticker-offset: 27px;
   --tape-tilt: 11deg;
   --tape-left: 54%;
@@ -1023,12 +931,12 @@
 }
 
 [data-layout=recruitment] [data-block-id=watch_shorts] article:nth-child(3) {
-  --sticker-tilt: -2deg;
+  --sticker-tilt: -1deg;
   --sticker-offset: 0px;
 }
 
 [data-layout=recruitment] [data-block-id=watch_shorts] article:nth-child(4) {
-  --sticker-tilt: 3deg;
+  --sticker-tilt: 1.8deg;
   --sticker-offset: 21px;
   --tape-tilt: 9deg;
   --tape-left: 51%;
@@ -1039,8 +947,8 @@
 [data-layout=recruitment] [data-block-id=works_previews] article {
   position: relative;
   rotate: -1.8deg;
-  border: 4px solid var(--sticker-edge);
-  border-radius: 8px 10px 13px 7px;
+  border: 3px solid var(--sticker-edge);
+  border-radius: 3px;
   box-shadow: 0 0 0 1px #68507750, 3px 6px 11px #68507738;
 }
 
@@ -1054,10 +962,10 @@
 [data-layout=recruitment] [data-block-id=direction_cards] .r-projects { gap: 11px; border: 0; }
 [data-layout=recruitment] [data-block-id=direction_cards] article {
   padding: 12px 14px;
-  border: 2px solid #77548b;
-  border-radius: 9px 15px 13px 7px;
+  border: 1px solid #a991b6;
+  border-radius: 3px;
   background: #fffaf1;
-  box-shadow: 3px 4px 0 #c2a0d0;
+  box-shadow: 1px 3px 6px #674b7522;
 }
 
 [data-layout=recruitment] [data-block-id=direction_cards] article img {
@@ -1093,7 +1001,6 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .recruitment-stage::after { animation: recruit-sticker-twist .85s cubic-bezier(.2,.8,.3,1.35) .35s backwards; }
   [data-layout=recruitment] [data-section=top]:has(.r-button[href="#watch"]:is(:hover,:focus-visible)) .recruitment-stage img {
     animation: recruit-avatar-hop .55s ease-out;
   }
@@ -1102,10 +1009,4 @@
     transition: rotate .25s ease, translate .22s ease, box-shadow .22s ease;
   }
   [data-layout=recruitment] [data-block-id=watch_shorts] article:is(:hover,:focus-within) { rotate: 0deg; z-index: 3; }
-}
-
-@keyframes recruit-sticker-twist {
-  from { opacity: 0; transform: scale(.4) rotate(-42deg); }
-  72% { opacity: 1; transform: scale(1.15) rotate(8deg); }
-  to { transform: none; }
 }
