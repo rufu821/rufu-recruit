@@ -872,7 +872,7 @@
               "id": "staff_compensation",
               "type": "text",
               "props": {
-                "html": "<p><strong>活動開始直後は無償でのご協力をお願いします。</strong><br>立ち上げ時はチャンネル収益がないためです。</p><p><strong>収益が安定した後</strong><br>メンバーと相談して報酬を設定する予定です。</p>"
+                "html": "<p><strong>活動開始直後は、収益が発生しないため、</strong><br><strong>無償でのご協力をお願いすることになります</strong>。<br><strong>収益が安定した後に</strong>メンバーと相談して報酬を設定する予定です</p>"
               },
               "visible": {
                 "pc": true,
@@ -887,7 +887,7 @@
               "id": "staff_how_to_apply",
               "type": "text",
               "props": {
-                "html": "<p>フォームで「スタッフ」を選び、得意分野や興味のあることを教えてください。作品URLがあれば添えてください。</p>"
+                "html": "<p>フォームで「スタッフ」を選び、得意分野や興味のあることを教えてください。<br>制作したもののポートフォリオなどがあれば、URLを添えてください。</p>"
               },
               "visible": {
                 "pc": true,
@@ -1736,7 +1736,7 @@
               "position": {
                 "x": 74,
                 "y": 15,
-                "width": 7
+                "width": 10.091300389727824
               },
               "rotation": 0,
               "opacity": 1,
@@ -1813,9 +1813,9 @@
                     "href": ""
                   },
                   {
-                    "title": "城のマップと試練",
-                    "description": "建築とコマンドでつくった舞台",
-                    "src": "assets/work-castle-map.webp",
+                    "title": "ミニゲームワールド",
+                    "description": "実際に撮影した企画",
+                    "src": "assets/Screenshot-2026-12-06-170513_42e849233a87.webp",
                     "href": ""
                   }
                 ]
@@ -1927,11 +1927,11 @@
               "kind": "image",
               "value": "assets/recruit-avatar-green.webp",
               "position": {
-                "x": 70,
+                "x": 68.94245446603092,
                 "y": 20,
                 "width": 7
               },
-              "rotation": 0,
+              "rotation": -31.19075204114324,
               "opacity": 1,
               "front": true,
               "float": false,
@@ -1956,7 +1956,7 @@
               "position": {
                 "x": 75,
                 "y": 20,
-                "width": 6
+                "width": 6.3254103895814495
               },
               "rotation": 0,
               "opacity": 1,
