@@ -1219,3 +1219,27 @@
 @keyframes recruit-poster-scroll {
   to { translate: 0 -12px; }
 }
+
+/* スマホ・タブレット（タッチ端末）でも、PCのホバー時と同じ動きを自動で流す */
+@media (hover: none) and (prefers-reduced-motion: no-preference) {
+  .public [data-layout=recruitment] :is([data-block-id=direction_cards],[data-block-id=recruit_roles]).effect-run article img {
+    animation: recruit-avatar-hop .58s ease-out calc(var(--fx-index,0) * .14s + .5s) backwards;
+  }
+  .public [data-layout=recruitment] :is([data-block-id=direction_cards],[data-block-id=recruit_roles]) article:active img {
+    animation: recruit-avatar-hop .58s ease-out;
+  }
+  .recruitment-poster .site-decoration img {
+    animation: recruit-avatar-idle 4.2s ease-out calc(var(--avatar-delay,0s) + 1.3s) infinite;
+  }
+  .public [data-layout=recruitment] [data-block-id=watch_avatar] img {
+    animation: recruit-avatar-idle 5s ease-out 1.8s infinite;
+  }
+  .recruitment-poster-frame { transition: rotate .32s ease-out, translate .32s ease-out; }
+  .recruitment-poster:active .recruitment-poster-frame { rotate: 0deg; translate: 0 -4px; }
+}
+
+@keyframes recruit-avatar-idle {
+  0%, 14%, 100% { transform: none; }
+  6% { transform: translateY(-11px); }
+  11% { transform: translateY(1px) scaleY(.98); }
+}
