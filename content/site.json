@@ -1261,7 +1261,7 @@
               "id": "draft_direction",
               "type": "text",
               "props": {
-                "html": "<p>みんなで企画を考え、<br>遊んでいるときの会話やリアクションまで、動画で楽しんでもらえるグループを目指しています。</p>"
+                "html": "<p>みんなで企画を考え、遊んでいるときの会話やリアクションまで、動画で楽しんでもらえるグループを目指しています。</p><p>実況グループの活動経験者や、マイクラのシステムを作れるメンバーがいます。動画編集に詳しいメンバーも複数在籍しています。</p>"
               },
               "visible": {
                 "pc": true,
@@ -1334,6 +1334,21 @@
                 "kind": "up",
                 "duration": 0.48
               }
+            },
+            {
+              "id": "direction_skill_sharing",
+              "type": "text",
+              "props": {
+                "html": "<p><strong>メンバー・スタッフ全体で技術共有</strong></p><p>企画の組み立て方、動画編集のコツ、サムネやイラストの作り方、コマンド・データパックの使い方などを、得意な人からチーム全体に共有します。実況メンバーも制作スタッフも、興味のある分野を一緒に学べる環境をつくります。</p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
             }
           ],
           "layouts": {
@@ -1366,6 +1381,13 @@
                 "y": 7,
                 "w": 5,
                 "h": 4
+              },
+              {
+                "i": "direction_skill_sharing",
+                "x": 0,
+                "y": 15,
+                "w": 12,
+                "h": 4
               }
             ],
             "tablet": [
@@ -1396,6 +1418,13 @@
                 "y": 14,
                 "w": 8,
                 "h": 3
+              },
+              {
+                "i": "direction_skill_sharing",
+                "x": 0,
+                "y": 17,
+                "w": 8,
+                "h": 4
               }
             ],
             "sp": [
@@ -1426,6 +1455,13 @@
                 "y": 14,
                 "w": 4,
                 "h": 3
+              },
+              {
+                "i": "direction_skill_sharing",
+                "x": 0,
+                "y": 17,
+                "w": 4,
+                "h": 4
               }
             ]
           },
@@ -1496,8 +1532,8 @@
                   {
                     "src": "assets/recruit-avatar-yellow.webp",
                     "title": "制作スタッフ",
-                    "description": "カットやテロップを入れて、撮影した映像を見やすく、面白く仕上げるスタッフです。",
-                    "href": ""
+                    "description": "動画編集・イラスト・サムネ制作など、動画づくりを支える役割です。仕事内容と報酬についてはこちら。",
+                    "href": "#staff"
                   }
                 ]
               },
@@ -1550,6 +1586,10 @@
                   {
                     "label": "収録・配信について",
                     "value": "オンラインで収録・配信でき、継続して活動できる方。動画投稿や配信が初めての方も応募できます。"
+                  },
+                  {
+                    "label": "経験や活動ジャンル",
+                    "value": "マイクラ初心者、実況が初めての方、マイクラ以外のジャンルで活動している方も歓迎です。技術や経験に加え、これから一緒に学び、活動していきたい気持ちを大切にしています。"
                   },
                   {
                     "label": "費用・所属について",
@@ -1656,6 +1696,327 @@
                 "y": 11,
                 "w": 4,
                 "h": 9
+              }
+            ]
+          },
+          "layoutCustomized": {
+            "tablet": true,
+            "sp": true
+          }
+        },
+        {
+          "id": "sec_staff",
+          "anchor": "staff",
+          "visible": {
+            "pc": true,
+            "tablet": true,
+            "sp": true
+          },
+          "fullHeight": false,
+          "width": "contained",
+          "padding": {
+            "pc": 64,
+            "tablet": 48,
+            "sp": 32
+          },
+          "gap": {
+            "pc": 14,
+            "tablet": 12,
+            "sp": 10
+          },
+          "compact": true,
+          "background": {
+            "type": "none"
+          },
+          "blocks": [
+            {
+              "id": "staff_title",
+              "type": "heading",
+              "props": {
+                "text": "制作スタッフ募集",
+                "level": "h2",
+                "size": "大",
+                "align": "左",
+                "decoration": "なし"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "staff_intro",
+              "type": "text",
+              "props": {
+                "html": "<p>動画の編集や絵づくりを通して、マイクラの企画やメンバーの掛け合いを視聴者に届ける役割です。得意なことや、これから挑戦したいことを応募フォームで教えてください。</p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "staff_roles_detail",
+              "type": "recruit",
+              "props": {
+                "items": [
+                  {
+                    "label": "動画編集者",
+                    "value": "撮影素材をもとに、カットやテロップ、BGM・効果音の調整などで動画を仕上げます。会話の間やリアクションが伝わるように、場面の並べ方やテンポも考えます。編集ソフトはAdobe Premiereを想定しています。"
+                  },
+                  {
+                    "label": "イラストレーター・アニメーション制作者",
+                    "value": "動画やサムネに使うキャラクターイラスト、表情差分、場面に合わせた挿絵や短いアニメーションなどを制作します。動画の雰囲気に合わせて、登場人物の個性やリアクションが伝わる絵を考えます。"
+                  },
+                  {
+                    "label": "サムネイル制作者",
+                    "value": "企画の見どころがひと目で伝わるように、ゲーム画面やイラスト、文字を組み合わせてサムネイルを作ります。イラスト制作とサムネイル制作は、応募フォームでそれぞれ興味のある分野を選べます。"
+                  },
+                  {
+                    "label": "マイクラ内の制作・企画",
+                    "value": "建築、コマンドやデータパックを使った仕掛け、Blockbenchなどでのモデリング、マイクラアニメーション、企画考案に興味のある方も歓迎です。"
+                  }
+                ]
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "staff_compensation_title",
+              "type": "heading",
+              "props": {
+                "text": "報酬について",
+                "level": "h3",
+                "size": "小",
+                "align": "左",
+                "decoration": "なし"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "staff_compensation",
+              "type": "text",
+              "props": {
+                "html": "<p><strong>活動開始直後は無償でのご協力をお願いしています。</strong><br>立ち上げ直後はチャンネル収益が発生しないためです。</p><p><strong>チャンネル収益が安定した後</strong><br>メンバーと相談しながら、報酬を設定する予定です。</p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "staff_how_to_apply",
+              "type": "text",
+              "props": {
+                "html": "<p>応募フォームで「スタッフ」を選び、得意な分野や興味のある分野を教えてください。過去作品やポートフォリオがあれば、そのURLも添えられます。</p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "staff_apply_button",
+              "type": "button",
+              "props": {
+                "label": "応募フォームへ",
+                "href": "https://docs.google.com/forms/d/e/1FAIpQLSeEgq_FgnhTnNj8QVx-PNUegwc1HQ8rBWg_GA0QLBKeUV4zPw/viewform?usp=header",
+                "variant": "塗り",
+                "size": "大",
+                "icon": "外部リンク",
+                "apply": true
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            }
+          ],
+          "layouts": {
+            "pc": [
+              {
+                "i": "staff_title",
+                "x": 0,
+                "y": 0,
+                "w": 12,
+                "h": 3
+              },
+              {
+                "i": "staff_intro",
+                "x": 0,
+                "y": 3,
+                "w": 12,
+                "h": 3
+              },
+              {
+                "i": "staff_roles_detail",
+                "x": 0,
+                "y": 6,
+                "w": 12,
+                "h": 10
+              },
+              {
+                "i": "staff_compensation_title",
+                "x": 0,
+                "y": 16,
+                "w": 12,
+                "h": 2
+              },
+              {
+                "i": "staff_compensation",
+                "x": 0,
+                "y": 18,
+                "w": 12,
+                "h": 5
+              },
+              {
+                "i": "staff_how_to_apply",
+                "x": 0,
+                "y": 23,
+                "w": 12,
+                "h": 3
+              },
+              {
+                "i": "staff_apply_button",
+                "x": 0,
+                "y": 26,
+                "w": 12,
+                "h": 3
+              }
+            ],
+            "tablet": [
+              {
+                "i": "staff_title",
+                "x": 0,
+                "y": 0,
+                "w": 8,
+                "h": 3
+              },
+              {
+                "i": "staff_intro",
+                "x": 0,
+                "y": 3,
+                "w": 8,
+                "h": 3
+              },
+              {
+                "i": "staff_roles_detail",
+                "x": 0,
+                "y": 6,
+                "w": 8,
+                "h": 10
+              },
+              {
+                "i": "staff_compensation_title",
+                "x": 0,
+                "y": 16,
+                "w": 8,
+                "h": 2
+              },
+              {
+                "i": "staff_compensation",
+                "x": 0,
+                "y": 18,
+                "w": 8,
+                "h": 5
+              },
+              {
+                "i": "staff_how_to_apply",
+                "x": 0,
+                "y": 23,
+                "w": 8,
+                "h": 3
+              },
+              {
+                "i": "staff_apply_button",
+                "x": 0,
+                "y": 26,
+                "w": 8,
+                "h": 3
+              }
+            ],
+            "sp": [
+              {
+                "i": "staff_title",
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 3
+              },
+              {
+                "i": "staff_intro",
+                "x": 0,
+                "y": 3,
+                "w": 4,
+                "h": 3
+              },
+              {
+                "i": "staff_roles_detail",
+                "x": 0,
+                "y": 6,
+                "w": 4,
+                "h": 10
+              },
+              {
+                "i": "staff_compensation_title",
+                "x": 0,
+                "y": 16,
+                "w": 4,
+                "h": 2
+              },
+              {
+                "i": "staff_compensation",
+                "x": 0,
+                "y": 18,
+                "w": 4,
+                "h": 5
+              },
+              {
+                "i": "staff_how_to_apply",
+                "x": 0,
+                "y": 23,
+                "w": 4,
+                "h": 3
+              },
+              {
+                "i": "staff_apply_button",
+                "x": 0,
+                "y": 26,
+                "w": 4,
+                "h": 3
               }
             ]
           },

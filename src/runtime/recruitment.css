@@ -411,6 +411,67 @@
 [data-layout=recruitment] [data-section=recruit] .r-recruit dt { color: #6b3c84; }
 [data-layout=recruitment] [data-section=recruit] .r-recruit dd { color: #443650; }
 
+[data-layout=recruitment] [data-block-id=direction_skill_sharing] .r-text {
+  padding: clamp(14px,2.5vw,22px);
+  border: 1px solid #b7a2bf;
+  border-inline-start: 4px solid #8860a4;
+  border-radius: 3px;
+  background: var(--paper);
+}
+
+[data-layout=recruitment] [data-block-id=direction_skill_sharing] strong { color: var(--ink-recruit); }
+[data-layout=recruitment] [data-block-id=recruit_roles] h3 a { text-underline-offset: .18em; }
+
+[data-layout=recruitment] [data-section=staff] {
+  background: var(--cream);
+  border-bottom: 1px solid #b49eaa;
+}
+
+[data-layout=recruitment] [data-section=staff] .r-text {
+  max-width: 68ch;
+  color: #4d3b58;
+}
+
+[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
+  border-block-start: 1px solid #b9a9ba;
+}
+
+[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div {
+  grid-template-columns: minmax(10rem,1fr) minmax(0,3fr);
+  gap: clamp(12px,2vw,24px);
+  padding-block: clamp(12px,1.8vw,20px);
+  border-bottom: 1px solid #b9a9ba;
+}
+
+[data-layout=recruitment] [data-block-id=staff_roles_detail] dt { color: #56336b; }
+[data-layout=recruitment] [data-block-id=staff_roles_detail] dd { color: #483953; }
+[data-layout=recruitment] [data-block-id=staff_compensation_title] { margin-top: 8px; }
+
+[data-layout=recruitment] [data-block-id=staff_compensation] .r-text {
+  max-width: none;
+  padding: clamp(14px,2.5vw,23px);
+  border: 1px solid #bdab78;
+  border-inline-start: 4px solid #947d3a;
+  border-radius: 3px;
+  background: #fff3cd;
+  color: #3f3043;
+}
+
+[data-layout=recruitment] [data-block-id=staff_apply_button] .r-button {
+  border: 1px solid var(--stroke);
+  border-radius: 3px;
+  background: var(--gold);
+  color: var(--ink-recruit)!important;
+  box-shadow: 2px 3px 0 #3c2b52;
+}
+
+@media (max-width: 639px) {
+  [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div {
+    grid-template-columns: minmax(0,1fr);
+    gap: 4px;
+  }
+}
+
 [data-layout=recruitment] [data-section=apply] {
   background: #281d3b;
   color: var(--paper);
