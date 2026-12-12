@@ -872,7 +872,7 @@
               "id": "staff_compensation",
               "type": "text",
               "props": {
-                "html": "<p><strong>正直に書くと、始めたばかりでチャンネル収益がないため、最初は無償でのお手伝いになります。</strong><br>収益が安定してきたら、報酬はメンバーと相談して決める予定です。</p>"
+                "html": "<p><strong>活動開始直後は、収益が発生しないため、</strong><br><strong>無償でのご協力をお願いすることになります</strong>。<br><strong>収益が安定した後に</strong>メンバーと相談して報酬を設定する予定です</p>"
               },
               "visible": {
                 "pc": true,
