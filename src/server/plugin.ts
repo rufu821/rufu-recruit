@@ -19,7 +19,7 @@ import {publishError,publishToGitHub} from './publish'
 const upload=multer({storage:multer.memoryStorage(),limits:{fileSize:120*1024*1024,files:1,fields:12}}).single('file')
 const siteFile='content/site.json'
 const history='content/.history'
-const mime:Record<string,string>={'.ttf':'font/ttf','.otf':'font/otf','.woff':'font/woff','.woff2':'font/woff2','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.mp4':'video/mp4','.webm':'video/webm','.js':'text/javascript; charset=utf-8'}
+const mime:Record<string,string>={'.ttf':'font/ttf','.otf':'font/otf','.woff':'font/woff','.woff2':'font/woff2','.png':'image/png','.jpeg':'image/jpeg','.jpg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.mp4':'video/mp4','.webm':'video/webm','.js':'text/javascript; charset=utf-8'}
 const previews=new Map<string,{value:Site;page:string}>()
 let saving=Promise.resolve()
 let publishing=false
@@ -56,7 +56,7 @@ async function save(value:Site){
 }
 async function assets(){
  const files=await readdir('content/assets')
- return files.filter(name=>/\.(png|jpe?g|webp|mp4)$/i.test(name)&&!/-\d+\.webp$/.test(name)).map(name=>{
+ return files.filter(name=>/\.(png|jpe?g|webp|gif|mp4)$/i.test(name)&&!/-\d+\.webp$/.test(name)).map(name=>{
   const src='assets/'+name
   const stem=name.replace(/\.mp4$/,'')
   return name.endsWith('.mp4')?{type:'video',src,video:{mp4:src,webm:'assets/'+stem+'.webm',poster:'assets/'+stem+'-poster.webp'}}:{type:'image',src}

@@ -63,7 +63,7 @@
       "appearance": "recruitment",
       "seo": {
         "description": "マイクラ実況グループのメンバー・スタッフ募集。活動未経験の方も応募できます。12月10日受付開始。募集条件、制作物、応募フォームをご案内します。",
-        "ogImage": "assets/recruit-share-creator.png",
+        "ogImage": "assets/recruit-share-blue.jpg",
         "noindex": false
       },
       "sections": [
@@ -1131,7 +1131,7 @@
               "id": "draft_direction",
               "type": "text",
               "props": {
-                "html": "<p>僕たちは、メンバーの普段の仲の良さが動画から伝わり、観ている人もつられて笑えるマイクラ実況グループを目指しています。</p><p>撮影が終わったあとも、気軽に話して笑い合える関係を大事にしています。企画を選ぶときも、編集で残す場面を決めるときも、観てくれる人が楽しめるかを一番に考えています。</p>"
+                "html": "<p>動画内だけでなく、裏でも笑いあえる。そんな仲間との活動を目標としています。</p><p>動画をつくるときは、観てくれる人が楽しめるかを一番に考えています。僕たちが笑ったところで、一緒に笑えるような動画制作を心がけます。</p>"
               },
               "visible": {
                 "pc": true,
@@ -1190,7 +1190,7 @@
               "id": "direction_goal",
               "type": "text",
               "props": {
-                "html": "<p><strong>いつかリアルイベントで。</strong> <br>動画を見てくれるみなさんに、直接会える日を目指しています。</p>"
+                "html": "<p><strong>いつかリアルイベントで。</strong> <br>動画を見てくれるみなさんに、<br>直接「ありがとう」を言える日を目指しています。</p>"
               },
               "visible": {
                 "pc": true,
@@ -1828,7 +1828,7 @@
                   {
                     "title": "自作の対戦ミニゲーム",
                     "description": "技と吹っ飛びのある横視点バトル",
-                    "src": "assets/work-side-arena.webp",
+                    "src": "assets/work-side-arena-clip.gif",
                     "href": ""
                   },
                   {
@@ -1929,100 +1929,6 @@
                 "y": 5,
                 "w": 4,
                 "h": 11
-              }
-            ]
-          },
-          "layoutCustomized": {
-            "tablet": true,
-            "sp": true
-          }
-        },
-        {
-          "id": "sec_projects",
-          "anchor": "projects",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 48,
-            "tablet": 40,
-            "sp": 34
-          },
-          "gap": {
-            "pc": 14,
-            "tablet": 12,
-            "sp": 10
-          },
-          "compact": true,
-          "disclosure": "制作物の詳しい内容を見る",
-          "background": {
-            "type": "none"
-          },
-          "blocks": [
-            {
-              "id": "draft_portfolio",
-              "type": "projects",
-              "props": {
-                "items": [
-                  {
-                    "title": "対戦ミニゲームの仕組み",
-                    "description": "横視点で遊べる対戦ゲームです。キャラクターごとに違う技や、攻撃を受けたときの吹っ飛び、対戦用のステージまで制作しました。",
-                    "src": "",
-                    "href": ""
-                  },
-                  {
-                    "title": "城のマップと試練づくり",
-                    "description": "城の建築とコマンドを組み合わせ、探索する舞台と、中で挑む試練を制作しました。掲載画像は実際のワールドを上から見たものです。",
-                    "src": "",
-                    "href": ""
-                  }
-                ]
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              },
-              "effect": {
-                "kind": "up",
-                "duration": 0.43,
-                "stagger": 0.12
-              }
-            }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "draft_portfolio",
-                "x": 0,
-                "y": 0,
-                "w": 12,
-                "h": 9
-              }
-            ],
-            "tablet": [
-              {
-                "i": "draft_portfolio",
-                "x": 0,
-                "y": 0,
-                "w": 8,
-                "h": 9
-              }
-            ],
-            "sp": [
-              {
-                "i": "draft_portfolio",
-                "x": 0,
-                "y": 0,
-                "w": 4,
-                "h": 9
               }
             ]
           },

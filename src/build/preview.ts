@@ -6,7 +6,7 @@ import {serveVideo} from '../server/range'
 import config from '../../site.config.json' with {type:'json'}
 const root=resolve('dist')
 const base=config.basePath.replace(/\/$/,'')
-const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm','.js':'text/javascript; charset=utf-8','.xml':'application/xml','.txt':'text/plain'}
+const mime:Record<string,string>={'.html':'text/html; charset=utf-8','.woff2':'font/woff2','.png':'image/png','.jpg':'image/jpeg','.webp':'image/webp','.gif':'image/gif','.svg':'image/svg+xml','.mp4':'video/mp4','.webm':'video/webm','.js':'text/javascript; charset=utf-8','.xml':'application/xml','.txt':'text/plain'}
 const port=Number(process.env.PORT||4173)
 createServer(async(req,res)=>{
  try{
