@@ -1011,3 +1011,143 @@
   }
   [data-layout=recruitment] [data-block-id=watch_shorts] article:is(:hover,:focus-within) { rotate: 0deg; z-index: 3; }
 }
+
+.public [data-layout=recruitment] .recruitment-hero-with-poster {
+  min-height: min(620px,calc(100svh - 64px));
+  align-content: center;
+}
+
+.recruitment-hero-with-poster .section-inner {
+  display: grid;
+  grid-template-columns: minmax(0,.82fr) minmax(0,1.18fr);
+  align-items: center;
+  gap: clamp(24px,4vw,60px);
+}
+
+.recruitment-hero-with-poster .public-grid {
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-auto-rows: auto;
+  gap: 12px;
+}
+
+.public .recruitment-hero-with-poster .grid-block {
+  grid-column: 1 / -1;
+  grid-row: auto;
+  min-block-size: 0;
+  padding-block-end: 0;
+}
+
+.public .recruitment-hero-with-poster .grid-block:has(.r-button) { grid-column: auto; }
+.recruitment-hero-with-poster .grid-block .r-button { width: 100%; }
+
+.public body[data-layout=recruitment] .recruitment-hero-with-poster [data-block-id=draft_title] .r-heading {
+  font-size: clamp(28px,3.5vw,46px);
+  line-height: 1.16;
+  letter-spacing: .01em;
+}
+
+.public [data-layout=recruitment] .recruitment-hero-with-poster .r-heading::first-line {
+  font-size: .56em;
+  letter-spacing: .035em;
+}
+
+.recruitment-hero-with-poster [data-block-id=draft_intro] p { text-wrap: balance; }
+
+.recruitment-poster {
+  position: relative;
+  grid-column: 2;
+  grid-row: 1;
+  min-width: 0;
+  isolation: isolate;
+  margin: 4px 7px 28px 1px;
+}
+
+.recruitment-poster-frame {
+  position: relative;
+  margin: 0;
+  border: clamp(3px,.45vw,6px) solid var(--paper);
+  border-radius: 3px;
+  background: #7ac357;
+  box-shadow: 6px 8px 0 #9f78c9, 9px 12px 0 #150e23;
+  rotate: -1.4deg;
+}
+
+.recruitment-poster-frame > img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: auto 16 / 9;
+  border-radius: 1px;
+}
+
+.public .recruitment-poster .site-decoration {
+  --sticker-size: clamp(36px,5.5vw,72px);
+  display: var(--decor-show,block);
+  top: auto;
+  bottom: calc(var(--sticker-size) * -.73);
+  left: var(--sticker-x);
+  width: var(--sticker-size);
+  z-index: 2;
+  transform: translateX(-50%) rotate(var(--sticker-angle));
+}
+
+.recruitment-poster [data-decor="recruit-avatar-purple"] { --sticker-x: 9%; --sticker-angle: -12deg; }
+.recruitment-poster [data-decor="recruit-avatar-green"] { --sticker-x: 22%; --sticker-angle: 1deg; }
+.recruitment-poster [data-decor="recruit-avatar-yellow"] { --sticker-x: 35%; --sticker-angle: 10deg; }
+
+.public .recruitment-poster .site-decoration img { filter: var(--sticker-outline); }
+
+@media (width < 768px) {
+  .public [data-layout=recruitment] .recruitment-hero-with-poster { min-height: 0; }
+  .public [data-layout=recruitment] .recruitment-hero-with-poster .section-inner {
+    grid-template-columns: minmax(0,1fr);
+    max-width: 610px;
+    gap: 16px;
+  }
+  .recruitment-poster { grid-column: 1; margin-inline: 2px 7px; }
+  .recruitment-poster-frame { rotate: -.85deg; box-shadow: 4px 5px 0 #9f78c9, 7px 8px 0 #150e23; }
+  .public body[data-layout=recruitment] .recruitment-hero-with-poster [data-block-id=draft_title] .r-heading {
+    font-size: clamp(22px,6.2vw,37px);
+  }
+  .recruitment-hero-with-poster [data-block-id=draft_title] .r-heading br:nth-of-type(2) { display: none; }
+}
+
+@media (width < 375px) {
+  .public .recruitment-hero-with-poster .grid-block:has(.r-button) { grid-column: 1 / -1; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .recruitment-poster-frame { animation: recruit-poster-enter .66s cubic-bezier(.22,.76,.32,1) both; }
+  .recruitment-hero-with-poster .public-grid { animation: recruit-copy-enter .48s ease-out both; }
+  .recruitment-hero-with-poster .r-button { transition: transform .18s ease, background-color .18s ease; }
+  .recruitment-hero-with-poster .r-button:is(:hover,:focus-visible) { transform: translateY(-3px); }
+
+  @supports (animation-timeline: view()) {
+    .recruitment-poster {
+      animation: recruit-poster-scroll linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .recruitment-poster-frame { transition: rotate .32s ease-out, translate .32s ease-out; }
+  .recruitment-poster:hover .recruitment-poster-frame { rotate: 0deg; translate: 0 -4px; }
+  .recruitment-poster:hover .site-decoration img { animation: recruit-avatar-hop .58s ease-out var(--avatar-delay,0s); }
+}
+
+@keyframes recruit-poster-enter {
+  from { opacity: 0; transform: translate(12px,18px) rotate(4deg) scale(.95); }
+  72% { opacity: 1; transform: translateY(-3px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes recruit-copy-enter {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes recruit-poster-scroll {
+  to { translate: 0 -12px; }
+}

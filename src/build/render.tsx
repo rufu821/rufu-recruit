@@ -82,18 +82,23 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
   return [path,size?.width&&size.height?size.width/size.height:0] as const
  })))
  const sections=page.sections.filter(s=>devices.some(d=>s.visible[d])).map((s,si)=>{
-  const stageAvatars=page.appearance==='recruitment'&&s.anchor==='top'
+  const recruitmentHero=page.appearance==='recruitment'&&s.anchor==='top'
+  const poster=recruitmentHero
+   ? s.blocks.find(block=>block.id==='recruit_hero_poster'&&block.type==='image'&&imagePath(block.props.src)&&devices.some(d=>block.visible[d]))
+   : undefined
+  const stageAvatars=recruitmentHero
    ? s.decorations?.filter(item=>item.kind==='image'&&item.id.startsWith('recruit-avatar-'))
    : undefined
   const hasStage=Boolean(stageAvatars?.length)
-  const list=s.blocks.filter(b=>(!hasStage||b.id!=='recruit_avatar_space')&&!blocks[b.type].empty?.(b.props)&&devices.some(d=>b.visible[d]))
-  if(!list.length&&!s.decorations?.length)return null
+  const list=s.blocks.filter(b=>b!==poster&&(!hasStage||b.id!=='recruit_avatar_space')&&!blocks[b.type].empty?.(b.props)&&devices.some(d=>b.visible[d]))
+  if(!list.length&&!s.decorations?.length&&!poster)return null
   const sid='section-'+si
   const compact=compactSection(s)
   const blocksById=new Map(list.map(block=>[block.id,block]))
   for(const [di,device] of devices.entries()){
    const media=di===1?'(640px <= width < 1024px)':di===2?'(width < 640px)':'(width >= 1024px)'
    const lines=[s.visible[device]?'':`.${sid}{display:none}`]
+   if(poster&&!poster.visible[device])lines.push(`.public .${sid} .recruitment-poster{display:none}.public .${sid} .section-inner{grid-template-columns:minmax(0,1fr)}`)
    const shown=getLayout(s,device).filter(item=>blocksById.has(item.i))
    const fitted=compact?fitLayout(shown,item=>estimateHeight(blocksById.get(item.i)!,item,s,device,imageRatios),true):shown
    const layout=new Map(fitted.map(item=>[item.i,item]))
@@ -117,14 +122,20 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
   }
   const style=Object.fromEntries(devices.flatMap(d=>[[`--gap-${d}`,s.gap[d]+'px'],[`--pad-${d}`,s.padding[d]+'px']])) as CSSProperties
   const content=<div className={`public-grid${compact?' compact-grid':''}`}>{list.map((b,i)=><div key={b.id} className={`grid-block item-${i}`}><BlockContent block={b} context={context}/></div>)}</div>
-  return <section key={s.id} id={s.anchor||undefined} data-section={s.anchor||undefined} className={`site-section ${sid} width-${s.width} ${s.fullHeight?'full-height':''} ${s.anchor==='top'||s.fullHeight&&s.background.type==='video'?'hero-section':''}`} style={style}>
-   {!hasStage&&<Background section={s} context={context}/>}
+  return <section key={s.id} id={s.anchor||undefined} data-section={s.anchor||undefined} className={`site-section ${sid} width-${s.width} ${s.fullHeight?'full-height':''} ${s.anchor==='top'||s.fullHeight&&s.background.type==='video'?'hero-section':''}${poster?' recruitment-hero-with-poster':''}`} style={style}>
+   {!hasStage&&!poster&&<Background section={s} context={context}/>}
    <DecorationLayer items={hasStage?s.decorations?.filter(item=>!stageAvatars?.includes(item)):s.decorations} context={context}/>
    <div className="section-inner">
     {s.anchor==='top'&&page.appearance!=='recruitment'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
+    {poster&&<div className="recruitment-poster">
+     <figure className="recruitment-poster-frame">
+      <img src={asset(poster.props.src)} alt={poster.props.alt??''} fetchPriority="high" decoding="async"/>
+     </figure>
+     <DecorationLayer items={stageAvatars} context={context}/>
+    </div>}
     {s.disclosure?<details className="section-disclosure"><summary><span>{s.disclosure}</span><span className="disclosure-arrow" aria-hidden="true">↓</span></summary><div className="disclosure-content">{content}</div></details>:content}
    </div>
-   {hasStage&&<div className="recruitment-stage" aria-hidden="true">
+   {hasStage&&!poster&&<div className="recruitment-stage" aria-hidden="true">
     <Background section={s} context={context}/><DecorationLayer items={stageAvatars} context={context}/>
    </div>}
   </section>

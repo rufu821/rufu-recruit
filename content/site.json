@@ -8,10 +8,6 @@
           "href": "/#recruit"
         },
         {
-          "label": "選考・応募",
-          "href": "/#apply"
-        },
-        {
           "label": "グループ紹介",
           "href": "/#direction"
         },
@@ -22,6 +18,10 @@
         {
           "label": "制作物",
           "href": "/#works-intro"
+        },
+        {
+          "label": "選考・応募",
+          "href": "/#apply"
         }
       ],
       "action": {
@@ -267,6 +267,32 @@
               }
             },
             {
+              "id": "b_eb14727c-e7f",
+              "type": "text",
+              "props": {
+                "html": "<p><span style=\"color:rgb(191, 233, 141)\"><strong>未経験から応募できます。</strong></span></p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "typography": {
+                "font": "Noto Sans JP",
+                "weight": 500,
+                "spacing": 0.3,
+                "lineHeight": 1.65,
+                "color": "#bebbbb",
+                "strokeColor": "#171519",
+                "shadowColor": "#171519",
+                "offset": 5,
+                "blur": 0
+              }
+            },
+            {
               "id": "draft_cta_apply",
               "type": "button",
               "props": {
@@ -296,8 +322,8 @@
               "id": "draft_cta_conditions",
               "type": "button",
               "props": {
-                "label": "動画で雰囲気を見る",
-                "href": "#watch",
+                "label": "募集条件を見る",
+                "href": "#recruit",
                 "variant": "線",
                 "size": "大",
                 "icon": "下矢印"
@@ -322,25 +348,15 @@
               }
             },
             {
-              "id": "recruit_avatar_space",
-              "type": "space",
+              "id": "recruit_hero_poster",
+              "type": "image",
               "props": {
-                "height": 182
-              },
-              "visible": {
-                "pc": false,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "b_eb14727c-e7f",
-              "type": "text",
-              "props": {
-                "html": "<p><span style=\"color:rgb(120, 162, 63)\"><strong>未経験から応募できます。</strong></span></p>"
+                "src": "assets/recruit-hero-poster.webp",
+                "alt": "緑の背景にミニキャラと「マイクラ実況 グループメンバー大募集 未経験者OK！」の文字",
+                "fit": "contain",
+                "ratio": "16:9",
+                "radius": 0,
+                "href": ""
               },
               "visible": {
                 "pc": true,
@@ -349,17 +365,6 @@
               },
               "style": {
                 "align": "left"
-              },
-              "typography": {
-                "font": "Noto Sans JP",
-                "weight": 500,
-                "spacing": 0.3,
-                "lineHeight": 1.65,
-                "color": "#bebbbb",
-                "strokeColor": "#171519",
-                "shadowColor": "#171519",
-                "offset": 5,
-                "blur": 0
               }
             }
           ],
@@ -408,6 +413,13 @@
                 "y": 21,
                 "w": 3,
                 "h": 3
+              },
+              {
+                "i": "recruit_hero_poster",
+                "x": 8,
+                "y": 5,
+                "w": 4,
+                "h": 12
               }
             ],
             "tablet": [
@@ -447,7 +459,7 @@
                 "h": 3
               },
               {
-                "i": "recruit_avatar_space",
+                "i": "recruit_hero_poster",
                 "x": 0,
                 "y": 14,
                 "w": 8,
@@ -498,7 +510,7 @@
                 "h": 3
               },
               {
-                "i": "recruit_avatar_space",
+                "i": "recruit_hero_poster",
                 "x": 0,
                 "y": 17,
                 "w": 4,
@@ -1074,317 +1086,6 @@
           }
         },
         {
-          "id": "sec_apply",
-          "anchor": "apply",
-          "visible": {
-            "pc": true,
-            "tablet": true,
-            "sp": true
-          },
-          "fullHeight": false,
-          "width": "contained",
-          "padding": {
-            "pc": 67,
-            "tablet": 50,
-            "sp": 30
-          },
-          "gap": {
-            "pc": 14,
-            "tablet": 12,
-            "sp": 10
-          },
-          "compact": true,
-          "background": {
-            "type": "none"
-          },
-          "decorations": [
-            {
-              "id": "apply-avatar-green",
-              "kind": "image",
-              "value": "assets/recruit-avatar-green.webp",
-              "position": {
-                "x": 70,
-                "y": 20,
-                "width": 7
-              },
-              "rotation": 0,
-              "opacity": 1,
-              "front": true,
-              "float": false,
-              "devices": {
-                "tablet": {
-                  "x": 82,
-                  "y": 20,
-                  "width": 9
-                },
-                "sp": {
-                  "x": 77,
-                  "y": 13,
-                  "width": 13,
-                  "show": false
-                }
-              }
-            },
-            {
-              "id": "apply-avatar-yellow",
-              "kind": "image",
-              "value": "assets/recruit-avatar-yellow.webp",
-              "position": {
-                "x": 75,
-                "y": 20,
-                "width": 6
-              },
-              "rotation": 0,
-              "opacity": 1,
-              "front": true,
-              "float": false,
-              "devices": {
-                "tablet": {
-                  "x": 90,
-                  "y": 20,
-                  "width": 8
-                },
-                "sp": {
-                  "x": 89,
-                  "y": 13,
-                  "width": 12,
-                  "show": false
-                }
-              }
-            }
-          ],
-          "blocks": [
-            {
-              "id": "draft_apply_heading",
-              "type": "heading",
-              "props": {
-                "text": "応募の流れ",
-                "level": "h2",
-                "size": "大",
-                "align": "左",
-                "decoration": "なし"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              },
-              "effect": {
-                "kind": "up",
-                "duration": 0.4
-              }
-            },
-            {
-              "id": "apply_avatar_mobile",
-              "type": "image",
-              "props": {
-                "src": "assets/recruit-avatar-yellow.webp",
-                "alt": "",
-                "fit": "cover",
-                "ratio": "1:1",
-                "radius": 0,
-                "href": ""
-              },
-              "visible": {
-                "pc": false,
-                "tablet": false,
-                "sp": true
-              },
-              "style": {
-                "align": "right"
-              }
-            },
-            {
-              "id": "draft_apply_info",
-              "type": "text",
-              "props": {
-                "html": "<p><strong>12月10日（木）受付開始。</strong> 募集条件を確認して、応募フォームに進んでください。</p>"
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              }
-            },
-            {
-              "id": "apply_steps",
-              "type": "timeline",
-              "props": {
-                "items": [
-                  {
-                    "time": "01",
-                    "title": "フォーム応募",
-                    "description": "Googleフォームに必要事項を記入して送信。"
-                  },
-                  {
-                    "time": "02",
-                    "title": "書類審査",
-                    "description": "通過した方に、次の選考をご連絡します。"
-                  },
-                  {
-                    "time": "03",
-                    "title": "Discord面談",
-                    "description": "通話でお話しします。"
-                  },
-                  {
-                    "time": "04",
-                    "title": "仮所属",
-                    "description": "面談後、選考を経て仮所属へ進みます。"
-                  }
-                ]
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              },
-              "effect": {
-                "kind": "pop",
-                "duration": 0.43,
-                "stagger": 0.09
-              }
-            },
-            {
-              "id": "draft_submit_form",
-              "type": "button",
-              "props": {
-                "label": "応募フォームへ",
-                "href": "https://docs.google.com/forms/d/e/1FAIpQLSemCxcpqa4oTpxkKiZT6pLrvLbcpPAvWIBYKEVjanT5yFCezg/viewform?usp=header",
-                "variant": "塗り",
-                "size": "大",
-                "icon": "外部リンク",
-                "apply": true
-              },
-              "visible": {
-                "pc": true,
-                "tablet": true,
-                "sp": true
-              },
-              "style": {
-                "align": "left"
-              },
-              "effect": {
-                "kind": "pop",
-                "duration": 0.5,
-                "hover": "lift"
-              }
-            }
-          ],
-          "layouts": {
-            "pc": [
-              {
-                "i": "draft_apply_heading",
-                "x": 0,
-                "y": 0,
-                "w": 9,
-                "h": 3
-              },
-              {
-                "i": "draft_apply_info",
-                "x": 0,
-                "y": 3,
-                "w": 9,
-                "h": 3
-              },
-              {
-                "i": "apply_steps",
-                "x": 0,
-                "y": 6,
-                "w": 12,
-                "h": 7
-              },
-              {
-                "i": "draft_submit_form",
-                "x": 0,
-                "y": 13,
-                "w": 5,
-                "h": 3
-              }
-            ],
-            "tablet": [
-              {
-                "i": "draft_apply_heading",
-                "x": 0,
-                "y": 0,
-                "w": 6,
-                "h": 3
-              },
-              {
-                "i": "draft_apply_info",
-                "x": 0,
-                "y": 3,
-                "w": 6,
-                "h": 3
-              },
-              {
-                "i": "apply_steps",
-                "x": 0,
-                "y": 6,
-                "w": 8,
-                "h": 7
-              },
-              {
-                "i": "draft_submit_form",
-                "x": 0,
-                "y": 13,
-                "w": 5,
-                "h": 3
-              }
-            ],
-            "sp": [
-              {
-                "i": "draft_apply_heading",
-                "x": 0,
-                "y": 0,
-                "w": 4,
-                "h": 4,
-                "fixedHeight": true
-              },
-              {
-                "i": "apply_avatar_mobile",
-                "x": 3,
-                "y": 8,
-                "w": 1,
-                "h": 3
-              },
-              {
-                "i": "draft_apply_info",
-                "x": 0,
-                "y": 12,
-                "w": 4,
-                "h": 3
-              },
-              {
-                "i": "apply_steps",
-                "x": 0,
-                "y": 18,
-                "w": 4,
-                "h": 7
-              },
-              {
-                "i": "draft_submit_form",
-                "x": 0,
-                "y": 46,
-                "w": 4,
-                "h": 3
-              }
-            ]
-          },
-          "layoutCustomized": {
-            "tablet": true,
-            "sp": true
-          }
-        },
-        {
           "id": "sec_direction",
           "anchor": "direction",
           "visible": {
@@ -1830,8 +1531,8 @@
               "id": "watch_to_recruit",
               "type": "button",
               "props": {
-                "label": "募集条件を見る",
-                "href": "#recruit",
+                "label": "選考・応募を見る",
+                "href": "#apply",
                 "variant": "線",
                 "size": "標準",
                 "icon": "右矢印"
@@ -2328,6 +2029,317 @@
                 "y": 0,
                 "w": 4,
                 "h": 9
+              }
+            ]
+          },
+          "layoutCustomized": {
+            "tablet": true,
+            "sp": true
+          }
+        },
+        {
+          "id": "sec_apply",
+          "anchor": "apply",
+          "visible": {
+            "pc": true,
+            "tablet": true,
+            "sp": true
+          },
+          "fullHeight": false,
+          "width": "contained",
+          "padding": {
+            "pc": 67,
+            "tablet": 50,
+            "sp": 30
+          },
+          "gap": {
+            "pc": 14,
+            "tablet": 12,
+            "sp": 10
+          },
+          "compact": true,
+          "background": {
+            "type": "none"
+          },
+          "decorations": [
+            {
+              "id": "apply-avatar-green",
+              "kind": "image",
+              "value": "assets/recruit-avatar-green.webp",
+              "position": {
+                "x": 70,
+                "y": 20,
+                "width": 7
+              },
+              "rotation": 0,
+              "opacity": 1,
+              "front": true,
+              "float": false,
+              "devices": {
+                "tablet": {
+                  "x": 82,
+                  "y": 20,
+                  "width": 9
+                },
+                "sp": {
+                  "x": 77,
+                  "y": 13,
+                  "width": 13,
+                  "show": false
+                }
+              }
+            },
+            {
+              "id": "apply-avatar-yellow",
+              "kind": "image",
+              "value": "assets/recruit-avatar-yellow.webp",
+              "position": {
+                "x": 75,
+                "y": 20,
+                "width": 6
+              },
+              "rotation": 0,
+              "opacity": 1,
+              "front": true,
+              "float": false,
+              "devices": {
+                "tablet": {
+                  "x": 90,
+                  "y": 20,
+                  "width": 8
+                },
+                "sp": {
+                  "x": 89,
+                  "y": 13,
+                  "width": 12,
+                  "show": false
+                }
+              }
+            }
+          ],
+          "blocks": [
+            {
+              "id": "draft_apply_heading",
+              "type": "heading",
+              "props": {
+                "text": "応募の流れ",
+                "level": "h2",
+                "size": "大",
+                "align": "左",
+                "decoration": "なし"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "effect": {
+                "kind": "up",
+                "duration": 0.4
+              }
+            },
+            {
+              "id": "apply_avatar_mobile",
+              "type": "image",
+              "props": {
+                "src": "assets/recruit-avatar-yellow.webp",
+                "alt": "",
+                "fit": "cover",
+                "ratio": "1:1",
+                "radius": 0,
+                "href": ""
+              },
+              "visible": {
+                "pc": false,
+                "tablet": false,
+                "sp": true
+              },
+              "style": {
+                "align": "right"
+              }
+            },
+            {
+              "id": "draft_apply_info",
+              "type": "text",
+              "props": {
+                "html": "<p><strong>12月10日（木）受付開始。</strong> 募集条件を確認して、応募フォームに進んでください。</p>"
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              }
+            },
+            {
+              "id": "apply_steps",
+              "type": "timeline",
+              "props": {
+                "items": [
+                  {
+                    "time": "01",
+                    "title": "フォーム応募",
+                    "description": "Googleフォームに必要事項を記入して送信。"
+                  },
+                  {
+                    "time": "02",
+                    "title": "書類審査",
+                    "description": "通過した方に、次の選考をご連絡します。"
+                  },
+                  {
+                    "time": "03",
+                    "title": "Discord面談",
+                    "description": "通話でお話しします。"
+                  },
+                  {
+                    "time": "04",
+                    "title": "仮所属",
+                    "description": "面談後、選考を経て仮所属へ進みます。"
+                  }
+                ]
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "effect": {
+                "kind": "pop",
+                "duration": 0.43,
+                "stagger": 0.09
+              }
+            },
+            {
+              "id": "draft_submit_form",
+              "type": "button",
+              "props": {
+                "label": "応募フォームへ",
+                "href": "https://docs.google.com/forms/d/e/1FAIpQLSemCxcpqa4oTpxkKiZT6pLrvLbcpPAvWIBYKEVjanT5yFCezg/viewform?usp=header",
+                "variant": "塗り",
+                "size": "大",
+                "icon": "外部リンク",
+                "apply": true
+              },
+              "visible": {
+                "pc": true,
+                "tablet": true,
+                "sp": true
+              },
+              "style": {
+                "align": "left"
+              },
+              "effect": {
+                "kind": "pop",
+                "duration": 0.5,
+                "hover": "lift"
+              }
+            }
+          ],
+          "layouts": {
+            "pc": [
+              {
+                "i": "draft_apply_heading",
+                "x": 0,
+                "y": 0,
+                "w": 9,
+                "h": 3
+              },
+              {
+                "i": "draft_apply_info",
+                "x": 0,
+                "y": 3,
+                "w": 9,
+                "h": 3
+              },
+              {
+                "i": "apply_steps",
+                "x": 0,
+                "y": 6,
+                "w": 12,
+                "h": 7
+              },
+              {
+                "i": "draft_submit_form",
+                "x": 0,
+                "y": 13,
+                "w": 5,
+                "h": 3
+              }
+            ],
+            "tablet": [
+              {
+                "i": "draft_apply_heading",
+                "x": 0,
+                "y": 0,
+                "w": 6,
+                "h": 3
+              },
+              {
+                "i": "draft_apply_info",
+                "x": 0,
+                "y": 3,
+                "w": 6,
+                "h": 3
+              },
+              {
+                "i": "apply_steps",
+                "x": 0,
+                "y": 6,
+                "w": 8,
+                "h": 7
+              },
+              {
+                "i": "draft_submit_form",
+                "x": 0,
+                "y": 13,
+                "w": 5,
+                "h": 3
+              }
+            ],
+            "sp": [
+              {
+                "i": "draft_apply_heading",
+                "x": 0,
+                "y": 0,
+                "w": 4,
+                "h": 4,
+                "fixedHeight": true
+              },
+              {
+                "i": "apply_avatar_mobile",
+                "x": 3,
+                "y": 8,
+                "w": 1,
+                "h": 3
+              },
+              {
+                "i": "draft_apply_info",
+                "x": 0,
+                "y": 12,
+                "w": 4,
+                "h": 3
+              },
+              {
+                "i": "apply_steps",
+                "x": 0,
+                "y": 18,
+                "w": 4,
+                "h": 7
+              },
+              {
+                "i": "draft_submit_form",
+                "x": 0,
+                "y": 46,
+                "w": 4,
+                "h": 3
               }
             ]
           },
