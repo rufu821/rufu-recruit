@@ -433,18 +433,58 @@
 }
 
 [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
-  border-block-start: 1px solid #b9a9ba;
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
 }
 
 [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div {
-  grid-template-columns: minmax(10rem,1fr) minmax(0,3fr);
-  gap: clamp(12px,2vw,24px);
-  padding-block: clamp(12px,1.8vw,20px);
-  border-bottom: 1px solid #b9a9ba;
+  --staff-tile: #e7efd5;
+  --staff-avatar: url("/assets/recruit-avatar-green.webp");
+  --staff-tilt: -9deg;
+  display: grid;
+  grid-template-columns: minmax(0,1fr) clamp(62px,21%,102px);
+  grid-template-rows: auto 1fr;
+  align-content: center;
+  column-gap: 10px;
+  row-gap: 5px;
+  padding: clamp(12px,1.8vw,20px);
+  border: 1px solid #6c547d;
+  border-radius: 4px;
+  background: var(--staff-tile);
+  box-shadow: 3px 4px 0 #4e3b60;
+}
+
+[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div:nth-child(2) {
+  --staff-tile: #eee1fa;
+  --staff-avatar: url("/assets/recruit-avatar-purple.webp");
+  --staff-tilt: 8deg;
+}
+[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div:nth-child(3) {
+  --staff-tile: #fff0b8;
+  --staff-avatar: url("/assets/recruit-avatar-yellow.webp");
+  --staff-tilt: -6deg;
+}
+[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div:nth-child(4) {
+  --staff-tile: #ddedf0;
+  --staff-tilt: 8deg;
+  --staff-facing: -1 1;
+}
+[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div::after {
+  content: "";
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  align-self: center;
+  aspect-ratio: 1;
+  background: var(--staff-avatar) center / contain no-repeat;
+  image-rendering: pixelated;
+  rotate: var(--staff-tilt);
+  scale: var(--staff-facing,1);
+  filter: var(--sticker-outline);
 }
 
 [data-layout=recruitment] [data-block-id=staff_roles_detail] dt { color: #56336b; }
-[data-layout=recruitment] [data-block-id=staff_roles_detail] dd { color: #483953; }
+[data-layout=recruitment] [data-block-id=staff_roles_detail] dd { color: #483953; text-wrap: pretty; }
 [data-layout=recruitment] [data-block-id=staff_compensation_title] { margin-top: 8px; }
 
 [data-layout=recruitment] [data-block-id=staff_compensation] .r-text {
@@ -466,9 +506,21 @@
 }
 
 @media (max-width: 639px) {
-  [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div {
+  [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
     grid-template-columns: minmax(0,1fr);
-    gap: 4px;
+  }
+}
+
+.device-sp [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
+  grid-template-columns: minmax(0,1fr);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-layout=recruitment] #staff .reveal-in [data-block-id=staff_roles_detail] .r-recruit > div::after {
+    animation: recruit-avatar-enter .52s ease-out both;
+  }
+  [data-layout=recruitment] #staff .reveal-in [data-block-id=staff_roles_detail] .r-recruit > div:nth-child(even)::after {
+    animation-delay: .14s;
   }
 }
 
@@ -1080,7 +1132,7 @@
   border-radius: 1px;
 }
 
-.public .recruitment-poster .site-decoration {
+.site-scope .recruitment-poster .site-decoration {
   --sticker-size: clamp(36px,5.5vw,72px);
   display: var(--decor-show,block);
   top: auto;
@@ -1095,7 +1147,25 @@
 .recruitment-poster [data-decor="recruit-avatar-green"] { --sticker-x: 22%; --sticker-angle: 1deg; }
 .recruitment-poster [data-decor="recruit-avatar-yellow"] { --sticker-x: 35%; --sticker-angle: 10deg; }
 
-.public .recruitment-poster .site-decoration img { filter: var(--sticker-outline); }
+.site-scope .recruitment-poster .site-decoration img { filter: var(--sticker-outline); }
+
+.canvas-site .recruitment-poster { margin: 5px 7px 28px 1px; }
+.canvas-site .recruitment-poster .site-decoration { --sticker-size: 66px; }
+.device-tablet .canvas-site .recruitment-poster .site-decoration { --sticker-size: 46px; }
+.device-sp .canvas-site .recruitment-poster .site-decoration { --sticker-size: 36px; }
+
+.canvas-site .canvas-hero-with-poster [data-block-id=draft_title] .r-heading {
+  font-size: 45px;
+  line-height: 1.16;
+}
+.device-tablet .canvas-site .canvas-hero-with-poster [data-block-id=draft_title] .r-heading { font-size: 29px; }
+.device-sp .canvas-site .canvas-hero-with-poster [data-block-id=draft_title] .r-heading { font-size: 24px; }
+.canvas-site .canvas-hero-with-poster [data-block-id=draft_title] .r-heading::first-line {
+  color: var(--gold);
+  font-size: .56em;
+  letter-spacing: .035em;
+  text-shadow: none;
+}
 
 @media (width < 768px) {
   .public [data-layout=recruitment] .recruitment-hero-with-poster { min-height: 0; }

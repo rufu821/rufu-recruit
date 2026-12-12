@@ -3,6 +3,7 @@ import GridLayout,{noCompactor,type Layout as GridItems} from 'react-grid-layout
 import {createScaledStrategy} from 'react-grid-layout/core'
 import {ArrowDown,ArrowUp,Copy,GripVertical,Layers,Pencil,Plus,Sparkles,Trash2,Type,X} from 'lucide-react'
 import {DecorationLayer} from '../blocks/decorations'
+import {RecruitmentPoster,recruitmentAvatars,recruitmentPoster} from '../blocks/recruitment-poster'
 import {createTemplate,templates,TemplateThumbnail} from './templates'
 import {Background,BlockContent,blocks} from '../blocks'
 import {imagePath,safeLink} from '../blocks/shared'
@@ -88,6 +89,8 @@ function SectionCanvas({section,device,scale,index,editContent,appearance}:{sect
  }
  const select=()=>{setInline('');useStudio.setState({selection:{kind:'section',section:section.id}})}
  const settings=useStudio(s=>s.site?.settings)
+ const poster=recruitmentPoster(appearance,section)
+ const avatars=poster?recruitmentAvatars(section):undefined
  function moveDecor(id:string,mode:'move'|'size'|'rotate',event:PointerEvent<HTMLElement>){
   event.preventDefault();event.stopPropagation()
   const item=section.decorations?.find(d=>d.id===id)
@@ -132,8 +135,9 @@ function SectionCanvas({section,device,scale,index,editContent,appearance}:{sect
  const inlineWidth=sectionWidth(section)
  return <div className={`canvas-section-wrap ${selected?'section-selected':''}`}>
   <div className="canvas-section-toolbar" onClick={select}><span><Layers size={13}/>{title}</span><span className="section-code">セクション {String(index+1).padStart(2,'0')}</span></div>
-  <section data-section={section.anchor||undefined} className={`site-section canvas-section ${section.fullHeight?'full-height':''} ${section.anchor==='top'||section.fullHeight&&section.background.type==='video'?'hero-section':''}`} style={{paddingInline:pad,paddingBlock:section.padding[device],minHeight:section.fullHeight?(device==='sp'?580:525):undefined}} onClick={e=>{if(e.target===e.currentTarget)select()}}>
-   <Background section={section} context={mediaContext}/><DecorationLayer items={section.decorations} context={mediaContext} device={device} edit={selection?.kind==='section'&&selected?moveDecor:undefined}/>
+  <section data-section={section.anchor||undefined} className={`site-section canvas-section ${section.fullHeight?'full-height':''} ${section.anchor==='top'||section.fullHeight&&section.background.type==='video'?'hero-section':''}${poster?' canvas-hero-with-poster':''}`} style={{paddingInline:pad,paddingBlock:section.padding[device],minHeight:section.fullHeight?(device==='sp'?580:525):undefined}} onClick={e=>{if(e.target===e.currentTarget)select()}}>
+   {!poster&&<Background section={section} context={mediaContext}/>}
+   <DecorationLayer items={section.decorations?.filter(item=>!avatars?.includes(item))} context={mediaContext} device={device} edit={selection?.kind==='section'&&selected?moveDecor:undefined}/>
    <div className="section-inner" ref={grid} style={{maxWidth:Number.isFinite(inlineWidth)?inlineWidth:'none'}}>
     {section.anchor==='top'&&appearance!=='recruitment'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
     {section.disclosure&&<button type="button" className="disclosure-editor-label" onClick={select}>{section.disclosure}<span aria-hidden="true">↓</span></button>}
@@ -158,7 +162,9 @@ function SectionCanvas({section,device,scale,index,editContent,appearance}:{sect
       }
       return <div key={b.id} className={`canvas-grid-item ${active?'grid-item-selected':''}`} onClick={e=>{e.stopPropagation();if((e.target as HTMLElement).closest('.block-empty'))openContent();else choose()}} onDoubleClick={e=>{if(!(e.target as HTMLElement).closest('.inline-display,[data-inline],button'))openContent()}}>
        <div className="item-tools"><button className="block-grip" aria-label="ドラッグして移動" onPointerDown={choose}><GripVertical size={15}/></button>{active&&<><span>{blocks[b.type].label}</span><button title="内容を編集" onClick={openContent}><Pencil size={14}/></button><button title="複製" onClick={()=>pasteBlock(section.id,b)}><Copy size={14}/></button><button title="上へ" onClick={()=>move(-1)}><ArrowUp size={14}/></button><button title="下へ" onClick={()=>move(1)}><ArrowDown size={14}/></button><button title="削除" onClick={()=>removeBlock(section.id,b.id)}><Trash2 size={14}/></button></>}</div>
-       <NaturalSize id={b.id} onSize={onSize}><BlockContent block={b} context={{...mediaContext,inline:useInline}}/></NaturalSize>
+       <NaturalSize id={b.id} onSize={onSize}>{b===poster
+        ?<RecruitmentPoster src={b.props.src} alt={b.props.alt??''} section={section} context={mediaContext} device={device}/>
+        :<BlockContent block={b} context={{...mediaContext,inline:useInline}}/>}</NaturalSize>
       </div>
      })}
     </GridLayout>}

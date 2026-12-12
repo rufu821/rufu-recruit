@@ -5,6 +5,7 @@ import sharp from 'sharp'
 import config from '../../site.config.json' with {type:'json'}
 import {Analytics,Navigation} from '../blocks/navigation'
 import {DecorationLayer} from '../blocks/decorations'
+import {RecruitmentPoster,recruitmentAvatars,recruitmentPoster} from '../blocks/recruitment-poster'
 import {Background,BlockContent,blocks} from '../blocks'
 import {imagePath,safeLink} from '../blocks/shared'
 import {columns,compactSection,devices,fitLayout,getLayout,heightRows,mediaBlock,rowPixels,schema,sectionPadding,sectionWidth,widths,type Block,type Device,type Layout,type Page,type Section,type Site} from '../schema'
@@ -83,12 +84,9 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
  })))
  const sections=page.sections.filter(s=>devices.some(d=>s.visible[d])).map((s,si)=>{
   const recruitmentHero=page.appearance==='recruitment'&&s.anchor==='top'
-  const poster=recruitmentHero
-   ? s.blocks.find(block=>block.id==='recruit_hero_poster'&&block.type==='image'&&imagePath(block.props.src)&&devices.some(d=>block.visible[d]))
-   : undefined
-  const stageAvatars=recruitmentHero
-   ? s.decorations?.filter(item=>item.kind==='image'&&item.id.startsWith('recruit-avatar-'))
-   : undefined
+  const posterBlock=recruitmentPoster(page.appearance,s)
+  const poster=posterBlock&&devices.some(d=>posterBlock.visible[d])?posterBlock:undefined
+  const stageAvatars=recruitmentHero?recruitmentAvatars(s):undefined
   const hasStage=Boolean(stageAvatars?.length)
   const list=s.blocks.filter(b=>b!==poster&&(!hasStage||b.id!=='recruit_avatar_space')&&!blocks[b.type].empty?.(b.props)&&devices.some(d=>b.visible[d]))
   if(!list.length&&!s.decorations?.length&&!poster)return null
@@ -127,12 +125,7 @@ export async function renderPage(site:Site,page:Page,{preview=false,notFound=fal
    <DecorationLayer items={hasStage?s.decorations?.filter(item=>!stageAvatars?.includes(item)):s.decorations} context={context}/>
    <div className="section-inner">
     {s.anchor==='top'&&page.appearance!=='recruitment'&&<div className="hero-kicker">RU.FU / RECRUIT</div>}
-    {poster&&<div className="recruitment-poster">
-     <figure className="recruitment-poster-frame">
-      <img src={asset(poster.props.src)} alt={poster.props.alt??''} fetchPriority="high" decoding="async"/>
-     </figure>
-     <DecorationLayer items={stageAvatars} context={context}/>
-    </div>}
+    {poster&&<RecruitmentPoster src={poster.props.src} alt={poster.props.alt??''} section={s} context={context}/>}
     {s.disclosure?<details className="section-disclosure"><summary><span>{s.disclosure}</span><span className="disclosure-arrow" aria-hidden="true">↓</span></summary><div className="disclosure-content">{content}</div></details>:content}
    </div>
    {hasStage&&!poster&&<div className="recruitment-stage" aria-hidden="true">

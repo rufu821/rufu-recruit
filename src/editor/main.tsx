@@ -1,8 +1,8 @@
 import {useEffect,useRef,useState} from 'react'
 import {createRoot} from 'react-dom/client'
-import {Box,Check,ChevronDown,Copy,Eye,EyeOff,FileText,FolderOpen,Layers,Monitor,Palette,Plus,Redo2,Save,Settings2,Smartphone,Tablet,Trash2,Undo2,Upload,ArrowUpRight,PanelLeft,PanelRight,Command} from 'lucide-react'
+import {Box,Check,ChevronDown,Copy,Eye,EyeOff,FileText,FolderOpen,Layers,Monitor,Palette,Plus,Redo2,Save,Settings2,Smartphone,Tablet,Trash2,Undo2,Upload,ArrowUpRight,PanelLeft,PanelRight,Command,X} from 'lucide-react'
 import {blocks} from '../blocks'
-import {schema,uid,type Block,type Device,type Page,type Site} from '../schema'
+import {schema,uid,widths,type Block,type Device,type Page,type Site} from '../schema'
 import {fontVariant} from '../theme/catalog'
 import {fonts,heroFont,tokens} from '../theme'
 import {AssetLibrary,MediaDialog,useAssets,type Asset,type Media} from './assets'
@@ -79,6 +79,13 @@ function App(){
  const media=useAssets()
  const page=site?currentPage(site,pageId):null
  const dirty=!!site&&JSON.stringify(site)!==saved
+ const [previewUrl,setPreviewUrl]=useState('')
+ const [previewDevice,setPreviewDevice]=useState<Device>('pc')
+ const [previewBusy,setPreviewBusy]=useState(false)
+ const previewDialog=useRef<HTMLDialogElement>(null)
+ useEffect(()=>{
+  if(previewUrl&&!previewDialog.current?.open)previewDialog.current?.showModal()
+ },[previewUrl])
  useEffect(()=>{
   api<{value:Site;mtime:number}>('site').then(({value,mtime})=>{
    const state=useStudio.getState()
@@ -122,11 +129,28 @@ function App(){
   }catch(e){setMessage((e as Error).message);return false}finally{setBusy(false)}
  }
  async function preview(){
-  if(!site||!page)return
-  const tab=window.open('about:blank','_blank')
-  if(!tab){setMessage('プレビューを開くにはポップアップを許可してください');return}
-  tab.opener=null
-  try{const result=await api<{url:string}>('preview',{value:site,page:page.id});tab.location.href=result.url}catch(e){tab.close();setMessage((e as Error).message)}
+  const before=useStudio.getState()
+  if(!before.site||previewBusy)return
+  setPreviewBusy(true)
+  try{
+   if(JSON.stringify(before.site)===before.saved){
+    const {value}=await api<{value:Site}>('site')
+    const current=useStudio.getState()
+    const next=JSON.stringify(value)
+    if(current.site===before.site&&next!==before.saved){
+     const nextPage=currentPage(value,current.pageId)
+     const selection=current.selection
+     const section=selection&&'section' in selection?nextPage.sections.find(item=>item.id===selection.section):undefined
+     const validSelection=!selection||!('section' in selection)||section&&(selection.kind!=='block'||section.blocks.some(block=>block.id===selection.block))
+     useStudio.setState({site:value,saved:next,pageId:nextPage.id,selection:validSelection?selection:null,past:[],future:[]})
+    }
+   }
+   const current=useStudio.getState()
+   if(!current.site)return
+   const result=await api<{url:string}>('preview',{value:current.site,page:currentPage(current.site,current.pageId).id})
+   setPreviewDevice(current.device)
+   setPreviewUrl(result.url)
+  }catch(e){setMessage((e as Error).message)}finally{setPreviewBusy(false)}
  }
  async function publish(){
   if(!window.confirm('現在の内容を保存してGitHub Pagesに公開しますか？'))return
@@ -194,12 +218,20 @@ function App(){
    </div>
    <div className="header-tools"><button className="icon-button" title="元に戻す (Ctrl+Z)" aria-label="元に戻す" disabled={!past.length} onClick={undo}><Undo2 size={17}/></button><button className="icon-button" title="やり直す (Ctrl+Shift+Z)" aria-label="やり直す" disabled={!future.length} onClick={redo}><Redo2 size={17}/></button></div>
    <div className="device-switch" aria-label="編集する端末">{modes.map(([id,label,Icon])=><button key={id} aria-label={label} aria-pressed={device===id} className={device===id?'active':''} onClick={()=>useStudio.setState({device:id})}><Icon size={16}/><span>{label}</span></button>)}</div>
-   <div className="header-actions"><button className="icon-button mobile-open" aria-label="パーツを開く" onClick={()=>setMobilePanel(v=>v==='left'?null:'left')}><PanelLeft size={17}/></button><button className="icon-button mobile-open" aria-label="設定を開く" onClick={()=>setMobilePanel(v=>v==='right'?null:'right')}><PanelRight size={17}/></button><button className="secondary-button" onClick={()=>void preview()}><Eye size={16}/><span>プレビュー</span></button><button className="secondary-button save-button" disabled={busy||publishing} onClick={()=>void save()}><Save size={15}/><span>保存</span></button><button className="primary-button" disabled={busy||publishing} onClick={()=>void publish()}><Upload size={15}/><span>{publishing?'公開中…':'公開'}</span></button></div>
+   <div className="header-actions"><button className="icon-button mobile-open" aria-label="パーツを開く" onClick={()=>setMobilePanel(v=>v==='left'?null:'left')}><PanelLeft size={17}/></button><button className="icon-button mobile-open" aria-label="設定を開く" onClick={()=>setMobilePanel(v=>v==='right'?null:'right')}><PanelRight size={17}/></button><button className="secondary-button" aria-label="プレビュー" disabled={previewBusy} onClick={()=>void preview()}><Eye size={16}/><span>プレビュー</span></button><button className="secondary-button save-button" disabled={busy||publishing} onClick={()=>void save()}><Save size={15}/><span>保存</span></button><button className="primary-button" disabled={busy||publishing} onClick={()=>void publish()}><Upload size={15}/><span>{publishing?'公開中…':'公開'}</span></button></div>
   </header>
   <div className="studio-body"><Sidebar page={page} device={device} media={media}/><Canvas key={page.id} site={site} page={page} device={device} media={media}/><Inspector site={site} page={page} device={device} media={media}/></div>
   <footer className="studio-status"><span className={dirty?'status-dot dirty':'status-dot'}/><strong>{dirty?'未保存の変更あり':'保存済み'}</strong><span className="status-divider"/><span>{page.sections.length} セクション</span><span>{page.sections.reduce((n,s)=>n+s.blocks.length,0)} ブロック</span><span className="status-spacer"/><span><Command size={13}/> Ctrl+S で保存</span><a href="/README.md" target="_blank" rel="noreferrer">使い方 <ArrowUpRight size={12}/></a></footer>
   {(message||media.error)&&<div className="toast" role="status"><Check size={16}/><div>{message||media.error}{publishResult&&<div className="publish-links"><a href={publishResult.actions} target="_blank" rel="noreferrer">公開状況</a><a href={publishResult.url} target="_blank" rel="noreferrer">公開サイト</a></div>}</div>{message&&<button aria-label="通知を閉じる" onClick={()=>{setMessage('');setPublishResult(null)}}>×</button>}</div>}
   <MediaDialog media={media}/>
+  {previewUrl&&<dialog className="studio-site-preview" ref={previewDialog} aria-label="公開プレビュー" onClose={()=>setPreviewUrl('')}>
+   <header>
+    <strong>公開プレビュー</strong>
+    <div className="device-switch" aria-label="プレビューの端末幅">{modes.map(([id,label,Icon])=><button key={id} type="button" aria-label={label} aria-pressed={previewDevice===id} className={previewDevice===id?'active':''} onClick={()=>setPreviewDevice(id)}><Icon size={16}/><span>{label}</span></button>)}</div>
+    <button className="icon-button" type="button" aria-label="プレビューを閉じる" onClick={()=>previewDialog.current?.close()}><X size={18}/></button>
+   </header>
+   <div className="studio-site-preview-viewport"><iframe src={previewUrl} title="公開時のページ" style={{width:widths[previewDevice]}}/></div>
+  </dialog>}
   {draft&&<div className="dialog-backdrop"><div className="dialog-card" role="dialog" aria-label="下書きの復元"><h2>下書きを復元しますか？</h2><p>保存ファイルより新しい下書きが見つかりました。</p><div className="dialog-actions"><button className="secondary-button" onClick={()=>{localStorage.removeItem(draftKey);setDraft(null);setDraftReady(true)}}>ファイルを開く</button><button className="primary-button" onClick={()=>{useStudio.getState().load(draft.value,original||draft.value);setDraft(null);setDraftReady(true)}}>下書きを復元</button></div></div></div>}
  </div>
 }
