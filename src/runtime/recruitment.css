@@ -59,40 +59,27 @@
 }
 
 .recruitment-stage {
-  --avatar-bottom: 11%;
+  --avatar-bottom: 25%;
   --stage-origin: 55%;
   --stage-scale: 2.56;
-  --stage-avatar-cap: 265px;
-  --stage-lead-cap: 330px;
+  --stage-avatar-scale: 1.8;
   position: absolute;
-  inset: 12% 6% 12% 55%;
-  isolation: isolate;
-  pointer-events: none;
-}
-
-.recruitment-stage::before,
-.recruitment-stage .section-background {
-  inset: 0;
-  border: 2px solid #1a1126;
-}
-
-.recruitment-stage::before {
-  content: "";
-  position: absolute;
-  pointer-events: none;
-  translate: 11px 9px;
-  rotate: 2deg;
-  background: repeating-linear-gradient(135deg,#ffd86c 0 11px,#362854 11px 22px);
-  box-shadow: 8px 10px 0 #171126;
-}
-
-.recruitment-stage .section-background {
-  isolation: isolate;
+  top: 50%;
+  right: max(6%,calc((100% - 1160px)/2));
+  width: min(40%,540px);
+  aspect-ratio: 6 / 5;
+  translate: 0 -50%;
   overflow: hidden;
+  isolation: isolate;
+  border: 1px solid #fff4dfb3;
+  border-radius: 6px;
+  box-shadow: 0 4px 13px #19112257;
+  pointer-events: none;
+}
+
+.recruitment-stage .section-background {
   z-index: 0;
-  rotate: -2deg;
   background: #58764d;
-  box-shadow: 0 0 0 5px #f8ecdc;
 }
 
 .recruitment-stage .section-poster {
@@ -100,7 +87,7 @@
 }
 
 .recruitment-stage .section-overlay {
-  background-image: linear-gradient(145deg,#12334c72,transparent 44%,#30442033);
+  background-image: none;
 }
 
 .recruitment-stage .site-decoration {
@@ -109,13 +96,12 @@
   top: auto;
   bottom: var(--avatar-bottom);
   left: calc((var(--stage-x) - var(--stage-origin)) * var(--stage-scale));
-  width: min(calc(var(--stage-width) * var(--stage-scale)),var(--stage-avatar-cap));
+  width: calc(var(--stage-width) * var(--stage-avatar-scale));
   transform: translateX(-50%) rotate(var(--decor-rotation));
 }
 
 .recruitment-stage [data-decor="recruit-avatar-green"] {
-  --stage-avatar-cap: var(--stage-lead-cap);
-  bottom: calc(var(--avatar-bottom) + 5%);
+  bottom: calc(var(--avatar-bottom) + 2%);
 }
 
 .canvas-site[data-layout=recruitment] [data-section=top] .section-overlay { opacity: .75!important; }
@@ -540,12 +526,12 @@
   .recruitment-stage {
     --stage-origin: 12%;
     --stage-scale: 1.32;
-    --stage-avatar-cap: 148px;
-    --stage-lead-cap: 182px;
+    --stage-avatar-scale: 1.35;
     position: relative;
     inset: auto;
-    width: min(100%,580px);
-    aspect-ratio: 16 / 9;
+    translate: none;
+    width: min(100%,540px);
+    aspect-ratio: 3 / 2;
     margin: clamp(24px,4vw,43px) auto 6px;
   }
   body .recruitment-stage .site-decoration {
@@ -579,10 +565,10 @@
     text-wrap: pretty;
   }
   .recruitment-stage {
+    --avatar-bottom: 22%;
     --stage-origin: 6%;
     --stage-scale: 1.136;
-    --stage-avatar-cap: 120px;
-    --stage-lead-cap: 149px;
+    --stage-avatar-scale: .94;
     width: min(100%,448px);
     aspect-ratio: 16 / 10;
     margin: 24px auto 5px;
@@ -591,8 +577,6 @@
     --stage-x: var(--sp-x);
     --stage-width: var(--sp-w);
   }
-  .recruitment-stage::before { translate: 4px 5px; }
-  .recruitment-stage .section-background { box-shadow: 0 0 0 3px #f8ecdc; rotate: -1deg; }
   [data-layout=recruitment] :is([data-section=top],[data-section=apply]) .r-button { width: 100%; }
   [data-layout=recruitment] [data-block-id=works_previews] .r-projects,
   [data-layout=recruitment] [data-block-id=recruit_roles] .r-projects,
@@ -867,24 +851,18 @@
 
 /* Sticker cutouts and photo borders. */
 [data-layout=recruitment] .recruitment-stage .site-decoration img {
-  rotate: var(--sticker-tilt,-7deg);
-  filter: var(--sticker-outline);
+  rotate: var(--sticker-tilt,0deg);
+  filter: drop-shadow(1px 0 #fff9e9) drop-shadow(-1px 0 #fff9e9)
+    drop-shadow(0 -1px #fff9e9) drop-shadow(0 1px #fff9e9)
+    drop-shadow(0 2px 2px #243b2c50);
 }
 
 .recruitment-stage [data-decor="recruit-avatar-purple"] {
-  --sticker-edge: #ede2ff;
-  --sticker-tilt: -8deg;
-}
-
-.recruitment-stage [data-decor="recruit-avatar-green"] {
-  --sticker-edge: #efffcb;
-  --sticker-tilt: -5deg;
+  --sticker-tilt: -3deg;
 }
 
 .recruitment-stage [data-decor="recruit-avatar-yellow"] {
-  --sticker-edge: #fff4b4;
-  --sticker-tilt: 7deg;
-  bottom: calc(var(--avatar-bottom) + 2%);
+  --sticker-tilt: 3deg;
 }
 
 [data-layout=recruitment] :is([data-block-id=watch_avatar],[data-block-id=works_avatar_mobile],[data-block-id=apply_avatar_mobile]) img,
