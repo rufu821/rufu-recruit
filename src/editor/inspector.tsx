@@ -27,7 +27,8 @@ function DeviceFlags({value,change}:{value:Record<Device,boolean>;change:(device
 function Color({value,onChange}:{value:string;onChange:(v:string)=>void}){
  return <div className="color-field"><input type="color" value={/^#[\da-f]{6}$/i.test(value)?value:'#1a1a1a'} onChange={e=>onChange(e.target.value)} aria-label="色を選ぶ"/><input value={value} placeholder="#000000" onChange={e=>onChange(e.target.value)}/></div>
 }
-function YouTubeFields({value,onChange}:{value:any[];onChange:(v:any[])=>void}){
+type YouTubeCard={url?:string;title?:string;thumbnail?:string;customThumbnail?:string;blocked?:boolean;status?:number}
+function YouTubeFields({value,edit,media}:{value:YouTubeCard[];edit:(update:(items:YouTubeCard[])=>YouTubeCard[])=>void;media:Media}){
  const [urls,setUrls]=useState(value.map(v=>v.url).join('\n'))
  const [status,setStatus]=useState('')
  const revision=useRef(0)
@@ -37,14 +38,28 @@ function YouTubeFields({value,onChange}:{value:any[];onChange:(v:any[])=>void}){
   if(inputs.length!==valid.length){setStatus('YouTubeの動画URLを1行に1つ入力してください。');return}
   const request=++revision.current
   const cards=valid.map(({url})=>value.find(item=>item.url===url)??{url})
-  onChange(cards)
+  edit(()=>cards)
   setStatus('動画情報を取得中…')
-  const next=await Promise.all(cards.map(card=>api('youtube',{url:card.url}).catch(()=>card)))
+  const info=await Promise.all(valid.map(({url})=>api<YouTubeCard>('youtube',{url}).catch(()=>null)))
   if(request!==revision.current)return
-  onChange(next)
-  setStatus(next.some(item=>item.blocked)?'埋め込みできない動画はYouTubeへのリンクで表示します。':next.some(item=>!item.title)?'URLを反映しました。一部のタイトルは取得できませんでした。':'動画情報を更新しました')
+  const byUrl=new Map(valid.map(({url},index)=>[url,info[index]]))
+  edit(items=>items.map(item=>{
+   const metadata=item.url&&byUrl.get(item.url)
+   if(!metadata)return item
+   return {...item,...metadata,url:item.url,title:metadata.title||item.title,customThumbnail:item.customThumbnail}
+  }))
+  setStatus(info.some(item=>item?.blocked)?'埋め込みできない動画はYouTubeへのリンクで表示します。':info.some(item=>!item?.title)?'URLを反映しました。一部のタイトルは取得できませんでした。':'動画情報を更新しました')
  }
- return <div className="youtube-fields"><textarea aria-label="YouTube URL" placeholder="https://youtu.be/…（1行に1つ）" rows={3} value={urls} onChange={e=>{revision.current++;setUrls(e.target.value);setStatus('')}} onKeyDown={e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();void update()}}}/><button className="sub-button" onClick={()=>void update()}>URLを反映</button>{status&&<p role="status">{status}</p>}{value.map((v,i)=><div key={i}>{v.title||v.url}{v.blocked&&'（埋め込み不可）'}</div>)}</div>
+ return <div className="youtube-fields">
+  <textarea aria-label="YouTube URL" placeholder="https://youtu.be/…（1行に1つ）" rows={3} value={urls} onChange={e=>{revision.current++;setUrls(e.target.value);setStatus('')}} onKeyDown={e=>{if(e.key==='Enter'&&(e.ctrlKey||e.metaKey)){e.preventDefault();void update()}}}/>
+  <button className="sub-button" onClick={()=>void update()}>URLを反映</button>
+  {status&&<p role="status">{status}</p>}
+  {value.map((card,index)=><div className="property-list-item" key={card.url??index} role="group" aria-label={card.title||card.url||`動画 ${index+1}`}>
+   <strong>{card.title||card.url}{card.blocked&&'（埋め込み不可）'}</strong>
+   <span className="field-title">サムネイル</span>
+   <AssetField value={card.customThumbnail||''} emptyLabel="YouTubeのサムネを使う" change={src=>edit(items=>items.map(item=>item.url===card.url?{...item,customThumbnail:src}:item))} media={media}/>
+  </div>)}
+ </div>
 }
 export function FieldInput({def,value,onChange,media}:{def:Field;value:any;onChange:(v:any)=>void;media:Media}){
  if(def.type==='list'){
@@ -52,7 +67,6 @@ export function FieldInput({def,value,onChange,media}:{def:Field;value:any;onCha
   return <div className="property-list">{items.map((item,i)=><div key={i} className="property-list-item"><div><b>{def.label} {i+1}</b><button aria-label="項目を削除" onClick={()=>onChange(items.filter((_,n)=>n!==i))}><X size={13}/></button></div>{def.fields?.map(f=><FieldInput key={f.key} def={f} value={item[f.key]} media={media} onChange={v=>onChange(items.map((old,n)=>n===i?{...old,[f.key]:v}:old))}/>)}</div>)}<button className="sub-button" onClick={()=>onChange([...items,Object.fromEntries((def.fields||[]).map(f=>[f.key,f.options?.[0]??'']))])}><Plus size={13}/>{def.label}を追加</button></div>
  }
  if(def.type==='rich')return <Rich value={value||''} onChange={onChange}/>
- if(def.type==='youtube')return <YouTubeFields value={value||[]} onChange={onChange}/>
  if(def.type==='boolean')return <Input label={def.label}><input type="checkbox" checked={value??false} onChange={e=>onChange(e.target.checked)}/></Input>
  if(def.type==='signed')return <Input label={def.label}><input type="number" min={-5} max={5} value={value??0} onChange={e=>onChange(Math.max(-5,Math.min(5,Number(e.target.value))))}/></Input>
  if(def.type==='asset')return <Input label={def.label}><AssetField value={value||''} change={onChange} media={media}/></Input>
@@ -62,6 +76,8 @@ export function BlockFields({section,block,media}:{section:string;block:Block;me
  const edit=(fn:(value:Block)=>void)=>editBlock(section,block.id,fn)
  return blocks[block.type].fields.map(def=>def.type==='movie'
   ?<AssetField key={def.key} kind="video" movie value={block.props.mp4} media={media} change={value=>{if(!value)edit(b=>{b.props.mp4='';b.props.webm=''})}} onVideo={asset=>{if(asset.video)edit(b=>Object.assign(b.props,asset.video))}}/>
+  :def.type==='youtube'
+  ?<YouTubeFields key={block.id} value={block.props[def.key]||[]} media={media} edit={update=>edit(b=>{b.props[def.key]=update(b.props[def.key]||[])})}/>
   :<FieldInput key={def.key} def={def} value={block.props[def.key]} onChange={value=>edit(b=>{b.props[def.key]=value})} media={media}/>)
 }
 function SectionProperties({section,device,media}:{section:Section;device:Device;media:Media}){

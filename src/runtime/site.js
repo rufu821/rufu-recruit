@@ -27,8 +27,9 @@ document.querySelectorAll('img[data-fallback]').forEach(img=>{
   else if(img.naturalWidth===0)img.hidden=true
  }
  img.addEventListener('error',fallback)
- img.addEventListener('load',()=>{if(img.naturalWidth<=120)fallback()})
- if(img.complete&&img.naturalWidth<=120)fallback()
+ const tooSmall=()=>!img.hasAttribute('data-custom-thumbnail')&&img.naturalWidth<=120
+ img.addEventListener('load',()=>{if(tooSmall())fallback()})
+ if(img.complete&&(img.naturalWidth===0||tooSmall()))fallback()
 })
 function createVideoFrame(link){
  const frame=document.createElement('iframe')

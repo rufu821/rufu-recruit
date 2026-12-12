@@ -37,11 +37,11 @@ export function MediaDialog({media}:{media:Media}){
  if(!media.trim)return null
  return <div className="dialog-backdrop"><div className="dialog-card" role="dialog" aria-label="動画を切り出す"><button className="icon-button dialog-close" aria-label="閉じる" onClick={media.closeTrim}><X size={17}/></button><h2><Scissors size={18}/>動画を切り出す</h2><p>動画は {media.trim.duration.toFixed(1)} 秒です。使用する範囲を{media.trim.limit}秒以内に指定してください。</p><label>開始秒<input type="number" min="0" step=".1" value={start} onChange={e=>setStart(e.target.value)}/></label><label>終了秒<input type="number" min="0" step=".1" value={end} onChange={e=>setEnd(e.target.value)}/></label><button className="primary-button" disabled={media.busy} onClick={()=>media.finish(start,end)}>切り出して保存</button><p role="status">{media.error}</p></div></div>
 }
-export function AssetField({value,change,media,kind='image',onVideo,movie}:{value:string;change:(v:string)=>void;media:Media;kind?:'image'|'video';onVideo?:(a:Asset)=>void;movie?:boolean}){
+export function AssetField({value,change,media,kind='image',onVideo,movie,emptyLabel='素材を選択'}:{value:string;change:(v:string)=>void;media:Media;kind?:'image'|'video';onVideo?:(a:Asset)=>void;movie?:boolean;emptyLabel?:string}){
  const select=(a:Asset)=>{change(a.src);onVideo?.(a)}
  return <div className="asset-field">
   {value&&kind==='image'&&<img src={'/'+value} alt="選択中の画像"/>}
-  <select aria-label="素材を選択" value={value} onChange={e=>{const a=media.assets.find(v=>v.src===e.target.value);if(a)select(a);else change('')}}><option value="">素材を選択</option>{value&&!media.assets.some(a=>a.src===value)&&<option value={value}>{value.split('/').pop()}</option>}{media.assets.filter(a=>a.type===kind).map(a=><option key={a.src} value={a.src}>{a.src.split('/').pop()}</option>)}</select>
+  <select aria-label="素材を選択" value={value} onChange={e=>{const a=media.assets.find(v=>v.src===e.target.value);if(a)select(a);else change('')}}><option value="">{emptyLabel}</option>{value&&!media.assets.some(a=>a.src===value)&&<option value={value}>{value.split('/').pop()}</option>}{media.assets.filter(a=>a.type===kind).map(a=><option key={a.src} value={a.src}>{a.src.split('/').pop()}</option>)}</select>
   <label className="upload-small"><Upload size={13}/>{media.busy?'処理中…':'ファイルをアップロード'}<input type="file" accept={kind+'/*'} disabled={media.busy} onChange={e=>{const file=e.target.files?.[0];if(file)void media.send(file,movie?{kind:'movie'}:{},select);e.target.value=''}}/></label>
  </div>
 }
