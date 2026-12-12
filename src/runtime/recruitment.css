@@ -316,9 +316,8 @@
 [data-layout=recruitment] [data-section=projects] article p { color: #544263; }
 
 [data-layout=recruitment] [data-section=direction] {
-  background:
-    linear-gradient(115deg,#f1e0f9 0 58%,#ead5f5 58% 82%,#e6d0f5 82%);
-  border-bottom: 1px solid #af95ba;
+  background: #efe0f6;
+  border-bottom: 2px solid var(--stroke);
 }
 
 [data-layout=recruitment] [data-section=direction] .r-heading { color: #412957; }
@@ -361,10 +360,13 @@
 [data-layout=recruitment] [data-block-id=direction_cards] article p { color: #4d3860; font-size: .94em; }
 
 [data-layout=recruitment] [data-block-id=direction_goal] .r-text {
-  padding: 10px 0 10px 14px;
-  border-inline-start: 3px solid #8753ac;
+  padding: 4px 0;
 }
-[data-layout=recruitment] [data-block-id=direction_goal] strong { color: #502c6b; }
+[data-layout=recruitment] [data-block-id=direction_goal] strong {
+  color: var(--ink-recruit);
+  font-size: 1.22em;
+  background: linear-gradient(transparent 58%,var(--gold) 58% 92%,transparent 92%);
+}
 
 [data-layout=recruitment] [data-section=recruit] { background: var(--paper); border-bottom: 2px solid var(--ink-recruit); }
 [data-layout=recruitment] [data-section=recruit] .r-heading { text-wrap: balance; }
@@ -412,11 +414,8 @@
 [data-layout=recruitment] [data-section=recruit] .r-recruit dd { color: #443650; }
 
 [data-layout=recruitment] [data-block-id=direction_skill_sharing] .r-text {
-  padding: clamp(14px,2.5vw,22px);
-  border: 1px solid #b7a2bf;
-  border-inline-start: 4px solid #8860a4;
-  border-radius: 3px;
-  background: var(--paper);
+  padding: 14px 0;
+  border-block: 2px dashed #9b82ab;
 }
 
 [data-layout=recruitment] [data-block-id=direction_skill_sharing] strong { color: var(--ink-recruit); }
@@ -734,9 +733,7 @@
 }
 
 [data-layout=recruitment] [data-section=watch] {
-  background:
-    radial-gradient(circle at 1px 1px,#78553e1b 1px,transparent 1.4px) 0 0 / 15px 15px,
-    linear-gradient(160deg,#fbe7ad 0,#fff2d3 52%,#f5e5c9 100%);
+  background: #fbecc4;
   border-bottom: 2px solid var(--stroke);
 }
 
@@ -746,8 +743,7 @@
 }
 
 [data-layout=recruitment] [data-block-id=watch_heading] .r-heading {
-  border-inline-start: .19em solid #7546af;
-  padding-inline-start: .35em;
+  padding-inline-start: 0;
 }
 
 [data-layout=recruitment] [data-section=watch] .r-text {
