@@ -1190,7 +1190,7 @@
               "id": "direction_goal",
               "type": "text",
               "props": {
-                "html": "<p><strong>いつかリアルイベントをやりたい。</strong><br>動画を見てくれた人に、直接「ありがとう」を言いに行くのが目標です。</p>"
+                "html": "<p><strong>リアルイベントを目指して</strong><br>動画を見てくれた人に、直接「ありがとう」を言いに行くのが目標です。</p>"
               },
               "visible": {
                 "pc": true,
