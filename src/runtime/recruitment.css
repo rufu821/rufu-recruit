@@ -434,7 +434,7 @@
 
 [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
   display: grid;
-  grid-template-columns: repeat(2,minmax(0,1fr));
+  grid-template-columns: repeat(3,minmax(0,1fr));
   gap: 14px;
 }
 
@@ -465,11 +465,6 @@
   --staff-avatar: url("/assets/recruit-avatar-yellow.webp");
   --staff-tilt: -6deg;
 }
-[data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div:nth-child(4) {
-  --staff-tile: #ddedf0;
-  --staff-tilt: 8deg;
-  --staff-facing: -1 1;
-}
 [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div::after {
   content: "";
   grid-column: 2;
@@ -479,7 +474,6 @@
   background: var(--staff-avatar) center / contain no-repeat;
   image-rendering: pixelated;
   rotate: var(--staff-tilt);
-  scale: var(--staff-facing,1);
   filter: var(--sticker-outline);
 }
 
@@ -505,11 +499,19 @@
   box-shadow: 2px 3px 0 #3c2b52;
 }
 
-@media (max-width: 639px) {
-  [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
-    grid-template-columns: minmax(0,1fr);
+@media (640px <= width < 1024px) {
+  .public [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
+    grid-template-columns: repeat(2,minmax(0,1fr));
   }
+  .public [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div:last-child { grid-column: 1 / -1; }
 }
+
+@media (width < 640px) {
+  .public [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit { grid-template-columns: minmax(0,1fr); }
+}
+
+.device-tablet [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.device-tablet [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit > div:last-child { grid-column: 1 / -1; }
 
 .device-sp [data-layout=recruitment] [data-block-id=staff_roles_detail] .r-recruit {
   grid-template-columns: minmax(0,1fr);
