@@ -31,7 +31,9 @@
       "badge": false
     },
     "recruitment": {
-      "status": "open"
+      "status": "open",
+      "deadline": "2027-01-01T00:00",
+      "disable": true
     }
   },
   "site": {
@@ -181,7 +183,7 @@
               "id": "draft_invitation",
               "type": "text",
               "props": {
-                "html": "<p><strong>12月13日（日）受付開始</strong></p>"
+                "html": "<p><strong>12月31日（木）応募締切</strong></p>"
               },
               "visible": {
                 "pc": true,
@@ -2025,7 +2027,7 @@
               "id": "draft_apply_info",
               "type": "text",
               "props": {
-                "html": "<p><strong>12月13日（日）受付開始。</strong> 募集条件を確認して、応募フォームに進んでください。</p>"
+                "html": "<p><strong>応募締切は12月31日（木）23:59です。</strong> 募集条件を確認して、応募フォームに進んでください。</p>"
               },
               "visible": {
                 "pc": true,
@@ -2049,7 +2051,7 @@
                   {
                     "time": "02",
                     "title": "書類審査",
-                    "description": "通過した方に、次の選考をご連絡します。"
+                    "description": "一次選考を通過した方には、応募から1週間以内を目安にご連絡します。募集状況により、ご連絡までにお時間をいただく場合があります。"
                   },
                   {
                     "time": "03",
